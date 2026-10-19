@@ -9,4 +9,6 @@ router.get('/sales', controller.sales);
 router.get('/products', controller.products);
 router.get('/categories', controller.categories);
 router.get('/payments', controller.payments);
+router.get('/inventory', controller.inventory);
+router.get('/export', controller.exportExcel);
 export default router;
