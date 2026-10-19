@@ -22,6 +22,8 @@
 | `admin@shop.com` | `admin123` | Admin |
 | `customer@shop.com` | `123456` | Khách hàng |
 
+**Voucher demo:** `SALE10` (10%, tối thiểu 200k) · `GIAM50K` (50.000đ, tối thiểu 300k)
+
 **Chạy dự án**
 
 ```bash
@@ -73,19 +75,21 @@ cd frontend && npm install --legacy-peer-deps && npm run dev
 - [x] Trừ tồn khi **xác nhận** đơn; hoàn kho khi huỷ/hoàn sau xác nhận
 - [x] Phí ship / miễn phí ship theo settings
 - [x] FE: Checkout, Order Success + QR, Đơn hàng của tôi, Admin Orders
-
-### Chưa làm được (giai đoạn 2)
-- [ ] Cron tự huỷ đơn chuyển khoản quá 24 giờ
-- [ ] Webhook ngân hàng (SePay/Casso) xác nhận tiền tự động
-- [ ] Đánh giá sản phẩm sau đơn `completed`
-- [ ] UI trang sổ địa chỉ riêng trong tài khoản (API đã có, checkout đã dùng)
-- [ ] In hóa đơn PDF
+- [x] Cron tự huỷ đơn chuyển khoản quá 24 giờ
+- [x] Webhook ngân hàng (SePay/Casso) xác nhận tiền tự động
+- [x] Đánh giá sản phẩm sau đơn `completed`
+- [x] UI trang sổ địa chỉ trong tài khoản
+- [x] In hóa đơn PDF
+- [x] Voucher / mã giảm giá (áp dụng ở checkout)
 
 ### Commit tiêu biểu
 - `8f79214` – API sổ địa chỉ  
 - `8390e65` – API đặt hàng / QR / trừ kho  
 - `41e1a08` – UI checkout & đơn hàng  
-- `1ee56e1` – cập nhật tiến độ giai đoạn 2  
+- `505e5fd` – cron huỷ đơn CK 24h + webhook SePay/Casso  
+- `8b3b78d` – đánh giá sau mua, sổ địa chỉ UI, hoá đơn PDF  
+- `08f97b3` – khách hàng / ẩn review / API voucher  
+- `a91acc4` – UI voucher + áp mã checkout  
 
 ---
 
@@ -101,20 +105,17 @@ cd frontend && npm install --legacy-peer-deps && npm run dev
 - [x] Báo cáo doanh thu / SL bán / lợi nhuận theo **ngày | tháng | quý | năm**
 - [x] Báo cáo theo sản phẩm, danh mục, phương thức thanh toán
 - [x] FE Admin: Kho (4 trang), Báo cáo (Recharts), Cài đặt cửa hàng / ship / VietQR
-
-### Chưa làm được (giai đoạn 3)
-- [ ] Báo cáo nhập–xuất–tồn theo kỳ (form đầy đủ)
-- [ ] Xuất Excel báo cáo (`exceljs`)
-- [ ] Quản lý khách hàng / khóa tài khoản UI
-- [ ] Ẩn review vi phạm
-- [ ] Voucher / mã giảm giá
+- [x] Báo cáo nhập–xuất–tồn theo kỳ
+- [x] Xuất Excel báo cáo (`exceljs`)
+- [x] Quản lý khách hàng / khóa tài khoản UI
+- [x] Ẩn review vi phạm
 
 ### Commit tiêu biểu
 - `71911bf` – API kho  
 - `7dec929` – API báo cáo  
 - `69fc053` – UI kho  
 - `f9b975c` – UI báo cáo + settings  
-- `8190fda` – cập nhật tiến độ giai đoạn 3  
+- `57d1a90` – báo cáo NXT + xuất Excel  
 
 ---
 
@@ -158,15 +159,29 @@ AI_MOCK=true             # true = demo không cần key; false + có key = gọi
 
 ---
 
-## Checklist còn lại toàn dự án (ưu tiên nếu còn thời gian)
+## Checklist mở rộng (đã hoàn thành)
+
+| Việc | Trạng thái |
+|---|---|
+| Cron huỷ đơn CK quá 24h | ✅ |
+| Webhook SePay/Casso | ✅ |
+| Đánh giá sau đơn completed | ✅ |
+| UI sổ địa chỉ | ✅ |
+| In hóa đơn PDF | ✅ |
+| Báo cáo NXT theo kỳ | ✅ |
+| Xuất Excel (`exceljs`) | ✅ |
+| Quản lý khách hàng / khóa TK | ✅ |
+| Ẩn review vi phạm | ✅ |
+| Voucher / mã giảm giá | ✅ |
+
+## Checklist còn lại (ưu tiên nếu còn thời gian)
 
 | Ưu tiên | Việc |
 |---|---|
 | Cao | Bật Gemini thật (`GEMINI_API_KEY`) + tắt `AI_MOCK` để demo thuyết phục |
 | Cao | Viết báo cáo / slide + quay video demo 8 bước AI |
-| Trung bình | Upload ảnh, cron huỷ đơn CK, đánh giá sau mua |
-| Trung bình | pgvector thật + đánh giá RAG vs non-RAG |
-| Thấp | Voucher, Excel, chatbot khách, crawl Tiki lớn |
+| Trung bình | Upload ảnh (multer), pgvector thật + đánh giá RAG vs non-RAG |
+| Thấp | Chatbot khách, crawl Tiki lớn, banner CRUD |
 
 ---
 
@@ -177,11 +192,14 @@ GĐ1  2fda1db  feat: khởi tạo website TMĐT GlowSkin
 GĐ2  8f79214  feat: API sổ địa chỉ
      8390e65  feat: API đặt hàng COD/CK + VietQR + trừ kho
      41e1a08  feat: UI checkout & đơn hàng
+     505e5fd  feat: cron huỷ đơn CK 24h + webhook
+     8b3b78d  feat: đánh giá, sổ địa chỉ UI, PDF
 GĐ3  71911bf  feat: API quản lý kho
      7dec929  feat: API báo cáo theo kỳ
      69fc053  feat: UI admin kho
      f9b975c  feat: UI báo cáo + cài đặt
+     57d1a90  feat: NXT + Excel
+     08f97b3  feat: khách hàng, ẩn review, API voucher
 GĐ4  70fd355  feat: module AI Marketing + RAG
      c18eb00  feat: UI Admin AI Marketing
-     (docs)   docs: viết lại tiến độ toàn bộ 4 giai đoạn
 ```
