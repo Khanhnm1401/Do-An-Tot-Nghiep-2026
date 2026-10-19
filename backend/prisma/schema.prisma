@@ -198,10 +198,25 @@ model Order {
   completedAt   DateTime?     @map("completed_at")
   paidAt        DateTime?     @map("paid_at")
 
-  user  User        @relation(fields: [userId], references: [id])
-  items OrderItem[]
+  user          User                 @relation(fields: [userId], references: [id])
+  items         OrderItem[]
+  statusHistory OrderStatusHistory[]
 
   @@map("orders")
+}
+
+model OrderStatusHistory {
+  id         Int          @id @default(autoincrement())
+  orderId    Int          @map("order_id")
+  fromStatus OrderStatus? @map("from_status")
+  toStatus   OrderStatus  @map("to_status")
+  changedBy  Int?         @map("changed_by")
+  note       String?
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("order_status_history")
 }
 
 model OrderItem {

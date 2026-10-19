@@ -1,0 +1,403 @@
+import { prisma } from '../../config/prisma.js';
+import { ApiError } from '../../utils/ApiError.js';
+import { generateOrderCode } from '../../utils/generateCode.js';
+import { buildVietQrUrl } from '../../utils/vietqr.js';
+import { ALLOWED_TRANSITIONS } from '../../constants/orderStatus.js';
+import { getPagination, paginationMeta } from '../../utils/pagination.js';
+
+const mapMoney = (order) => ({
+  ...order,
+  subtotal: Number(order.subtotal),
+  shippingFee: Number(order.shippingFee),
+  discount: Number(order.discount),
+  total: Number(order.total),
+  items: order.items?.map((i) => ({
+    ...i,
+    price: Number(i.price),
+    costPrice: Number(i.costPrice),
+    lineTotal: Number(i.lineTotal),
+  })),
+});
+
+const withQr = (order) => {
+  const mapped = mapMoney(order);
+  if (
+    mapped.paymentMethod === 'bank_transfer' &&
+    ['awaiting_payment', 'unpaid'].includes(mapped.paymentStatus) &&
+    mapped.status === 'pending'
+  ) {
+    mapped.qrUrl = buildVietQrUrl({
+      amount: mapped.total,
+      addInfo: mapped.code,
+    });
+  }
+  return mapped;
+};
+
+const getSettingNumber = async (key, fallback) => {
+  const row = await prisma.setting.findUnique({ where: { key } });
+  if (row == null) return fallback;
+  return Number(row.value);
+};
+
+const addHistory = (tx, { orderId, fromStatus, toStatus, changedBy, note }) =>
+  tx.orderStatusHistory.create({
+    data: { orderId, fromStatus, toStatus, changedBy, note },
+  });
+
+const deductStock = async (tx, items) => {
+  for (const item of items) {
+    const { count } = await tx.product.updateMany({
+      where: { id: item.productId, stockQuantity: { gte: item.quantity } },
+      data: {
+        stockQuantity: { decrement: item.quantity },
+        soldCount: { increment: item.quantity },
+      },
+    });
+    if (count === 0) {
+      throw new ApiError(400, `Sản phẩm "${item.productName}" không đủ tồn kho`);
+    }
+  }
+};
+
+const restoreStock = async (tx, items) => {
+  for (const item of items) {
+    await tx.product.update({
+      where: { id: item.productId },
+      data: {
+        stockQuantity: { increment: item.quantity },
+        soldCount: { decrement: item.quantity },
+      },
+    });
+  }
+};
+
+const orderInclude = {
+  items: true,
+  statusHistory: { orderBy: { createdAt: 'asc' } },
+  user: { select: { id: true, fullName: true, email: true, phone: true } },
+};
+
+export const createOrder = async (userId, payload) => {
+  const cartItems = await prisma.cartItem.findMany({
+    where: { userId },
+    include: {
+      product: { include: { images: { where: { isMain: true }, take: 1 } } },
+    },
+  });
+
+  if (!cartItems.length) throw new ApiError(400, 'Giỏ hàng trống');
+
+  for (const item of cartItems) {
+    const p = item.product;
+    if (!p.isActive || p.isDeleted) {
+      throw new ApiError(400, `Sản phẩm "${p.name}" không còn bán`);
+    }
+    if (p.stockQuantity < item.quantity) {
+      throw new ApiError(400, `Sản phẩm "${p.name}" không đủ tồn kho`);
+    }
+  }
+
+  const subtotal = cartItems.reduce(
+    (s, i) => s + Number(i.product.price) * i.quantity,
+    0,
+  );
+  const shippingFeeBase = await getSettingNumber('shipping_fee', 30000);
+  const freeThreshold = await getSettingNumber('free_shipping_threshold', 500000);
+  const shippingFee = subtotal >= freeThreshold ? 0 : shippingFeeBase;
+  const total = subtotal + shippingFee;
+
+  const paymentMethod = payload.paymentMethod;
+  const paymentStatus =
+    paymentMethod === 'bank_transfer' ? 'awaiting_payment' : 'unpaid';
+
+  const code = await generateOrderCode();
+
+  const order = await prisma.$transaction(async (tx) => {
+    const created = await tx.order.create({
+      data: {
+        code,
+        userId,
+        receiverName: payload.receiverName,
+        phone: payload.phone,
+        address: payload.address,
+        note: payload.note || null,
+        subtotal,
+        shippingFee,
+        discount: 0,
+        total,
+        paymentMethod,
+        paymentStatus,
+        status: 'pending',
+        items: {
+          create: cartItems.map((i) => ({
+            productId: i.productId,
+            productName: i.product.name,
+            productImage: i.product.images?.[0]?.imageUrl || null,
+            price: i.product.price,
+            costPrice: i.product.costPrice,
+            quantity: i.quantity,
+            lineTotal: Number(i.product.price) * i.quantity,
+          })),
+        },
+      },
+      include: { items: true },
+    });
+
+    await addHistory(tx, {
+      orderId: created.id,
+      fromStatus: null,
+      toStatus: 'pending',
+      changedBy: userId,
+      note: 'Khách đặt hàng',
+    });
+
+    await tx.cartItem.deleteMany({ where: { userId } });
+    return created;
+  });
+
+  return withQr(
+    await prisma.order.findUnique({
+      where: { id: order.id },
+      include: orderInclude,
+    }),
+  );
+};
+
+export const myOrders = async (userId, query) => {
+  const { page, limit, skip } = getPagination(query);
+  const where = { userId };
+  if (query.status) where.status = query.status;
+
+  const [total, items] = await Promise.all([
+    prisma.order.count({ where }),
+    prisma.order.findMany({
+      where,
+      include: { items: true },
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take: limit,
+    }),
+  ]);
+
+  return {
+    items: items.map(mapMoney),
+    meta: paginationMeta(total, page, limit),
+  };
+};
+
+export const getByCodeForUser = async (userId, code) => {
+  const order = await prisma.order.findFirst({
+    where: { code, userId },
+    include: orderInclude,
+  });
+  if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
+  return withQr(order);
+};
+
+export const cancelByCustomer = async (userId, code, reason) => {
+  const order = await prisma.order.findFirst({
+    where: { code, userId },
+    include: { items: true },
+  });
+  if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
+  if (order.status !== 'pending') {
+    throw new ApiError(400, 'Chỉ huỷ được đơn đang chờ xác nhận');
+  }
+
+  const updated = await prisma.$transaction(async (tx) => {
+    const result = await tx.order.update({
+      where: { id: order.id },
+      data: {
+        status: 'cancelled',
+        cancelReason: reason || 'Khách huỷ đơn',
+        paymentStatus:
+          order.paymentStatus === 'paid' ? 'refunded' : order.paymentStatus,
+      },
+      include: orderInclude,
+    });
+    await addHistory(tx, {
+      orderId: order.id,
+      fromStatus: 'pending',
+      toStatus: 'cancelled',
+      changedBy: userId,
+      note: reason || 'Khách huỷ đơn',
+    });
+    return result;
+  });
+
+  return mapMoney(updated);
+};
+
+export const notifyPaid = async (userId, code) => {
+  const order = await prisma.order.findFirst({ where: { code, userId } });
+  if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
+  if (order.paymentMethod !== 'bank_transfer') {
+    throw new ApiError(400, 'Đơn này không phải chuyển khoản');
+  }
+  if (order.status !== 'pending') {
+    throw new ApiError(400, 'Đơn không còn ở trạng thái chờ thanh toán');
+  }
+  // Giữ awaiting_payment; admin sẽ xác nhận. Chỉ ghi note lịch sử.
+  await prisma.orderStatusHistory.create({
+    data: {
+      orderId: order.id,
+      fromStatus: order.status,
+      toStatus: order.status,
+      changedBy: userId,
+      note: 'Khách báo đã chuyển khoản',
+    },
+  });
+  return getByCodeForUser(userId, code);
+};
+
+export const adminList = async (query) => {
+  const { page, limit, skip } = getPagination(query);
+  const where = {};
+  if (query.status) where.status = query.status;
+  if (query.paymentMethod) where.paymentMethod = query.paymentMethod;
+  if (query.paymentStatus) where.paymentStatus = query.paymentStatus;
+  if (query.q) {
+    where.OR = [
+      { code: { contains: query.q, mode: 'insensitive' } },
+      { phone: { contains: query.q } },
+      { receiverName: { contains: query.q, mode: 'insensitive' } },
+    ];
+  }
+
+  const [total, items] = await Promise.all([
+    prisma.order.count({ where }),
+    prisma.order.findMany({
+      where,
+      include: {
+        items: true,
+        user: { select: { id: true, fullName: true, email: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take: limit,
+    }),
+  ]);
+
+  return {
+    items: items.map(mapMoney),
+    meta: paginationMeta(total, page, limit),
+  };
+};
+
+export const adminGetById = async (id) => {
+  const order = await prisma.order.findUnique({
+    where: { id },
+    include: orderInclude,
+  });
+  if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
+  return withQr(order);
+};
+
+export const confirmPayment = async (adminId, id) => {
+  const order = await prisma.order.findUnique({
+    where: { id },
+    include: { items: true },
+  });
+  if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
+  if (order.paymentMethod !== 'bank_transfer') {
+    throw new ApiError(400, 'Chỉ áp dụng cho đơn chuyển khoản');
+  }
+  if (order.paymentStatus === 'paid') {
+    throw new ApiError(400, 'Đơn đã được thanh toán');
+  }
+
+  const updated = await prisma.$transaction(async (tx) => {
+    const result = await tx.order.update({
+      where: { id },
+      data: { paymentStatus: 'paid', paidAt: new Date() },
+      include: orderInclude,
+    });
+    await addHistory(tx, {
+      orderId: id,
+      fromStatus: order.status,
+      toStatus: order.status,
+      changedBy: adminId,
+      note: 'Admin xác nhận đã nhận tiền chuyển khoản',
+    });
+    return result;
+  });
+
+  return mapMoney(updated);
+};
+
+export const updateStatus = async (adminId, id, { status, note, cancelReason }) => {
+  const order = await prisma.order.findUnique({
+    where: { id },
+    include: { items: true },
+  });
+  if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
+
+  const allowed = ALLOWED_TRANSITIONS[order.status] || [];
+  if (!allowed.includes(status)) {
+    throw new ApiError(
+      400,
+      `Không thể chuyển từ "${order.status}" sang "${status}"`,
+    );
+  }
+
+  if (status === 'confirmed') {
+    if (
+      order.paymentMethod === 'bank_transfer' &&
+      order.paymentStatus !== 'paid'
+    ) {
+      throw new ApiError(400, 'Đơn chuyển khoản phải thanh toán trước khi xác nhận');
+    }
+  }
+
+  const updated = await prisma.$transaction(async (tx) => {
+    if (status === 'confirmed') {
+      await deductStock(tx, order.items);
+    }
+
+    if (
+      (status === 'cancelled' || status === 'returned') &&
+      ['confirmed', 'shipping'].includes(order.status)
+    ) {
+      await restoreStock(tx, order.items);
+    }
+
+    const data = {
+      status,
+      cancelReason:
+        status === 'cancelled'
+          ? cancelReason || note || 'Admin huỷ đơn'
+          : order.cancelReason,
+    };
+
+    if (status === 'confirmed') data.confirmedAt = new Date();
+    if (status === 'completed') {
+      data.completedAt = new Date();
+      if (order.paymentMethod === 'cod') {
+        data.paymentStatus = 'paid';
+        data.paidAt = new Date();
+      }
+    }
+    if (status === 'cancelled' && order.paymentStatus === 'paid') {
+      data.paymentStatus = 'refunded';
+    }
+
+    const result = await tx.order.update({
+      where: { id },
+      data,
+      include: orderInclude,
+    });
+
+    await addHistory(tx, {
+      orderId: id,
+      fromStatus: order.status,
+      toStatus: status,
+      changedBy: adminId,
+      note: note || cancelReason || null,
+    });
+
+    return result;
+  });
+
+  return mapMoney(updated);
+};
