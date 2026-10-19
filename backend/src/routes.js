@@ -1,0 +1,31 @@
+import { Router } from 'express';
+import authRoutes from './modules/auth/auth.routes.js';
+import categoryRoutes, { adminCategoryRouter } from './modules/categories/categories.routes.js';
+import productRoutes, { adminProductRouter } from './modules/products/products.routes.js';
+import brandRoutes, { adminBrandRouter } from './modules/brands/brands.routes.js';
+import homeRoutes from './modules/home/home.routes.js';
+import settingsRoutes, { adminSettingsRouter } from './modules/settings/settings.routes.js';
+import cartRoutes from './modules/cart/cart.routes.js';
+import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
+
+const router = Router();
+
+router.get('/health', (_req, res) => {
+  res.json({ success: true, message: 'OK' });
+});
+
+router.use('/auth', authRoutes);
+router.use('/categories', categoryRoutes);
+router.use('/products', productRoutes);
+router.use('/brands', brandRoutes);
+router.use('/home', homeRoutes);
+router.use('/settings', settingsRoutes);
+router.use('/cart', cartRoutes);
+
+router.use('/admin/dashboard', dashboardRoutes);
+router.use('/admin/products', adminProductRouter);
+router.use('/admin/categories', adminCategoryRouter);
+router.use('/admin/brands', adminBrandRouter);
+router.use('/admin/settings', adminSettingsRouter);
+
+export default router;

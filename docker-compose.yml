@@ -1,0 +1,21 @@
+services:
+  db:
+    # Giai đoạn 1 dùng postgres thuần. Khi làm RAG/AI sẽ đổi sang pgvector/pgvector:pg16
+    image: postgres:16
+    container_name: ai-mkt-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "123456"
+      POSTGRES_DB: ai_marketing
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_marketing"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

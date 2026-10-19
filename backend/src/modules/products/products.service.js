@@ -1,0 +1,274 @@
+import { prisma } from '../../config/prisma.js';
+import { ApiError } from '../../utils/ApiError.js';
+import { removeAccents } from '../../utils/removeAccents.js';
+import { slugify } from '../../utils/slugify.js';
+import { getPagination, paginationMeta } from '../../utils/pagination.js';
+
+const productInclude = {
+  images: { orderBy: { sortOrder: 'asc' } },
+  category: true,
+  brand: true,
+};
+
+const toNumber = (p) => ({
+  ...p,
+  originalPrice: Number(p.originalPrice),
+  price: Number(p.price),
+  costPrice: Number(p.costPrice),
+  ratingAvg: Number(p.ratingAvg),
+});
+
+export const listPublic = async (query) => {
+  const { page, limit, skip } = getPagination(query);
+  const where = {
+    isActive: true,
+    isDeleted: false,
+  };
+
+  if (query.q) {
+    where.nameUnaccent = { contains: removeAccents(query.q) };
+  }
+  if (query.category) {
+    const category = await prisma.category.findFirst({
+      where: {
+        OR: [{ slug: query.category }, { id: Number(query.category) || -1 }],
+      },
+    });
+    if (category) {
+      const childIds = (
+        await prisma.category.findMany({ where: { parentId: category.id } })
+      ).map((c) => c.id);
+      where.categoryId = { in: [category.id, ...childIds] };
+    }
+  }
+  if (query.brand) where.brandId = Number(query.brand);
+  if (query.min_price || query.max_price) {
+    where.price = {};
+    if (query.min_price) where.price.gte = Number(query.min_price);
+    if (query.max_price) where.price.lte = Number(query.max_price);
+  }
+
+  let orderBy = { createdAt: 'desc' };
+  switch (query.sort) {
+    case 'price_asc':
+      orderBy = { price: 'asc' };
+      break;
+    case 'price_desc':
+      orderBy = { price: 'desc' };
+      break;
+    case 'bestseller':
+      orderBy = { soldCount: 'desc' };
+      break;
+    case 'newest':
+    default:
+      orderBy = { createdAt: 'desc' };
+  }
+
+  const [total, items] = await Promise.all([
+    prisma.product.count({ where }),
+    prisma.product.findMany({
+      where,
+      include: productInclude,
+      orderBy,
+      skip,
+      take: limit,
+    }),
+  ]);
+
+  return {
+    items: items.map(toNumber),
+    meta: paginationMeta(total, page, limit),
+  };
+};
+
+export const suggest = async (q) => {
+  if (!q) return [];
+  const items = await prisma.product.findMany({
+    where: {
+      isActive: true,
+      isDeleted: false,
+      nameUnaccent: { contains: removeAccents(q) },
+    },
+    include: { images: { where: { isMain: true }, take: 1 } },
+    take: 5,
+    orderBy: { soldCount: 'desc' },
+  });
+  return items.map(toNumber);
+};
+
+export const getBySlug = async (slug) => {
+  const product = await prisma.product.findFirst({
+    where: { slug, isDeleted: false, isActive: true },
+    include: {
+      ...productInclude,
+      reviews: {
+        where: { isHidden: false },
+        include: { user: { select: { id: true, fullName: true } } },
+        orderBy: { createdAt: 'desc' },
+        take: 20,
+      },
+    },
+  });
+  if (!product) throw new ApiError(404, 'Không tìm thấy sản phẩm');
+  return toNumber(product);
+};
+
+export const adminList = async (query) => {
+  const { page, limit, skip } = getPagination(query);
+  const where = { isDeleted: false };
+  if (query.q) where.nameUnaccent = { contains: removeAccents(query.q) };
+  if (query.category) where.categoryId = Number(query.category);
+  if (query.status === 'active') where.isActive = true;
+  if (query.status === 'inactive') where.isActive = false;
+
+  const [total, items] = await Promise.all([
+    prisma.product.count({ where }),
+    prisma.product.findMany({
+      where,
+      include: productInclude,
+      orderBy: { updatedAt: 'desc' },
+      skip,
+      take: limit,
+    }),
+  ]);
+
+  return {
+    items: items.map(toNumber),
+    meta: paginationMeta(total, page, limit),
+  };
+};
+
+export const getById = async (id) => {
+  const product = await prisma.product.findFirst({
+    where: { id, isDeleted: false },
+    include: productInclude,
+  });
+  if (!product) throw new ApiError(404, 'Không tìm thấy sản phẩm');
+  return toNumber(product);
+};
+
+export const create = async (data) => {
+  const slugBase = data.slug || slugify(data.name);
+  let slug = slugBase;
+  let i = 1;
+  while (await prisma.product.findUnique({ where: { slug } })) {
+    slug = `${slugBase}-${i++}`;
+  }
+
+  const sku = data.sku || `SKU${Date.now()}`;
+  const product = await prisma.product.create({
+    data: {
+      sku,
+      name: data.name,
+      slug,
+      nameUnaccent: removeAccents(data.name),
+      categoryId: Number(data.categoryId),
+      brandId: data.brandId ? Number(data.brandId) : null,
+      originalPrice: Number(data.originalPrice ?? data.price),
+      price: Number(data.price),
+      costPrice: Number(data.costPrice || 0),
+      stockQuantity: Number(data.stockQuantity || 0),
+      lowStockThreshold: Number(data.lowStockThreshold || 10),
+      description: data.description || null,
+      ingredients: data.ingredients || null,
+      uses: data.uses || null,
+      skinType: data.skinType || null,
+      howToUse: data.howToUse || null,
+      isActive: data.isActive ?? true,
+      isFeatured: data.isFeatured ?? false,
+      images: data.imageUrl
+        ? {
+            create: [{ imageUrl: data.imageUrl, isMain: true, sortOrder: 0 }],
+          }
+        : undefined,
+    },
+    include: productInclude,
+  });
+
+  return toNumber(product);
+};
+
+export const update = async (id, data) => {
+  const existing = await prisma.product.findFirst({
+    where: { id, isDeleted: false },
+  });
+  if (!existing) throw new ApiError(404, 'Không tìm thấy sản phẩm');
+
+  const name = data.name ?? existing.name;
+  const product = await prisma.product.update({
+    where: { id },
+    data: {
+      name,
+      nameUnaccent: removeAccents(name),
+      slug: data.slug || existing.slug,
+      categoryId: data.categoryId ? Number(data.categoryId) : existing.categoryId,
+      brandId:
+        data.brandId === undefined
+          ? existing.brandId
+          : data.brandId
+            ? Number(data.brandId)
+            : null,
+      originalPrice:
+        data.originalPrice !== undefined
+          ? Number(data.originalPrice)
+          : existing.originalPrice,
+      price: data.price !== undefined ? Number(data.price) : existing.price,
+      costPrice:
+        data.costPrice !== undefined ? Number(data.costPrice) : existing.costPrice,
+      stockQuantity:
+        data.stockQuantity !== undefined
+          ? Number(data.stockQuantity)
+          : existing.stockQuantity,
+      lowStockThreshold:
+        data.lowStockThreshold !== undefined
+          ? Number(data.lowStockThreshold)
+          : existing.lowStockThreshold,
+      description: data.description ?? existing.description,
+      ingredients: data.ingredients ?? existing.ingredients,
+      uses: data.uses ?? existing.uses,
+      skinType: data.skinType ?? existing.skinType,
+      howToUse: data.howToUse ?? existing.howToUse,
+      isActive: data.isActive ?? existing.isActive,
+      isFeatured: data.isFeatured ?? existing.isFeatured,
+    },
+    include: productInclude,
+  });
+
+  if (data.imageUrl) {
+    await prisma.productImage.deleteMany({ where: { productId: id } });
+    await prisma.productImage.create({
+      data: { productId: id, imageUrl: data.imageUrl, isMain: true },
+    });
+  }
+
+  return getById(id);
+};
+
+export const softDelete = async (id) => {
+  const existing = await prisma.product.findFirst({
+    where: { id, isDeleted: false },
+  });
+  if (!existing) throw new ApiError(404, 'Không tìm thấy sản phẩm');
+  await prisma.product.update({
+    where: { id },
+    data: { isDeleted: true, isActive: false },
+  });
+};
+
+export const toggleActive = async (id) => {
+  const product = await getById(id);
+  return prisma.product.update({
+    where: { id },
+    data: { isActive: !product.isActive },
+    include: productInclude,
+  }).then(toNumber);
+};
+
+export const toggleFeatured = async (id) => {
+  const product = await getById(id);
+  return prisma.product.update({
+    where: { id },
+    data: { isFeatured: !product.isFeatured },
+    include: productInclude,
+  }).then(toNumber);
+};

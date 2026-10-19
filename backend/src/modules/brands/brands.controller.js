@@ -1,0 +1,19 @@
+import * as service from './brands.service.js';
+import { asyncHandler } from '../../utils/asyncHandler.js';
+
+export const list = asyncHandler(async (_req, res) => {
+  res.json({ success: true, data: await service.list() });
+});
+
+export const create = asyncHandler(async (req, res) => {
+  res.status(201).json({ success: true, data: await service.create(req.body) });
+});
+
+export const update = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: await service.update(Number(req.params.id), req.body) });
+});
+
+export const remove = asyncHandler(async (req, res) => {
+  await service.remove(Number(req.params.id));
+  res.json({ success: true, message: 'Đã xóa thương hiệu' });
+});
