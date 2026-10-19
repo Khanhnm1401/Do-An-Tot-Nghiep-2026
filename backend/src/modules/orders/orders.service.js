@@ -5,6 +5,7 @@ import { buildVietQrUrl } from '../../utils/vietqr.js';
 import { ALLOWED_TRANSITIONS } from '../../constants/orderStatus.js';
 import { getPagination, paginationMeta } from '../../utils/pagination.js';
 import { exportForSale, restoreForOrder } from '../stock/stock.service.js';
+import { applyVoucher } from '../vouchers/vouchers.service.js';
 
 const mapMoney = (order) => ({
   ...order,
@@ -84,7 +85,16 @@ export const createOrder = async (userId, payload) => {
   const shippingFeeBase = await getSettingNumber('shipping_fee', 30000);
   const freeThreshold = await getSettingNumber('free_shipping_threshold', 500000);
   const shippingFee = subtotal >= freeThreshold ? 0 : shippingFeeBase;
-  const total = subtotal + shippingFee;
+
+  let discount = 0;
+  let voucherId = null;
+  if (payload.voucherCode) {
+    const applied = await applyVoucher(payload.voucherCode, subtotal);
+    discount = applied.discount;
+    voucherId = applied.voucherId;
+  }
+
+  const total = Math.max(0, subtotal + shippingFee - discount);
 
   const paymentMethod = payload.paymentMethod;
   const paymentStatus =
@@ -103,8 +113,9 @@ export const createOrder = async (userId, payload) => {
         note: payload.note || null,
         subtotal,
         shippingFee,
-        discount: 0,
+        discount,
         total,
+        voucherId,
         paymentMethod,
         paymentStatus,
         status: 'pending',
@@ -122,6 +133,13 @@ export const createOrder = async (userId, payload) => {
       },
       include: { items: true },
     });
+
+    if (voucherId) {
+      await tx.voucher.update({
+        where: { id: voucherId },
+        data: { usedCount: { increment: 1 } },
+      });
+    }
 
     await addHistory(tx, {
       orderId: created.id,

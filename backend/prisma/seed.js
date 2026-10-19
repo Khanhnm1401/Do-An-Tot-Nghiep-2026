@@ -278,7 +278,35 @@ async function main() {
     });
   }
 
+  await prisma.voucher.upsert({
+    where: { code: 'SALE10' },
+    update: {},
+    create: {
+      code: 'SALE10',
+      type: 'percent',
+      value: 10,
+      maxDiscount: 100000,
+      minOrder: 200000,
+      usageLimit: 100,
+      isActive: true,
+    },
+  });
+
+  await prisma.voucher.upsert({
+    where: { code: 'GIAM50K' },
+    update: {},
+    create: {
+      code: 'GIAM50K',
+      type: 'fixed',
+      value: 50000,
+      minOrder: 300000,
+      usageLimit: 50,
+      isActive: true,
+    },
+  });
+
   console.log('Seed xong. Admin: admin@shop.com / admin123');
+  console.log('Voucher demo: SALE10 (10%), GIAM50K (50.000đ)');
 }
 
 main()

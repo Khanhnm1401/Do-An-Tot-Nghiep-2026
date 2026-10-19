@@ -8,6 +8,7 @@ export const createOrderSchema = z.object({
     note: z.string().optional(),
     paymentMethod: z.enum(['cod', 'bank_transfer']),
     addressId: z.number().optional(),
+    voucherCode: z.string().optional(),
   }),
 });
 
