@@ -4,6 +4,7 @@ import { generateOrderCode } from '../../utils/generateCode.js';
 import { buildVietQrUrl } from '../../utils/vietqr.js';
 import { ALLOWED_TRANSITIONS } from '../../constants/orderStatus.js';
 import { getPagination, paginationMeta } from '../../utils/pagination.js';
+import { exportForSale, restoreForOrder } from '../stock/stock.service.js';
 
 const mapMoney = (order) => ({
   ...order,
@@ -44,33 +45,6 @@ const addHistory = (tx, { orderId, fromStatus, toStatus, changedBy, note }) =>
   tx.orderStatusHistory.create({
     data: { orderId, fromStatus, toStatus, changedBy, note },
   });
-
-const deductStock = async (tx, items) => {
-  for (const item of items) {
-    const { count } = await tx.product.updateMany({
-      where: { id: item.productId, stockQuantity: { gte: item.quantity } },
-      data: {
-        stockQuantity: { decrement: item.quantity },
-        soldCount: { increment: item.quantity },
-      },
-    });
-    if (count === 0) {
-      throw new ApiError(400, `Sản phẩm "${item.productName}" không đủ tồn kho`);
-    }
-  }
-};
-
-const restoreStock = async (tx, items) => {
-  for (const item of items) {
-    await tx.product.update({
-      where: { id: item.productId },
-      data: {
-        stockQuantity: { increment: item.quantity },
-        soldCount: { decrement: item.quantity },
-      },
-    });
-  }
-};
 
 const orderInclude = {
   items: true,
@@ -352,14 +326,25 @@ export const updateStatus = async (adminId, id, { status, note, cancelReason }) 
 
   const updated = await prisma.$transaction(async (tx) => {
     if (status === 'confirmed') {
-      await deductStock(tx, order.items);
+      await exportForSale(tx, {
+        orderId: order.id,
+        orderCode: order.code,
+        items: order.items,
+        adminId,
+      });
     }
 
     if (
       (status === 'cancelled' || status === 'returned') &&
       ['confirmed', 'shipping'].includes(order.status)
     ) {
-      await restoreStock(tx, order.items);
+      await restoreForOrder(tx, {
+        orderId: order.id,
+        orderCode: order.code,
+        items: order.items,
+        adminId,
+        reason: cancelReason || note || status,
+      });
     }
 
     const data = {

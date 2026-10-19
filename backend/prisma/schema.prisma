@@ -34,6 +34,19 @@ enum PaymentStatus {
   refunded
 }
 
+enum StockIssueType {
+  sale
+  damaged
+  return_supplier
+}
+
+enum StockMovementType {
+  import
+  export
+  adjust
+  return
+}
+
 model User {
   id           Int       @id @default(autoincrement())
   fullName     String    @map("full_name")
@@ -125,10 +138,13 @@ model Product {
 
   category Category       @relation(fields: [categoryId], references: [id])
   brand    Brand?         @relation(fields: [brandId], references: [id])
-  images   ProductImage[]
-  reviews  Review[]
-  cartItems CartItem[]
-  orderItems OrderItem[]
+  images         ProductImage[]
+  reviews        Review[]
+  cartItems      CartItem[]
+  orderItems     OrderItem[]
+  receiptItems   StockReceiptItem[]
+  issueItems     StockIssueItem[]
+  stockMovements StockMovement[]
 
   @@index([nameUnaccent])
   @@index([categoryId])
@@ -251,4 +267,88 @@ model Banner {
   isActive  Boolean @default(true) @map("is_active")
 
   @@map("banners")
+}
+
+model Supplier {
+  id      Int     @id @default(autoincrement())
+  name    String
+  phone   String?
+  email   String?
+  address String?
+
+  receipts StockReceipt[]
+
+  @@map("suppliers")
+}
+
+model StockReceipt {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  supplierId  Int?     @map("supplier_id")
+  createdBy   Int      @map("created_by")
+  totalAmount Decimal  @default(0) @map("total_amount") @db.Decimal(14, 0)
+  note        String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  supplier Supplier?          @relation(fields: [supplierId], references: [id])
+  items    StockReceiptItem[]
+
+  @@map("stock_receipts")
+}
+
+model StockReceiptItem {
+  id        Int     @id @default(autoincrement())
+  receiptId Int     @map("receipt_id")
+  productId Int     @map("product_id")
+  quantity  Int
+  unitCost  Decimal @map("unit_cost") @db.Decimal(12, 0)
+
+  receipt StockReceipt @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  product Product      @relation(fields: [productId], references: [id])
+
+  @@map("stock_receipt_items")
+}
+
+model StockIssue {
+  id        Int            @id @default(autoincrement())
+  code      String         @unique
+  type      StockIssueType
+  orderId   Int?           @map("order_id")
+  createdBy Int?           @map("created_by")
+  note      String?
+  createdAt DateTime       @default(now()) @map("created_at")
+
+  items StockIssueItem[]
+
+  @@map("stock_issues")
+}
+
+model StockIssueItem {
+  id        Int @id @default(autoincrement())
+  issueId   Int @map("issue_id")
+  productId Int @map("product_id")
+  quantity  Int
+
+  issue   StockIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  product Product    @relation(fields: [productId], references: [id])
+
+  @@map("stock_issue_items")
+}
+
+model StockMovement {
+  id             Int               @id @default(autoincrement())
+  productId      Int               @map("product_id")
+  type           StockMovementType
+  quantityChange Int               @map("quantity_change")
+  stockAfter     Int               @map("stock_after")
+  refType        String?           @map("ref_type")
+  refId          Int?              @map("ref_id")
+  createdBy      Int?              @map("created_by")
+  note           String?
+  createdAt      DateTime          @default(now()) @map("created_at")
+
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([productId])
+  @@map("stock_movements")
 }
