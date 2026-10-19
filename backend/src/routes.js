@@ -6,6 +6,7 @@ import brandRoutes, { adminBrandRouter } from './modules/brands/brands.routes.js
 import homeRoutes from './modules/home/home.routes.js';
 import settingsRoutes, { adminSettingsRouter } from './modules/settings/settings.routes.js';
 import cartRoutes from './modules/cart/cart.routes.js';
+import addressRoutes from './modules/addresses/addresses.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 
 const router = Router();
@@ -21,6 +22,7 @@ router.use('/brands', brandRoutes);
 router.use('/home', homeRoutes);
 router.use('/settings', settingsRoutes);
 router.use('/cart', cartRoutes);
+router.use('/addresses', addressRoutes);
 
 router.use('/admin/dashboard', dashboardRoutes);
 router.use('/admin/products', adminProductRouter);
