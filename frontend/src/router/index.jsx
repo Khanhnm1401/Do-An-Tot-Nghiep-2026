@@ -21,6 +21,12 @@ import ProductForm from '../pages/admin/Products/ProductForm';
 import CategoriesPage from '../pages/admin/Categories';
 import OrderList from '../pages/admin/Orders/OrderList';
 import AdminOrderDetail from '../pages/admin/Orders/OrderDetail';
+import InventoryPage from '../pages/admin/Stock/Inventory';
+import ReceiptsPage from '../pages/admin/Stock/Receipts';
+import IssuesPage from '../pages/admin/Stock/Issues';
+import MovementsPage from '../pages/admin/Stock/Movements';
+import ReportsPage from '../pages/admin/Reports';
+import SettingsPage from '../pages/admin/Settings';
 
 export const router = createBrowserRouter([
   {
@@ -91,6 +97,12 @@ export const router = createBrowserRouter([
       { path: 'categories', element: <CategoriesPage /> },
       { path: 'orders', element: <OrderList /> },
       { path: 'orders/:id', element: <AdminOrderDetail /> },
+      { path: 'stock/inventory', element: <InventoryPage /> },
+      { path: 'stock/receipts', element: <ReceiptsPage /> },
+      { path: 'stock/issues', element: <IssuesPage /> },
+      { path: 'stock/movements', element: <MovementsPage /> },
+      { path: 'reports', element: <ReportsPage /> },
+      { path: 'settings', element: <SettingsPage /> },
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> },

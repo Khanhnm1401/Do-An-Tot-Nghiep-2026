@@ -6,6 +6,9 @@ import {
   LogoutOutlined,
   HomeOutlined,
   ShoppingCartOutlined,
+  DatabaseOutlined,
+  BarChartOutlined,
+  SettingOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -29,21 +32,54 @@ const items = [
     icon: <AppstoreOutlined />,
     label: <Link to="/admin/categories">Danh mục</Link>,
   },
+  {
+    key: 'stock',
+    icon: <DatabaseOutlined />,
+    label: 'Kho',
+    children: [
+      { key: '/admin/stock/inventory', label: <Link to="/admin/stock/inventory">Tồn kho</Link> },
+      { key: '/admin/stock/receipts', label: <Link to="/admin/stock/receipts">Phiếu nhập</Link> },
+      { key: '/admin/stock/issues', label: <Link to="/admin/stock/issues">Phiếu xuất</Link> },
+      { key: '/admin/stock/movements', label: <Link to="/admin/stock/movements">Lịch sử kho</Link> },
+    ],
+  },
+  {
+    key: '/admin/reports',
+    icon: <BarChartOutlined />,
+    label: <Link to="/admin/reports">Báo cáo</Link>,
+  },
+  {
+    key: '/admin/settings',
+    icon: <SettingOutlined />,
+    label: <Link to="/admin/settings">Cài đặt</Link>,
+  },
 ];
 
 export default function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const logout = useAuthStore((s) => s.logout);
-  const selected = items.find((i) => location.pathname.startsWith(i.key) && i.key !== '/admin')
-    ? items.find((i) => location.pathname.startsWith(i.key) && i.key !== '/admin')?.key
-    : '/admin';
+
+  const selected = location.pathname.startsWith('/admin/stock')
+    ? location.pathname
+    : location.pathname.startsWith('/admin/orders')
+      ? '/admin/orders'
+      : location.pathname.startsWith('/admin/products')
+        ? '/admin/products'
+        : location.pathname === '/admin'
+          ? '/admin'
+          : location.pathname;
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Sider breakpoint="lg" collapsedWidth={64} theme="light" style={{ borderRight: '1px solid #eee' }}>
         <div style={{ padding: 16, fontWeight: 700, color: '#2F6B4F' }}>GlowSkin Admin</div>
-        <Menu mode="inline" selectedKeys={[selected]} items={items} />
+        <Menu
+          mode="inline"
+          selectedKeys={[selected]}
+          defaultOpenKeys={['stock']}
+          items={items}
+        />
       </Sider>
       <Layout>
         <Header
