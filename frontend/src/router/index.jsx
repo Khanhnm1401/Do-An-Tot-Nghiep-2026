@@ -11,12 +11,16 @@ import CategoryPage from '../pages/client/Category';
 import ProductDetailPage from '../pages/client/ProductDetail';
 import CartPage from '../pages/client/Cart';
 import CheckoutPage from '../pages/client/Checkout';
+import OrderSuccessPage from '../pages/client/OrderSuccess';
 import ProfilePage from '../pages/client/Account/Profile';
 import OrdersPage from '../pages/client/Account/Orders';
+import OrderDetailPage from '../pages/client/Account/OrderDetail';
 import AdminDashboard from '../pages/admin/Dashboard';
 import ProductList from '../pages/admin/Products/ProductList';
 import ProductForm from '../pages/admin/Products/ProductForm';
 import CategoriesPage from '../pages/admin/Categories';
+import OrderList from '../pages/admin/Orders/OrderList';
+import AdminOrderDetail from '../pages/admin/Orders/OrderDetail';
 
 export const router = createBrowserRouter([
   {
@@ -39,6 +43,14 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'order-success/:code',
+        element: (
+          <PrivateRoute>
+            <OrderSuccessPage />
+          </PrivateRoute>
+        ),
+      },
+      {
         path: 'account/profile',
         element: (
           <PrivateRoute>
@@ -51,6 +63,14 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <OrdersPage />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: 'account/orders/:code',
+        element: (
+          <PrivateRoute>
+            <OrderDetailPage />
           </PrivateRoute>
         ),
       },
@@ -69,6 +89,8 @@ export const router = createBrowserRouter([
       { path: 'products/new', element: <ProductForm /> },
       { path: 'products/:id', element: <ProductForm /> },
       { path: 'categories', element: <CategoriesPage /> },
+      { path: 'orders', element: <OrderList /> },
+      { path: 'orders/:id', element: <AdminOrderDetail /> },
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> },

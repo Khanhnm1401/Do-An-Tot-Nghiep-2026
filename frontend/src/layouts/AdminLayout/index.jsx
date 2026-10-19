@@ -5,6 +5,7 @@ import {
   AppstoreOutlined,
   LogoutOutlined,
   HomeOutlined,
+  ShoppingCartOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -13,6 +14,11 @@ const { Header, Sider, Content } = Layout;
 
 const items = [
   { key: '/admin', icon: <DashboardOutlined />, label: <Link to="/admin">Dashboard</Link> },
+  {
+    key: '/admin/orders',
+    icon: <ShoppingCartOutlined />,
+    label: <Link to="/admin/orders">Đơn hàng</Link>,
+  },
   {
     key: '/admin/products',
     icon: <ShoppingOutlined />,
