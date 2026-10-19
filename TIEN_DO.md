@@ -1,125 +1,105 @@
 # TIẾN ĐỘ DỰ ÁN – WEBSITE TMĐT + AI MARKETING
 
-> Cập nhật: **19/10/2026** – Giai đoạn 1 (khung website + duyệt sản phẩm + admin sản phẩm)
+> Cập nhật: **19/10/2026** – **Giai đoạn 2** (đặt hàng + thanh toán COD/chuyển khoản)
 >
 > Repo: https://github.com/Khanhnm1401/Do-An-Tot-Nghiep-2026
 
 ---
 
-## Tóm tắt giai đoạn này
+## Tóm tắt
 
-Đã dựng được **khung chạy được** của website GlowSkin Beauty (React + Express + PostgreSQL): đăng ký/đăng nhập, trang chủ, danh mục, tìm kiếm, chi tiết sản phẩm, giỏ hàng (local + server), admin CRUD sản phẩm/danh mục và dashboard cơ bản.
-
-**Chưa có:** thanh toán COD/chuyển khoản, kho nhập-xuất, báo cáo theo kỳ, AI Marketing, upload ảnh thật.
+| Giai đoạn | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Khung website, sản phẩm, giỏ hàng, admin sản phẩm | ✅ Xong |
+| 2 | Địa chỉ, đặt hàng COD/CK, VietQR, trừ kho, quản lý đơn | ✅ Xong |
+| 3 | Kho nhập-xuất, báo cáo ngày/tháng/quý, settings | ⏳ Tiếp theo |
+| 4 | AI Marketing + RAG | ⏳ Chưa |
 
 ---
 
 ## Đã làm được
 
-### Hạ tầng
-- [x] Cấu trúc monorepo `backend/` + `frontend/` + `docker-compose.yml` + `README.md`
-- [x] Git + đẩy lên GitHub
-- [x] Backend Express + Prisma (schema users, categories, brands, products, images, reviews, cart, orders, settings, banners)
-- [x] Seed dữ liệu demo: admin, customer, 5 danh mục con, 5 brand, 8 sản phẩm skincare
-- [x] Frontend React + Vite + Ant Design + React Query + Zustand + React Router
+### Giai đoạn 1 (giữ nguyên)
+- Auth, danh mục, tìm kiếm không dấu, chi tiết SP, giỏ hàng, admin CRUD sản phẩm/danh mục, dashboard cơ bản
 
-### API Backend
-- [x] `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
-- [x] `GET /api/categories` (cây 2 cấp)
-- [x] `GET /api/products` (tìm không dấu, lọc danh mục, sắp xếp, phân trang)
-- [x] `GET /api/products/suggest`, `GET /api/products/:slug`
-- [x] `GET /api/home` (nổi bật, bán chạy, mới)
-- [x] `GET /api/settings/public`, `GET /api/brands`
-- [x] Giỏ hàng: `GET/POST/PUT/DELETE /api/cart`, `POST /api/cart/merge`
-- [x] Admin: CRUD sản phẩm, ẩn/hiện, nổi bật, CRUD danh mục, dashboard số liệu hôm nay + tồn thấp
+### Giai đoạn 2 – mới
 
-### Frontend – Khách hàng
-- [x] Layout: header, menu danh mục, footer, theme màu xanh lá / be
-- [x] Trang chủ (hero + 3 khu sản phẩm)
-- [x] Đăng ký / Đăng nhập (JWT)
-- [x] Danh mục / Tìm kiếm / Sắp xếp
-- [x] Chi tiết sản phẩm (giá, tồn kho, thêm giỏ)
-- [x] Giỏ hàng (guest lưu localStorage; đã login lưu DB + merge)
-- [x] Placeholder Checkout & Đơn hàng của tôi
+#### Backend
+- [x] API sổ địa chỉ `GET/POST/PUT/DELETE /api/addresses`
+- [x] Đặt hàng `POST /api/orders` (COD / `bank_transfer`)
+- [x] Đơn của tôi `GET /api/orders/my`, chi tiết `GET /api/orders/:code`
+- [x] Huỷ đơn (pending) `POST /api/orders/:code/cancel`
+- [x] Báo đã chuyển khoản `POST /api/orders/:code/paid-notify`
+- [x] VietQR URL theo mã đơn + số tiền
+- [x] Admin: danh sách / chi tiết đơn, xác nhận tiền, đổi trạng thái
+- [x] Trừ tồn kho khi **xác nhận** đơn; hoàn kho khi huỷ/hoàn sau khi đã xác nhận
+- [x] Bảng `order_status_history` + timeline
+- [x] Phí ship / miễn phí ship lấy từ `settings`
 
-### Frontend – Admin
-- [x] Layout admin + phân quyền `admin`
-- [x] Dashboard (doanh thu/đơn hôm nay, tồn thấp)
-- [x] Danh sách / thêm / sửa / xóa mềm sản phẩm
-- [x] Quản lý danh mục (thêm / xóa cơ bản)
+#### Frontend
+- [x] Checkout: địa chỉ (chọn sổ hoặc nhập), COD / chuyển khoản, tính phí ship
+- [x] Trang đặt thành công + hiện QR (đơn CK)
+- [x] Đơn hàng của tôi (tab trạng thái, huỷ, chi tiết + timeline)
+- [x] Admin → Đơn hàng: lọc, xác nhận tiền, chuyển trạng thái
 
-### Tài khoản demo (sau khi seed)
+### Tài khoản demo
 | Email | Mật khẩu | Vai trò |
 |---|---|---|
 | `admin@shop.com` | `admin123` | admin |
 | `customer@shop.com` | `123456` | customer |
 
+### Commit giai đoạn 2
+- `8f79214` – API sổ địa chỉ
+- `8390e65` – API đặt hàng / QR / trừ kho
+- `41e1a08` – Giao diện checkout + đơn hàng
+- *(commit này)* – cập nhật `TIEN_DO.md`
+
 ---
 
-## Chưa làm được (theo `WEBSITE_TMDT.md`)
+## Chưa làm được
 
-### Khách hàng
-- [ ] Sổ địa chỉ, đổi mật khẩu, quên mật khẩu
-- [ ] Banner admin cấu hình (schema có, UI/API CRUD chưa)
-- [ ] Bộ lọc giá / thương hiệu / sao trên UI (API đã hỗ trợ một phần)
-- [ ] Gợi ý tìm kiếm khi gõ (API có, UI chưa gắn debounce)
-- [ ] Gallery nhiều ảnh, sản phẩm liên quan
-- [ ] **Checkout đầy đủ:** COD + chuyển khoản VietQR
-- [ ] Đơn hàng của tôi: huỷ, timeline, đánh giá sau khi nhận
-- [ ] Voucher / wishlist / responsive tinh chỉnh
-
-### Admin
+### Admin / nghiệp vụ
+- [ ] Kho: phiếu nhập / xuất / điều chỉnh / lịch sử biến động
+- [ ] Báo cáo bán hàng ngày / tháng / quý / năm, xuất Excel
+- [ ] CRUD banner, voucher, settings UI đầy đủ
 - [ ] Upload ảnh (multer) – hiện nhập URL
-- [ ] Nhập Excel/CSV sản phẩm
-- [ ] **Kho:** phiếu nhập / xuất / điều chỉnh / lịch sử
-- [ ] **Đơn hàng admin:** đổi trạng thái, xác nhận thanh toán
-- [ ] **Báo cáo** ngày / tháng / quý / năm, xuất Excel
-- [ ] Quản lý khách hàng, review, voucher, banner, settings UI
+- [ ] Quản lý khách hàng, ẩn review
+- [ ] Cron tự huỷ đơn CK quá 24 giờ
+- [ ] UI sổ địa chỉ riêng trong tài khoản (API đã có, checkout đã dùng)
+
+### AI Marketing
+- [ ] Module AI, RAG, pgvector, Gemini…
+- [ ] Phân tích SP / sinh content / kế hoạch marketing
+
+### Khác
+- [ ] Đánh giá sản phẩm sau khi đơn completed
 - [ ] Biểu đồ dashboard chi tiết
-
-### AI Marketing (`YEU_CAU_DU_AN.md`)
-- [ ] Module AI, RAG, pgvector, Gemini/OpenAI
-- [ ] Phân tích sản phẩm / sinh content / kế hoạch marketing
-- [ ] Dashboard AI Marketing
-
-### Hạ tầng còn thiếu / lưu ý
-- [ ] Docker image: giai dùng `postgres:16` (kéo `pgvector` bị lỗi mạng). Khi làm AI sẽ đổi lại `pgvector/pgvector:pg16`
-- [ ] Cron huỷ đơn chuyển khoản quá 24h
-- [ ] Swagger `/api-docs`
-- [ ] Crawl Tiki + fake orders
+- [ ] Đổi Docker sang `pgvector` khi làm AI
 
 ---
 
-## Cách chạy giai đoạn này
+## Cách chạy
 
 ```bash
-# 1. Bật Docker Desktop, rồi:
 docker compose up -d
-
-# 2. Backend
-cd backend
-cp .env.example .env   # nếu chưa có
-npm install
-npx prisma migrate dev --name init
-npx prisma db seed
-npm run dev
-
-# 3. Frontend (terminal khác)
-cd frontend
-npm install --legacy-peer-deps
-npm run dev
+cd backend && npm install && npx prisma migrate dev && npx prisma db seed && npm run dev
+cd frontend && npm install --legacy-peer-deps && npm run dev
 ```
 
 - Website: http://localhost:5173  
 - API: http://localhost:5000/api/health  
 
+### Demo nhanh giai đoạn 2
+1. Đăng nhập `customer@shop.com` / `123456`
+2. Thêm sản phẩm vào giỏ → Thanh toán → chọn COD hoặc chuyển khoản
+3. Nếu CK: quét QR / bấm “Tôi đã chuyển khoản”
+4. Đăng nhập admin → Đơn hàng → xác nhận tiền (nếu CK) → Xác nhận → Đang giao → Hoàn thành
+
 ---
 
-## Kế hoạch giai đoạn tiếp theo (đề xuất)
+## Kế hoạch giai đoạn 3 (đề xuất)
 
-1. **Đặt hàng + thanh toán** COD / chuyển khoản + QR + trừ kho khi xác nhận  
-2. **Admin đơn hàng + kho nhập/xuất**  
-3. **Báo cáo ngày/tháng/quý + cài đặt hiển thị**  
-4. **AI Marketing + RAG**  
-
-Mỗi giai đoạn xong sẽ cập nhật file này và push GitHub.
+1. Phiếu nhập kho + tồn kho / cảnh báo  
+2. Báo cáo số lượng bán & doanh thu theo ngày/tháng/quý  
+3. Trang Settings admin (phí ship, số SP hiển thị, bank info)  
+4. (Tuỳ chọn) Cron huỷ đơn CK quá hạn  
