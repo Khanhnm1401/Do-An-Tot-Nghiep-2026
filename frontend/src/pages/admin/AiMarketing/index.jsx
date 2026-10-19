@@ -1,0 +1,490 @@
+import {
+  Button,
+  Card,
+  Col,
+  DatePicker,
+  Form,
+  Input,
+  InputNumber,
+  Row,
+  Select,
+  Space,
+  Statistic,
+  Tabs,
+  Table,
+  Tag,
+  Typography,
+  message,
+  Spin,
+  List,
+  Divider,
+} from 'antd';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMemo, useState } from 'react';
+import {
+  Cell,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+} from 'recharts';
+import dayjs from 'dayjs';
+import { marketingApi } from '../../../api/admin/marketing.api';
+import { adminProductApi } from '../../../api/product.api';
+import { formatCurrency } from '../../../utils/formatCurrency';
+
+const COLORS = ['#2F6B4F', '#C4A574', '#5B8A72', '#8B5E3C'];
+
+export default function AiMarketingPage() {
+  const [productId, setProductId] = useState();
+  const [analysis, setAnalysis] = useState(null);
+  const [plan, setPlan] = useState(null);
+  const [contents, setContents] = useState(null);
+  const [campaignId, setCampaignId] = useState(null);
+  const [form] = Form.useForm();
+  const [contentForm] = Form.useForm();
+  const qc = useQueryClient();
+
+  const { data: stats, isLoading: loadingStats } = useQuery({
+    queryKey: ['ai-stats'],
+    queryFn: async () => (await marketingApi.stats()).data,
+  });
+
+  const { data: products } = useQuery({
+    queryKey: ['admin-products-options'],
+    queryFn: async () => (await adminProductApi.list({ limit: 100 })).data.items,
+  });
+
+  const { data: history } = useQuery({
+    queryKey: ['ai-history'],
+    queryFn: async () => (await marketingApi.history({ limit: 20 })).data,
+  });
+
+  const { data: campaigns } = useQuery({
+    queryKey: ['ai-campaigns'],
+    queryFn: async () => (await marketingApi.campaigns({ limit: 20 })).data,
+  });
+
+  const productOptions = useMemo(
+    () => (products || []).map((p) => ({ value: p.id, label: p.name })),
+    [products],
+  );
+
+  const reindex = useMutation({
+    mutationFn: () => marketingApi.reindex(productId),
+    onSuccess: (res) => message.success(`Đã index ${res.data.chunks || res.data.count} chunk(s)`),
+    onError: (e) => message.error(e.message),
+  });
+
+  const analyze = useMutation({
+    mutationFn: () => marketingApi.analyze({ productId, campaignId }),
+    onSuccess: (res) => {
+      setAnalysis(res.data);
+      message.success(`Phân tích xong (model: ${res.data.model})`);
+      qc.invalidateQueries({ queryKey: ['ai-history'] });
+      qc.invalidateQueries({ queryKey: ['ai-stats'] });
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const createPlan = useMutation({
+    mutationFn: (values) =>
+      marketingApi.plan({
+        productId,
+        ...values,
+        startDate: values.range?.[0]?.format('YYYY-MM-DD'),
+        endDate: values.range?.[1]?.format('YYYY-MM-DD'),
+        channels: values.channels,
+      }),
+    onSuccess: (res) => {
+      setPlan(res.data);
+      setCampaignId(res.data.campaignId);
+      message.success('Đã sinh kế hoạch marketing');
+      qc.invalidateQueries({ queryKey: ['ai-campaigns'] });
+      qc.invalidateQueries({ queryKey: ['ai-history'] });
+      qc.invalidateQueries({ queryKey: ['ai-stats'] });
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const genContent = useMutation({
+    mutationFn: (values) =>
+      marketingApi.generateContent({
+        productId,
+        campaignId,
+        ...values,
+      }),
+    onSuccess: (res) => {
+      setContents(res.data);
+      message.success('Đã sinh nội dung');
+      qc.invalidateQueries({ queryKey: ['ai-history'] });
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const saveContent = useMutation({
+    mutationFn: (payload) => marketingApi.saveContent(payload),
+    onSuccess: () => {
+      message.success('Đã lưu nội dung');
+      qc.invalidateQueries({ queryKey: ['ai-stats'] });
+      qc.invalidateQueries({ queryKey: ['ai-campaigns'] });
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const budgetChart = (plan?.result?.budgetAllocation || []).map((b) => ({
+    name: b.channel,
+    value: Number(b.amount) || 0,
+  }));
+
+  return (
+    <div>
+      <Typography.Title level={3}>AI Marketing</Typography.Title>
+
+      <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
+        <Col xs={12} md={6}>
+          <Card loading={loadingStats}>
+            <Statistic title="Chiến dịch" value={stats?.campaigns || 0} />
+          </Card>
+        </Col>
+        <Col xs={12} md={6}>
+          <Card loading={loadingStats}>
+            <Statistic title="Nội dung đã lưu" value={stats?.contents || 0} />
+          </Card>
+        </Col>
+        <Col xs={12} md={6}>
+          <Card loading={loadingStats}>
+            <Statistic title="Lần phân tích" value={stats?.analyses || 0} />
+          </Card>
+        </Col>
+        <Col xs={12} md={6}>
+          <Card loading={loadingStats}>
+            <Statistic title="Lần sinh content" value={stats?.contentGenerations || 0} />
+          </Card>
+        </Col>
+      </Row>
+
+      <Card style={{ marginBottom: 24 }}>
+        <Space wrap>
+          <Select
+            showSearch
+            optionFilterProp="label"
+            placeholder="Chọn sản phẩm"
+            style={{ width: 360 }}
+            options={productOptions}
+            value={productId}
+            onChange={setProductId}
+          />
+          <Button disabled={!productId} loading={reindex.isPending} onClick={() => reindex.mutate()}>
+            Đồng bộ RAG (reindex)
+          </Button>
+          <Button
+            type="primary"
+            disabled={!productId}
+            loading={analyze.isPending}
+            onClick={() => analyze.mutate()}
+          >
+            AI phân tích sản phẩm
+          </Button>
+        </Space>
+      </Card>
+
+      <Tabs
+        items={[
+          {
+            key: 'plan',
+            label: 'Lập kế hoạch',
+            children: (
+              <Row gutter={24}>
+                <Col xs={24} md={10}>
+                  <Form
+                    form={form}
+                    layout="vertical"
+                    initialValues={{
+                      goal: 'Tăng doanh số',
+                      channels: ['facebook', 'tiktok'],
+                      budget: 5000000,
+                      range: [dayjs(), dayjs().add(14, 'day')],
+                    }}
+                    onFinish={(v) => {
+                      if (!productId) return message.warning('Chọn sản phẩm trước');
+                      createPlan.mutate(v);
+                    }}
+                  >
+                    <Form.Item name="name" label="Tên chiến dịch">
+                      <Input placeholder="VD: Ra mắt serum tháng 10" />
+                    </Form.Item>
+                    <Form.Item name="goal" label="Mục tiêu" rules={[{ required: true }]}>
+                      <Select
+                        options={[
+                          { value: 'Tăng doanh số', label: 'Tăng doanh số' },
+                          { value: 'Nhận diện thương hiệu', label: 'Nhận diện thương hiệu' },
+                          { value: 'Ra mắt sản phẩm', label: 'Ra mắt sản phẩm' },
+                        ]}
+                      />
+                    </Form.Item>
+                    <Form.Item name="targetAudience" label="Khách hàng mục tiêu">
+                      <Input.TextArea rows={2} placeholder="Nữ 18-35, da dầu mụn..." />
+                    </Form.Item>
+                    <Form.Item name="budget" label="Ngân sách (VND)">
+                      <InputNumber style={{ width: '100%' }} min={0} />
+                    </Form.Item>
+                    <Form.Item name="range" label="Thời gian">
+                      <DatePicker.RangePicker style={{ width: '100%' }} />
+                    </Form.Item>
+                    <Form.Item name="channels" label="Kênh">
+                      <Select
+                        mode="multiple"
+                        options={[
+                          { value: 'facebook', label: 'Facebook' },
+                          { value: 'tiktok', label: 'TikTok' },
+                        ]}
+                      />
+                    </Form.Item>
+                    <Button type="primary" htmlType="submit" loading={createPlan.isPending} block>
+                      AI lập kế hoạch
+                    </Button>
+                  </Form>
+                </Col>
+                <Col xs={24} md={14}>
+                  {createPlan.isPending && <Spin />}
+                  {plan?.result && (
+                    <Card title="Kết quả kế hoạch" extra={<Tag>{plan.model}</Tag>}>
+                      <Typography.Paragraph>
+                        <strong>SMART:</strong> {plan.result.smartGoal}
+                      </Typography.Paragraph>
+                      <Typography.Paragraph>
+                        <strong>Persona:</strong> {plan.result.persona?.name} –{' '}
+                        {plan.result.persona?.description}
+                      </Typography.Paragraph>
+                      <Divider />
+                      <Typography.Title level={5}>Phân bổ ngân sách</Typography.Title>
+                      <div style={{ width: '100%', height: 220 }}>
+                        <ResponsiveContainer>
+                          <PieChart>
+                            <Pie data={budgetChart} dataKey="value" nameKey="name" label>
+                              {budgetChart.map((_, i) => (
+                                <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                              ))}
+                            </Pie>
+                            <Tooltip formatter={(v) => formatCurrency(v)} />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      </div>
+                      <Typography.Title level={5}>Lịch nội dung</Typography.Title>
+                      <Table
+                        size="small"
+                        pagination={false}
+                        rowKey={(r, i) => i}
+                        dataSource={plan.result.contentCalendar || []}
+                        columns={[
+                          { title: 'Ngày', dataIndex: 'date' },
+                          { title: 'Kênh', dataIndex: 'channel' },
+                          { title: 'Chủ đề', dataIndex: 'topic' },
+                        ]}
+                      />
+                      <Typography.Title level={5} style={{ marginTop: 16 }}>
+                        KPI
+                      </Typography.Title>
+                      <List
+                        size="small"
+                        dataSource={plan.result.kpis || []}
+                        renderItem={(item) => (
+                          <List.Item>
+                            {item.name}: <strong>{item.target}</strong>
+                          </List.Item>
+                        )}
+                      />
+                    </Card>
+                  )}
+                </Col>
+              </Row>
+            ),
+          },
+          {
+            key: 'analysis',
+            label: 'Phân tích sản phẩm',
+            children: analysis?.result ? (
+              <Card title="Kết quả phân tích" extra={<Tag>{analysis.model}</Tag>}>
+                <Typography.Paragraph>{analysis.result.summary}</Typography.Paragraph>
+                <Row gutter={16}>
+                  <Col span={12}>
+                    <Typography.Title level={5}>Điểm mạnh</Typography.Title>
+                    <ul>
+                      {(analysis.result.strengths || []).map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                  </Col>
+                  <Col span={12}>
+                    <Typography.Title level={5}>Điểm yếu</Typography.Title>
+                    <ul>
+                      {(analysis.result.weaknesses || []).map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                  </Col>
+                </Row>
+                <Typography.Paragraph>
+                  <strong>USP:</strong> {analysis.result.usp}
+                </Typography.Paragraph>
+                <Typography.Paragraph>
+                  <strong>Khách mục tiêu:</strong>{' '}
+                  {analysis.result.targetCustomer?.ageRange} ·{' '}
+                  {analysis.result.targetCustomer?.gender}
+                </Typography.Paragraph>
+                <Typography.Text type="secondary">
+                  RAG dùng {analysis.ragUsed} đoạn context
+                </Typography.Text>
+              </Card>
+            ) : (
+              <Typography.Text type="secondary">
+                Chọn sản phẩm và bấm “AI phân tích sản phẩm”
+              </Typography.Text>
+            ),
+          },
+          {
+            key: 'content',
+            label: 'Sinh nội dung',
+            children: (
+              <Row gutter={24}>
+                <Col xs={24} md={8}>
+                  <Form
+                    form={contentForm}
+                    layout="vertical"
+                    initialValues={{ channel: 'facebook', tone: 'thân thiện' }}
+                    onFinish={(v) => {
+                      if (!productId) return message.warning('Chọn sản phẩm trước');
+                      genContent.mutate(v);
+                    }}
+                  >
+                    <Form.Item name="channel" label="Kênh" rules={[{ required: true }]}>
+                      <Select
+                        options={[
+                          { value: 'facebook', label: 'Facebook' },
+                          { value: 'tiktok', label: 'TikTok' },
+                        ]}
+                      />
+                    </Form.Item>
+                    <Form.Item name="tone" label="Giọng văn">
+                      <Select
+                        options={[
+                          { value: 'thân thiện', label: 'Thân thiện' },
+                          { value: 'chuyên nghiệp', label: 'Chuyên nghiệp' },
+                          { value: 'sang trọng', label: 'Sang trọng' },
+                          { value: 'vui vẻ', label: 'Vui vẻ' },
+                        ]}
+                      />
+                    </Form.Item>
+                    <Form.Item name="audience" label="Khách mục tiêu">
+                      <Input />
+                    </Form.Item>
+                    <Button type="primary" htmlType="submit" loading={genContent.isPending} block>
+                      AI sinh nội dung
+                    </Button>
+                  </Form>
+                </Col>
+                <Col xs={24} md={16}>
+                  {(contents?.result?.versions || []).map((v, idx) => (
+                    <Card
+                      key={idx}
+                      title={`Phiên bản ${idx + 1}`}
+                      style={{ marginBottom: 16 }}
+                      extra={
+                        <Button
+                          size="small"
+                          loading={saveContent.isPending}
+                          onClick={() =>
+                            saveContent.mutate({
+                              campaignId,
+                              channel: contentForm.getFieldValue('channel') || 'facebook',
+                              title: v.title,
+                              body: `${v.body}\n\nCTA: ${v.cta || ''}${
+                                v.hook ? `\nHook: ${v.hook}` : ''
+                              }${v.scenes?.length ? `\nCảnh: ${v.scenes.join(' → ')}` : ''}`,
+                              hashtags: v.hashtags,
+                              status: 'draft',
+                            })
+                          }
+                        >
+                          Lưu
+                        </Button>
+                      }
+                    >
+                      <Typography.Title level={5}>{v.title}</Typography.Title>
+                      <Typography.Paragraph style={{ whiteSpace: 'pre-wrap' }}>
+                        {v.body}
+                      </Typography.Paragraph>
+                      {v.cta && (
+                        <Typography.Paragraph>
+                          <strong>CTA:</strong> {v.cta}
+                        </Typography.Paragraph>
+                      )}
+                      {v.hook && (
+                        <Typography.Paragraph>
+                          <strong>Hook:</strong> {v.hook}
+                        </Typography.Paragraph>
+                      )}
+                      {v.hashtags?.length > 0 && (
+                        <Space wrap>
+                          {v.hashtags.map((h) => (
+                            <Tag key={h}>{h}</Tag>
+                          ))}
+                        </Space>
+                      )}
+                    </Card>
+                  ))}
+                </Col>
+              </Row>
+            ),
+          },
+          {
+            key: 'history',
+            label: 'Lịch sử & chiến dịch',
+            children: (
+              <>
+                <Typography.Title level={5}>Chiến dịch</Typography.Title>
+                <Table
+                  rowKey="id"
+                  size="small"
+                  dataSource={campaigns?.items || []}
+                  columns={[
+                    { title: 'Tên', dataIndex: 'name' },
+                    { title: 'Sản phẩm', dataIndex: ['product', 'name'] },
+                    { title: 'Mục tiêu', dataIndex: 'goal' },
+                    {
+                      title: 'Ngân sách',
+                      dataIndex: 'budget',
+                      render: (v) => (v != null ? formatCurrency(v) : '—'),
+                    },
+                    {
+                      title: 'Ngày tạo',
+                      dataIndex: 'createdAt',
+                      render: (v) => new Date(v).toLocaleString('vi-VN'),
+                    },
+                  ]}
+                  style={{ marginBottom: 24 }}
+                />
+                <Typography.Title level={5}>Lịch sử AI</Typography.Title>
+                <Table
+                  rowKey="id"
+                  size="small"
+                  dataSource={history?.items || []}
+                  columns={[
+                    { title: 'Loại', dataIndex: 'type' },
+                    { title: 'Model', dataIndex: 'modelName' },
+                    {
+                      title: 'Thời gian',
+                      dataIndex: 'createdAt',
+                      render: (v) => new Date(v).toLocaleString('vi-VN'),
+                    },
+                  ]}
+                />
+              </>
+            ),
+          },
+        ]}
+      />
+    </div>
+  );
+}
