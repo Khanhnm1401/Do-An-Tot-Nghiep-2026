@@ -1,6 +1,6 @@
 # TIẾN ĐỘ DỰ ÁN – WEBSITE TMĐT + AI MARKETING
 
-> Cập nhật: **19/10/2026** – **Giai đoạn 2** (đặt hàng + thanh toán COD/chuyển khoản)
+> Cập nhật: **19/10/2026** – **Giai đoạn 3** (kho + báo cáo + cài đặt)
 >
 > Repo: https://github.com/Khanhnm1401/Do-An-Tot-Nghiep-2026
 
@@ -10,37 +10,37 @@
 
 | Giai đoạn | Nội dung | Trạng thái |
 |---|---|---|
-| 1 | Khung website, sản phẩm, giỏ hàng, admin sản phẩm | ✅ Xong |
-| 2 | Địa chỉ, đặt hàng COD/CK, VietQR, trừ kho, quản lý đơn | ✅ Xong |
-| 3 | Kho nhập-xuất, báo cáo ngày/tháng/quý, settings | ⏳ Tiếp theo |
-| 4 | AI Marketing + RAG | ⏳ Chưa |
+| 1 | Khung website, sản phẩm, giỏ hàng, admin sản phẩm | ✅ |
+| 2 | Địa chỉ, đặt hàng COD/CK, VietQR, trừ kho, quản lý đơn | ✅ |
+| 3 | Kho nhập-xuất, báo cáo ngày/tháng/quý, settings | ✅ |
+| 4 | AI Marketing + RAG | ⏳ Tiếp theo |
 
 ---
 
 ## Đã làm được
 
-### Giai đoạn 1 (giữ nguyên)
-- Auth, danh mục, tìm kiếm không dấu, chi tiết SP, giỏ hàng, admin CRUD sản phẩm/danh mục, dashboard cơ bản
+### Giai đoạn 1–2
+- Auth, danh mục, tìm kiếm, giỏ hàng, checkout COD/CK, đơn hàng, admin đơn + trừ kho khi xác nhận
 
-### Giai đoạn 2 – mới
+### Giai đoạn 3 – mới
 
-#### Backend
-- [x] API sổ địa chỉ `GET/POST/PUT/DELETE /api/addresses`
-- [x] Đặt hàng `POST /api/orders` (COD / `bank_transfer`)
-- [x] Đơn của tôi `GET /api/orders/my`, chi tiết `GET /api/orders/:code`
-- [x] Huỷ đơn (pending) `POST /api/orders/:code/cancel`
-- [x] Báo đã chuyển khoản `POST /api/orders/:code/paid-notify`
-- [x] VietQR URL theo mã đơn + số tiền
-- [x] Admin: danh sách / chi tiết đơn, xác nhận tiền, đổi trạng thái
-- [x] Trừ tồn kho khi **xác nhận** đơn; hoàn kho khi huỷ/hoàn sau khi đã xác nhận
-- [x] Bảng `order_status_history` + timeline
-- [x] Phí ship / miễn phí ship lấy từ `settings`
+#### Backend – Kho
+- [x] Schema: `suppliers`, `stock_receipts`, `stock_issues`, `stock_movements`
+- [x] Phiếu nhập: cộng tồn + cập nhật giá vốn bình quân gia quyền
+- [x] Phiếu xuất (hỏng / trả NCC) + xuất bán tự động khi xác nhận đơn
+- [x] Điều chỉnh kiểm kê (bắt buộc lý do)
+- [x] Tồn kho + lịch sử biến động
+- [x] Nhà cung cấp CRUD cơ bản
 
-#### Frontend
-- [x] Checkout: địa chỉ (chọn sổ hoặc nhập), COD / chuyển khoản, tính phí ship
-- [x] Trang đặt thành công + hiện QR (đơn CK)
-- [x] Đơn hàng của tôi (tab trạng thái, huỷ, chi tiết + timeline)
-- [x] Admin → Đơn hàng: lọc, xác nhận tiền, chuyển trạng thái
+#### Backend – Báo cáo & Settings
+- [x] Báo cáo doanh thu / SL bán / lợi nhuận theo **ngày | tháng | quý | năm**
+- [x] Báo cáo theo sản phẩm, danh mục, phương thức thanh toán
+- [x] Admin settings (đã có từ trước) – VietQR đọc `bank_info` từ DB
+
+#### Frontend Admin
+- [x] Menu **Kho**: Tồn kho, Phiếu nhập, Phiếu xuất, Lịch sử
+- [x] **Báo cáo**: thống kê + biểu đồ (Recharts)
+- [x] **Cài đặt**: hiển thị trang chủ, phí ship, cửa hàng, tài khoản ngân hàng
 
 ### Tài khoản demo
 | Email | Mật khẩu | Vai trò |
@@ -48,33 +48,31 @@
 | `admin@shop.com` | `admin123` | admin |
 | `customer@shop.com` | `123456` | customer |
 
-### Commit giai đoạn 2
-- `8f79214` – API sổ địa chỉ
-- `8390e65` – API đặt hàng / QR / trừ kho
-- `41e1a08` – Giao diện checkout + đơn hàng
+### Commit giai đoạn 3
+- `71911bf` – API quản lý kho
+- `7dec929` – API báo cáo theo kỳ
+- `69fc053` – UI admin kho
+- `f9b975c` – UI báo cáo + cài đặt
 - *(commit này)* – cập nhật `TIEN_DO.md`
 
 ---
 
 ## Chưa làm được
 
-### Admin / nghiệp vụ
-- [ ] Kho: phiếu nhập / xuất / điều chỉnh / lịch sử biến động
-- [ ] Báo cáo bán hàng ngày / tháng / quý / năm, xuất Excel
-- [ ] CRUD banner, voucher, settings UI đầy đủ
+### Website
 - [ ] Upload ảnh (multer) – hiện nhập URL
-- [ ] Quản lý khách hàng, ẩn review
 - [ ] Cron tự huỷ đơn CK quá 24 giờ
-- [ ] UI sổ địa chỉ riêng trong tài khoản (API đã có, checkout đã dùng)
+- [ ] Đánh giá sản phẩm sau đơn completed
+- [ ] Voucher, banner CRUD UI
+- [ ] Xuất Excel báo cáo
+- [ ] Quản lý khách hàng / ẩn review
+- [ ] UI sổ địa chỉ riêng trong tài khoản
 
-### AI Marketing
-- [ ] Module AI, RAG, pgvector, Gemini…
-- [ ] Phân tích SP / sinh content / kế hoạch marketing
-
-### Khác
-- [ ] Đánh giá sản phẩm sau khi đơn completed
-- [ ] Biểu đồ dashboard chi tiết
-- [ ] Đổi Docker sang `pgvector` khi làm AI
+### AI Marketing (giai đoạn 4)
+- [ ] Đổi Docker sang `pgvector/pgvector:pg16`
+- [ ] Embedding + RAG trên dữ liệu sản phẩm
+- [ ] AI phân tích SP / sinh content FB-TikTok / kế hoạch marketing
+- [ ] Dashboard AI Marketing trong admin
 
 ---
 
@@ -87,19 +85,19 @@ cd frontend && npm install --legacy-peer-deps && npm run dev
 ```
 
 - Website: http://localhost:5173  
-- API: http://localhost:5000/api/health  
+- Admin kho: http://localhost:5173/admin/stock/inventory  
+- Báo cáo: http://localhost:5173/admin/reports  
 
-### Demo nhanh giai đoạn 2
-1. Đăng nhập `customer@shop.com` / `123456`
-2. Thêm sản phẩm vào giỏ → Thanh toán → chọn COD hoặc chuyển khoản
-3. Nếu CK: quét QR / bấm “Tôi đã chuyển khoản”
-4. Đăng nhập admin → Đơn hàng → xác nhận tiền (nếu CK) → Xác nhận → Đang giao → Hoàn thành
+### Demo nhanh giai đoạn 3
+1. Admin → Kho → Phiếu nhập → nhập thêm hàng  
+2. Kho → Tồn kho / Lịch sử xem biến động  
+3. Báo cáo → chọn tháng/quý → xem biểu đồ (cần có đơn **completed**)
 
 ---
 
-## Kế hoạch giai đoạn 3 (đề xuất)
+## Kế hoạch giai đoạn 4 (đề xuất)
 
-1. Phiếu nhập kho + tồn kho / cảnh báo  
-2. Báo cáo số lượng bán & doanh thu theo ngày/tháng/quý  
-3. Trang Settings admin (phí ship, số SP hiển thị, bank info)  
-4. (Tuỳ chọn) Cron huỷ đơn CK quá hạn  
+1. Bật pgvector + bảng `product_chunks`  
+2. Embedding + RAG retrieve  
+3. API AI: phân tích / content / kế hoạch  
+4. UI Admin AI Marketing  
