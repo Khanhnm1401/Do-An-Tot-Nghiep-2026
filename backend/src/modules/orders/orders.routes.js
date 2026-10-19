@@ -13,6 +13,7 @@ const router = Router();
 router.use(authenticate);
 router.post('/', validate(createOrderSchema), controller.create);
 router.get('/my', controller.myOrders);
+router.get('/:code/invoice.pdf', controller.invoicePdf);
 router.get('/:code', controller.getMine);
 router.post('/:code/cancel', validate(cancelOrderSchema), controller.cancel);
 router.post('/:code/paid-notify', controller.notifyPaid);

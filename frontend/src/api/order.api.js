@@ -6,6 +6,24 @@ export const orderApi = {
   getByCode: (code) => axiosClient.get(`/orders/${code}`),
   cancel: (code, reason) => axiosClient.post(`/orders/${code}/cancel`, { reason }),
   notifyPaid: (code) => axiosClient.post(`/orders/${code}/paid-notify`),
+  downloadInvoice: async (code) => {
+    const base = import.meta.env.VITE_API_URL || '/api';
+    const token = localStorage.getItem('token');
+    const res = await fetch(`${base}/orders/${code}/invoice.pdf`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || 'Không tải được hoá đơn');
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `invoice-${code}.pdf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
 };
 
 export const adminOrderApi = {

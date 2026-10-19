@@ -49,3 +49,19 @@ export const confirmPayment = asyncHandler(async (req, res) => {
   const data = await service.confirmPayment(req.user.id, Number(req.params.id));
   res.json({ success: true, data });
 });
+
+export const invoicePdf = asyncHandler(async (req, res) => {
+  const { buildInvoicePdf } = await import('./invoice.service.js');
+  const isAdmin = req.user.role === 'admin';
+  const buffer = await buildInvoicePdf({
+    code: req.params.code,
+    userId: req.user.id,
+    isAdmin,
+  });
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader(
+    'Content-Disposition',
+    `attachment; filename="invoice-${req.params.code}.pdf"`,
+  );
+  res.send(buffer);
+});

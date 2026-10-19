@@ -1,7 +1,24 @@
-import { Button, Card, Descriptions, Space, Spin, Steps, Table, Tag, Typography, message } from 'antd';
+import {
+  Button,
+  Card,
+  Descriptions,
+  Form,
+  Input,
+  Modal,
+  Rate,
+  Space,
+  Spin,
+  Steps,
+  Table,
+  Tag,
+  Typography,
+  message,
+} from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
 import { orderApi } from '../../../api/order.api';
+import { reviewApi } from '../../../api/review.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
 import {
   ORDER_STATUS_COLOR,
@@ -13,6 +30,8 @@ import {
 export default function OrderDetailPage() {
   const { code } = useParams();
   const qc = useQueryClient();
+  const [reviewItem, setReviewItem] = useState(null);
+  const [form] = Form.useForm();
 
   const { data: order, isLoading } = useQuery({
     queryKey: ['order', code],
@@ -28,6 +47,22 @@ export default function OrderDetailPage() {
     onError: (e) => message.error(e.message),
   });
 
+  const submitReview = useMutation({
+    mutationFn: (values) =>
+      reviewApi.create({
+        productId: reviewItem.productId,
+        orderCode: code,
+        rating: values.rating,
+        content: values.content,
+      }),
+    onSuccess: () => {
+      message.success('Đã gửi đánh giá');
+      setReviewItem(null);
+      form.resetFields();
+    },
+    onError: (e) => message.error(e.message),
+  });
+
   if (isLoading) return <Spin />;
   if (!order) return <div>Không tìm thấy đơn</div>;
 
@@ -38,12 +73,23 @@ export default function OrderDetailPage() {
 
   return (
     <div>
-      <Space style={{ marginBottom: 16 }}>
+      <Space style={{ marginBottom: 16 }} wrap>
         <Link to="/account/orders">← Đơn hàng</Link>
         <Typography.Title level={3} style={{ margin: 0 }}>
           {order.code}
         </Typography.Title>
         <Tag color={ORDER_STATUS_COLOR[order.status]}>{ORDER_STATUS_LABEL[order.status]}</Tag>
+        <Button
+          onClick={async () => {
+            try {
+              await orderApi.downloadInvoice(code);
+            } catch (e) {
+              message.error(e.message);
+            }
+          }}
+        >
+          Tải hoá đơn PDF
+        </Button>
       </Space>
 
       <Card style={{ marginBottom: 16 }}>
@@ -62,7 +108,9 @@ export default function OrderDetailPage() {
       {needPay && order.qrUrl && (
         <Card title="Chuyển khoản" style={{ marginBottom: 16, textAlign: 'center' }}>
           <img src={order.qrUrl} alt="QR" style={{ maxWidth: 240 }} />
-          <div style={{ margin: '12px 0' }}>Nội dung: <strong>{order.code}</strong></div>
+          <div style={{ margin: '12px 0' }}>
+            Nội dung: <strong>{order.code}</strong>
+          </div>
           <Button type="primary" loading={notifyPaid.isPending} onClick={() => notifyPaid.mutate()}>
             Tôi đã chuyển khoản
           </Button>
@@ -79,6 +127,24 @@ export default function OrderDetailPage() {
             { title: 'SL', dataIndex: 'quantity', width: 60 },
             { title: 'Đơn giá', dataIndex: 'price', render: formatCurrency },
             { title: 'Thành tiền', dataIndex: 'lineTotal', render: formatCurrency },
+            ...(order.status === 'completed'
+              ? [
+                  {
+                    title: '',
+                    render: (_, row) => (
+                      <Button
+                        type="link"
+                        onClick={() => {
+                          setReviewItem(row);
+                          form.setFieldsValue({ rating: 5, content: '' });
+                        }}
+                      >
+                        Đánh giá
+                      </Button>
+                    ),
+                  },
+                ]
+              : []),
           ]}
         />
       </Card>
@@ -101,6 +167,23 @@ export default function OrderDetailPage() {
           />
         </Card>
       )}
+
+      <Modal
+        title={`Đánh giá: ${reviewItem?.productName || ''}`}
+        open={Boolean(reviewItem)}
+        onCancel={() => setReviewItem(null)}
+        onOk={() => form.submit()}
+        confirmLoading={submitReview.isPending}
+      >
+        <Form form={form} layout="vertical" onFinish={(v) => submitReview.mutate(v)}>
+          <Form.Item name="rating" label="Số sao" rules={[{ required: true }]}>
+            <Rate />
+          </Form.Item>
+          <Form.Item name="content" label="Nội dung">
+            <Input.TextArea rows={3} />
+          </Form.Item>
+        </Form>
+      </Modal>
     </div>
   );
 }

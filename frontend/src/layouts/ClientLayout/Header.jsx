@@ -22,6 +22,7 @@ export default function Header() {
   const menuItems = user
     ? [
         { key: 'orders', label: <Link to="/account/orders">Đơn hàng của tôi</Link> },
+        { key: 'addresses', label: <Link to="/account/addresses">Sổ địa chỉ</Link> },
         { key: 'profile', label: <Link to="/account/profile">Tài khoản</Link> },
         ...(user.role === 'admin'
           ? [

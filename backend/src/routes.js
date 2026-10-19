@@ -13,6 +13,7 @@ import stockRoutes from './modules/stock/stock.routes.js';
 import reportsRoutes from './modules/reports/reports.routes.js';
 import marketingRoutes from './modules/marketing/marketing.routes.js';
 import webhookRoutes from './modules/webhooks/webhooks.routes.js';
+import reviewRoutes, { adminReviewRouter } from './modules/reviews/reviews.routes.js';
 
 const router = Router();
 
@@ -29,6 +30,7 @@ router.use('/settings', settingsRoutes);
 router.use('/cart', cartRoutes);
 router.use('/addresses', addressRoutes);
 router.use('/orders', orderRoutes);
+router.use('/reviews', reviewRoutes);
 router.use('/webhooks', webhookRoutes);
 
 router.use('/admin/dashboard', dashboardRoutes);
@@ -40,6 +42,7 @@ router.use('/admin/orders', adminOrderRouter);
 router.use('/admin/stock', stockRoutes);
 router.use('/admin/reports', reportsRoutes);
 router.use('/admin/ai-marketing', marketingRoutes);
+router.use('/admin/reviews', adminReviewRouter);
 router.use('/ai', marketingRoutes);
 
 export default router;

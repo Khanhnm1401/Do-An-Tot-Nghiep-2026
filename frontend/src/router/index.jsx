@@ -15,6 +15,7 @@ import OrderSuccessPage from '../pages/client/OrderSuccess';
 import ProfilePage from '../pages/client/Account/Profile';
 import OrdersPage from '../pages/client/Account/Orders';
 import OrderDetailPage from '../pages/client/Account/OrderDetail';
+import AddressesPage from '../pages/client/Account/Addresses';
 import AdminDashboard from '../pages/admin/Dashboard';
 import ProductList from '../pages/admin/Products/ProductList';
 import ProductForm from '../pages/admin/Products/ProductForm';
@@ -78,6 +79,14 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <OrderDetailPage />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: 'account/addresses',
+        element: (
+          <PrivateRoute>
+            <AddressesPage />
           </PrivateRoute>
         ),
       },
