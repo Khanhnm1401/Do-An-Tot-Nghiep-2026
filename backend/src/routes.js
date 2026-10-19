@@ -10,6 +10,7 @@ import addressRoutes from './modules/addresses/addresses.routes.js';
 import orderRoutes, { adminOrderRouter } from './modules/orders/orders.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 import stockRoutes from './modules/stock/stock.routes.js';
+import reportsRoutes from './modules/reports/reports.routes.js';
 
 const router = Router();
 
@@ -34,5 +35,6 @@ router.use('/admin/brands', adminBrandRouter);
 router.use('/admin/settings', adminSettingsRouter);
 router.use('/admin/orders', adminOrderRouter);
 router.use('/admin/stock', stockRoutes);
+router.use('/admin/reports', reportsRoutes);
 
 export default router;
