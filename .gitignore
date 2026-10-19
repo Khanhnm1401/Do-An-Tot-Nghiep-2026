@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment (secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build
+dist/
+build/
+coverage/
+*.log
+
+# Uploads & crawl data (heavy / generated)
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/data/*.json
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Prisma
+backend/prisma/*.db
+backend/prisma/*.db-journal
