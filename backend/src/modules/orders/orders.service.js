@@ -273,7 +273,7 @@ export const adminGetById = async (id) => {
   return await withQr(order);
 };
 
-export const confirmPayment = async (adminId, id) => {
+export const confirmPayment = async (adminId, id, note) => {
   const order = await prisma.order.findUnique({
     where: { id },
     include: { items: true },
@@ -296,13 +296,49 @@ export const confirmPayment = async (adminId, id) => {
       orderId: id,
       fromStatus: order.status,
       toStatus: order.status,
-      changedBy: adminId,
-      note: 'Admin xác nhận đã nhận tiền chuyển khoản',
+      changedBy: adminId || null,
+      note: note || 'Admin xác nhận đã nhận tiền chuyển khoản',
     });
     return result;
   });
 
   return mapMoney(updated);
+};
+
+/** Tìm mã DH...... trong nội dung chuyển khoản (SePay / Casso) */
+export const extractOrderCode = (text = '') => {
+  const m = String(text).toUpperCase().match(/DH\d{6,}/);
+  return m ? m[0] : null;
+};
+
+export const confirmPaymentByTransfer = async ({ content, amount, source }) => {
+  const code = extractOrderCode(content);
+  if (!code) {
+    return { matched: false, message: 'Không tìm thấy mã đơn trong nội dung CK' };
+  }
+
+  const order = await prisma.order.findUnique({ where: { code } });
+  if (!order) {
+    return { matched: false, message: `Không có đơn ${code}` };
+  }
+  if (order.paymentStatus === 'paid') {
+    return { matched: true, alreadyPaid: true, orderCode: code };
+  }
+  if (order.paymentMethod !== 'bank_transfer' || order.status === 'cancelled') {
+    return { matched: false, message: `Đơn ${code} không hợp lệ để xác nhận CK` };
+  }
+  if (amount != null && Number(amount) < Number(order.total)) {
+    return {
+      matched: true,
+      underpaid: true,
+      orderCode: code,
+      expected: Number(order.total),
+      received: Number(amount),
+    };
+  }
+
+  await confirmPayment(null, order.id, `Webhook ${source || 'bank'}: ${content}`);
+  return { matched: true, paid: true, orderCode: code, orderId: order.id };
 };
 
 export const updateStatus = async (adminId, id, { status, note, cancelReason }) => {

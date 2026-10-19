@@ -12,6 +12,7 @@ import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 import stockRoutes from './modules/stock/stock.routes.js';
 import reportsRoutes from './modules/reports/reports.routes.js';
 import marketingRoutes from './modules/marketing/marketing.routes.js';
+import webhookRoutes from './modules/webhooks/webhooks.routes.js';
 
 const router = Router();
 
@@ -28,6 +29,7 @@ router.use('/settings', settingsRoutes);
 router.use('/cart', cartRoutes);
 router.use('/addresses', addressRoutes);
 router.use('/orders', orderRoutes);
+router.use('/webhooks', webhookRoutes);
 
 router.use('/admin/dashboard', dashboardRoutes);
 router.use('/admin/products', adminProductRouter);

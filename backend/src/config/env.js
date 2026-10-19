@@ -24,4 +24,5 @@ export const env = {
   geminiApiKey: process.env.GEMINI_API_KEY || '',
   geminiModel: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
   aiMock: process.env.AI_MOCK === 'true' || !process.env.GEMINI_API_KEY,
+  webhookSecret: process.env.WEBHOOK_SECRET || '',
 };
