@@ -21,4 +21,7 @@ export const env = {
     accountNo: process.env.BANK_ACCOUNT_NO || '',
     accountName: process.env.BANK_ACCOUNT_NAME || '',
   },
+  geminiApiKey: process.env.GEMINI_API_KEY || '',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+  aiMock: process.env.AI_MOCK === 'true' || !process.env.GEMINI_API_KEY,
 };

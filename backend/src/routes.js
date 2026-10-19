@@ -11,6 +11,7 @@ import orderRoutes, { adminOrderRouter } from './modules/orders/orders.routes.js
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 import stockRoutes from './modules/stock/stock.routes.js';
 import reportsRoutes from './modules/reports/reports.routes.js';
+import marketingRoutes from './modules/marketing/marketing.routes.js';
 
 const router = Router();
 
@@ -36,5 +37,7 @@ router.use('/admin/settings', adminSettingsRouter);
 router.use('/admin/orders', adminOrderRouter);
 router.use('/admin/stock', stockRoutes);
 router.use('/admin/reports', reportsRoutes);
+router.use('/admin/ai-marketing', marketingRoutes);
+router.use('/ai', marketingRoutes);
 
 export default router;

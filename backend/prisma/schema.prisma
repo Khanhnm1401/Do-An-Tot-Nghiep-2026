@@ -145,6 +145,8 @@ model Product {
   receiptItems   StockReceiptItem[]
   issueItems     StockIssueItem[]
   stockMovements StockMovement[]
+  chunks         ProductChunk[]
+  campaigns      MarketingCampaign[]
 
   @@index([nameUnaccent])
   @@index([categoryId])
@@ -351,4 +353,88 @@ model StockMovement {
 
   @@index([productId])
   @@map("stock_movements")
+}
+
+enum AiResultType {
+  analysis
+  plan
+  content
+}
+
+enum ContentChannel {
+  facebook
+  tiktok
+}
+
+enum ContentStatus {
+  draft
+  approved
+}
+
+model ProductChunk {
+  id         Int      @id @default(autoincrement())
+  productId  Int      @map("product_id")
+  chunkType  String   @map("chunk_type")
+  content    String   @db.Text
+  embedding  Json
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("product_chunks")
+}
+
+model MarketingCampaign {
+  id              Int       @id @default(autoincrement())
+  productId       Int       @map("product_id")
+  userId          Int       @map("user_id")
+  name            String
+  goal            String
+  targetAudience  String?   @map("target_audience") @db.Text
+  budget          Decimal?  @db.Decimal(14, 0)
+  startDate       DateTime? @map("start_date")
+  endDate         DateTime? @map("end_date")
+  channels        Json
+  status          String    @default("draft")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  product  Product             @relation(fields: [productId], references: [id])
+  results  AiResult[]
+  contents MarketingContent[]
+
+  @@map("marketing_campaigns")
+}
+
+model AiResult {
+  id         Int          @id @default(autoincrement())
+  campaignId Int?         @map("campaign_id")
+  productId  Int          @map("product_id")
+  type       AiResultType
+  input      Json
+  output     Json
+  modelName  String?      @map("model_name")
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  campaign MarketingCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@index([productId])
+  @@map("ai_results")
+}
+
+model MarketingContent {
+  id            Int            @id @default(autoincrement())
+  campaignId    Int?           @map("campaign_id")
+  channel       ContentChannel
+  title         String?
+  body          String         @db.Text
+  hashtags      String?
+  scheduledDate DateTime?      @map("scheduled_date")
+  status        ContentStatus  @default(draft)
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  campaign MarketingCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@map("marketing_contents")
 }
