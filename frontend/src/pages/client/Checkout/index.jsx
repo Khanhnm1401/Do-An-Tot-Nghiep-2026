@@ -17,6 +17,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { addressApi } from '../../../api/address.api';
 import { orderApi } from '../../../api/order.api';
+import { voucherApi } from '../../../api/voucher.api';
 import { useCartStore } from '../../../stores/cartStore';
 import { formatCurrency } from '../../../utils/formatCurrency';
 import axiosClient from '../../../api/axiosClient';
@@ -28,6 +29,8 @@ export default function CheckoutPage() {
   const fetchCart = useCartStore((s) => s.fetchCart);
   const setServerItems = useCartStore((s) => s.setServerItems);
   const [selectedAddressId, setSelectedAddressId] = useState(null);
+  const [voucherCode, setVoucherCode] = useState('');
+  const [appliedVoucher, setAppliedVoucher] = useState(null);
 
   const { data: addresses = [] } = useQuery({
     queryKey: ['addresses'],
@@ -62,10 +65,27 @@ export default function CheckoutPage() {
   const shippingFeeBase = Number(settings?.shipping_fee ?? 30000);
   const freeThreshold = Number(settings?.free_shipping_threshold ?? 500000);
   const shippingFee = subtotal >= freeThreshold ? 0 : shippingFeeBase;
-  const total = subtotal + shippingFee;
+  const discount = appliedVoucher?.discount || 0;
+  const total = Math.max(0, subtotal + shippingFee - discount);
+
+  const applyVoucher = useMutation({
+    mutationFn: () => voucherApi.apply(voucherCode, subtotal),
+    onSuccess: (res) => {
+      setAppliedVoucher(res.data);
+      message.success(`Áp dụng mã ${res.data.code}: -${formatCurrency(res.data.discount)}`);
+    },
+    onError: (e) => {
+      setAppliedVoucher(null);
+      message.error(e.message);
+    },
+  });
 
   const createOrder = useMutation({
-    mutationFn: (values) => orderApi.create(values),
+    mutationFn: (values) =>
+      orderApi.create({
+        ...values,
+        voucherCode: appliedVoucher?.code || undefined,
+      }),
     onSuccess: (res) => {
       setServerItems([]);
       message.success('Đặt hàng thành công');
@@ -162,6 +182,23 @@ export default function CheckoutPage() {
               <strong>{formatCurrency(i.product.price * i.quantity)}</strong>
             </div>
           ))}
+          <Space.Compact style={{ width: '100%', marginTop: 8, marginBottom: 12 }}>
+            <Input
+              placeholder="Mã giảm giá"
+              value={voucherCode}
+              onChange={(e) => {
+                setVoucherCode(e.target.value.toUpperCase());
+                setAppliedVoucher(null);
+              }}
+            />
+            <Button
+              loading={applyVoucher.isPending}
+              onClick={() => applyVoucher.mutate()}
+              disabled={!voucherCode.trim()}
+            >
+              Áp dụng
+            </Button>
+          </Space.Compact>
           <div style={{ borderTop: '1px solid #eee', paddingTop: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span>Tạm tính</span>
@@ -171,6 +208,12 @@ export default function CheckoutPage() {
               <span>Phí vận chuyển</span>
               <span>{shippingFee === 0 ? 'Miễn phí' : formatCurrency(shippingFee)}</span>
             </div>
+            {discount > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
+                <span>Giảm giá ({appliedVoucher.code})</span>
+                <span style={{ color: '#c0392b' }}>-{formatCurrency(discount)}</span>
+              </div>
+            )}
             <div
               style={{
                 display: 'flex',

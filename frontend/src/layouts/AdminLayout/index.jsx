@@ -10,6 +10,9 @@ import {
   BarChartOutlined,
   SettingOutlined,
   RobotOutlined,
+  UserOutlined,
+  StarOutlined,
+  TagOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -48,6 +51,21 @@ const items = [
     key: '/admin/reports',
     icon: <BarChartOutlined />,
     label: <Link to="/admin/reports">Báo cáo</Link>,
+  },
+  {
+    key: '/admin/customers',
+    icon: <UserOutlined />,
+    label: <Link to="/admin/customers">Khách hàng</Link>,
+  },
+  {
+    key: '/admin/reviews',
+    icon: <StarOutlined />,
+    label: <Link to="/admin/reviews">Đánh giá</Link>,
+  },
+  {
+    key: '/admin/vouchers',
+    icon: <TagOutlined />,
+    label: <Link to="/admin/vouchers">Voucher</Link>,
   },
   {
     key: '/admin/ai-marketing',

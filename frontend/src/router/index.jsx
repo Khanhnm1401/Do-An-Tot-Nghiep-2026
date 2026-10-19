@@ -29,6 +29,9 @@ import MovementsPage from '../pages/admin/Stock/Movements';
 import ReportsPage from '../pages/admin/Reports';
 import SettingsPage from '../pages/admin/Settings';
 import AiMarketingPage from '../pages/admin/AiMarketing';
+import CustomersPage from '../pages/admin/Customers';
+import AdminReviewsPage from '../pages/admin/Reviews';
+import VouchersPage from '../pages/admin/Vouchers';
 
 export const router = createBrowserRouter([
   {
@@ -112,6 +115,9 @@ export const router = createBrowserRouter([
       { path: 'stock/issues', element: <IssuesPage /> },
       { path: 'stock/movements', element: <MovementsPage /> },
       { path: 'reports', element: <ReportsPage /> },
+      { path: 'customers', element: <CustomersPage /> },
+      { path: 'reviews', element: <AdminReviewsPage /> },
+      { path: 'vouchers', element: <VouchersPage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: 'ai-marketing', element: <AiMarketingPage /> },
     ],
