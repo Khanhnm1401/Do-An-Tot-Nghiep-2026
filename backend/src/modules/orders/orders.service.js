@@ -20,16 +20,21 @@ const mapMoney = (order) => ({
   })),
 });
 
-const withQr = (order) => {
+const withQr = async (order) => {
   const mapped = mapMoney(order);
   if (
     mapped.paymentMethod === 'bank_transfer' &&
     ['awaiting_payment', 'unpaid'].includes(mapped.paymentStatus) &&
     mapped.status === 'pending'
   ) {
+    const bankRow = await prisma.setting.findUnique({ where: { key: 'bank_info' } });
+    const bank = bankRow?.value || {};
     mapped.qrUrl = buildVietQrUrl({
       amount: mapped.total,
       addInfo: mapped.code,
+      accountName: bank.account_name,
+      bankId: bank.bank_id,
+      accountNo: bank.account_no,
     });
   }
   return mapped;
@@ -130,7 +135,7 @@ export const createOrder = async (userId, payload) => {
     return created;
   });
 
-  return withQr(
+  return await withQr(
     await prisma.order.findUnique({
       where: { id: order.id },
       include: orderInclude,
@@ -166,7 +171,7 @@ export const getByCodeForUser = async (userId, code) => {
     include: orderInclude,
   });
   if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
-  return withQr(order);
+  return await withQr(order);
 };
 
 export const cancelByCustomer = async (userId, code, reason) => {
@@ -265,7 +270,7 @@ export const adminGetById = async (id) => {
     include: orderInclude,
   });
   if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
-  return withQr(order);
+  return await withQr(order);
 };
 
 export const confirmPayment = async (adminId, id) => {
