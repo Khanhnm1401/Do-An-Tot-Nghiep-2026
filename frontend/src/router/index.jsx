@@ -32,6 +32,7 @@ import AiMarketingPage from '../pages/admin/AiMarketing';
 import CustomersPage from '../pages/admin/Customers';
 import AdminReviewsPage from '../pages/admin/Reviews';
 import VouchersPage from '../pages/admin/Vouchers';
+import BannersPage from '../pages/admin/Banners';
 
 export const router = createBrowserRouter([
   {
@@ -118,6 +119,7 @@ export const router = createBrowserRouter([
       { path: 'customers', element: <CustomersPage /> },
       { path: 'reviews', element: <AdminReviewsPage /> },
       { path: 'vouchers', element: <VouchersPage /> },
+      { path: 'banners', element: <BannersPage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: 'ai-marketing', element: <AiMarketingPage /> },
     ],

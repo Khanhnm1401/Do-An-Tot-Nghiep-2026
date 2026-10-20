@@ -278,6 +278,28 @@ async function main() {
     });
   }
 
+  const bannerCount = await prisma.banner.count();
+  if (bannerCount === 0) {
+    await prisma.banner.createMany({
+      data: [
+        {
+          imageUrl:
+            'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=1200&h=400&fit=crop',
+          link: '/search',
+          sortOrder: 0,
+          isActive: true,
+        },
+        {
+          imageUrl:
+            'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1200&h=400&fit=crop',
+          link: '/category/cham-soc-da',
+          sortOrder: 1,
+          isActive: true,
+        },
+      ],
+    });
+  }
+
   await prisma.voucher.upsert({
     where: { code: 'SALE10' },
     update: {},

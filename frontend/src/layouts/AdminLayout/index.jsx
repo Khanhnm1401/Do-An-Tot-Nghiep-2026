@@ -13,6 +13,7 @@ import {
   UserOutlined,
   StarOutlined,
   TagOutlined,
+  PictureOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -66,6 +67,11 @@ const items = [
     key: '/admin/vouchers',
     icon: <TagOutlined />,
     label: <Link to="/admin/vouchers">Voucher</Link>,
+  },
+  {
+    key: '/admin/banners',
+    icon: <PictureOutlined />,
+    label: <Link to="/admin/banners">Banner</Link>,
   },
   {
     key: '/admin/ai-marketing',
