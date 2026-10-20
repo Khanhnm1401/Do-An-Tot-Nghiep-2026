@@ -51,15 +51,16 @@ cd frontend && npm install --legacy-peer-deps && npm run dev
 - [x] FE khách: layout, trang chủ, login/register, danh mục, tìm kiếm, chi tiết SP, giỏ hàng
 - [x] FE admin: layout, dashboard cơ bản, CRUD sản phẩm, danh mục
 
-### Chưa làm được (giai đoạn 1)
-- [ ] Upload ảnh thật (multer) – đang nhập URL
-- [ ] Gợi ý tìm kiếm khi gõ (API có, UI chưa gắn debounce)
-- [ ] Gallery nhiều ảnh / sản phẩm liên quan
-- [ ] Banner CRUD trên UI
-- [ ] Responsive tinh chỉnh mobile
+### Đã bổ sung (giai đoạn 1 – hoàn thiện)
+- [x] Upload ảnh thật (multer) – `/api/admin/upload` + form SP / banner
+- [x] Gợi ý tìm kiếm khi gõ (debounce 300ms + AutoComplete)
+- [x] Gallery nhiều ảnh trên chi tiết SP + sản phẩm liên quan cùng danh mục
+- [x] Banner CRUD trên UI admin (`/admin/banners`)
+- [x] Responsive mobile: header drawer, tìm kiếm, ẩn menu ngang, layout giỏ/home
 
 ### Commit tiêu biểu
-- `2fda1db` – khởi tạo website giai đoạn 1
+- `2fda1db` – khởi tạo website giai đoạn 1  
+- *(giai đoạn 1 hoàn thiện)* – upload, suggest UI, gallery, banner, responsive
 
 ---
 
