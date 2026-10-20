@@ -11,7 +11,15 @@ export default function ClientLayout() {
     <Layout style={{ minHeight: '100vh' }}>
       <Header />
       <CategoryMenu />
-      <Content style={{ maxWidth: 1200, width: '100%', margin: '0 auto', padding: '24px 16px' }}>
+      <Content
+        style={{
+          maxWidth: 1200,
+          width: '100%',
+          margin: '0 auto',
+          padding: '16px 12px 24px',
+          boxSizing: 'border-box',
+        }}
+      >
         <Outlet />
       </Content>
       <Footer />

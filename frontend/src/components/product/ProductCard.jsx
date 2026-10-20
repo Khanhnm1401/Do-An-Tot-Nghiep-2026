@@ -26,7 +26,7 @@ export default function ProductCard({ product }) {
           <img
             alt={product.name}
             src={image}
-            style={{ width: '100%', height: 220, objectFit: 'cover' }}
+            style={{ width: '100%', height: 'clamp(140px, 28vw, 220px)', objectFit: 'cover' }}
           />
         </Link>
       }

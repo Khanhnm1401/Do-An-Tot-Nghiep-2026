@@ -1,14 +1,21 @@
-import { Menu } from 'antd';
+import { Grid, Menu } from 'antd';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { categoryApi } from '../../api/category.api';
 
+const { useBreakpoint } = Grid;
+
 export default function CategoryMenu() {
   const navigate = useNavigate();
+  const screens = useBreakpoint();
+  const isMobile = !screens.md;
+
   const { data } = useQuery({
     queryKey: ['categories'],
     queryFn: async () => (await categoryApi.tree()).data,
   });
+
+  if (isMobile) return null;
 
   const items = (data || []).map((c) => ({
     key: c.slug,

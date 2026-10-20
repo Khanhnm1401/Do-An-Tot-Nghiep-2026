@@ -73,12 +73,20 @@ export default function CartPage() {
   return (
     <div>
       <Typography.Title level={3}>Giỏ hàng</Typography.Title>
-      <Table rowKey={(r) => r.product.id} columns={columns} dataSource={items} pagination={false} />
+      <Table
+        rowKey={(r) => r.product.id}
+        columns={columns}
+        dataSource={items}
+        pagination={false}
+        scroll={{ x: 640 }}
+      />
       <div style={{ textAlign: 'right', marginTop: 24 }}>
         <Typography.Title level={4}>Tạm tính: {formatCurrency(subtotal)}</Typography.Title>
         <Button
           type="primary"
           size="large"
+          block
+          style={{ maxWidth: 320, marginLeft: 'auto' }}
           onClick={() => {
             if (!user) {
               message.info('Vui lòng đăng nhập để thanh toán');
