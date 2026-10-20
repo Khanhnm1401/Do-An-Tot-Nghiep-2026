@@ -1,8 +1,24 @@
-import { Button, Form, Input, InputNumber, Select, Switch, Card, message, Spin } from 'antd';
+import {
+  Button,
+  Form,
+  Input,
+  InputNumber,
+  Select,
+  Switch,
+  Card,
+  Upload,
+  Image,
+  Space,
+  message,
+  Spin,
+} from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useState } from 'react';
 import { adminProductApi } from '../../../api/product.api';
 import { adminCategoryApi } from '../../../api/category.api';
+import { uploadApi } from '../../../api/admin/upload.api';
 import axiosClient from '../../../api/axiosClient';
 
 export default function ProductForm() {
@@ -10,6 +26,8 @@ export default function ProductForm() {
   const isEdit = Boolean(id);
   const navigate = useNavigate();
   const [form] = Form.useForm();
+  const [fileList, setFileList] = useState([]);
+  const [uploading, setUploading] = useState(false);
 
   const { data: categories } = useQuery({
     queryKey: ['admin-categories'],
@@ -27,17 +45,29 @@ export default function ProductForm() {
     queryFn: async () => {
       const res = await adminProductApi.getById(id);
       const p = res.data;
-      form.setFieldsValue({
-        ...p,
-        imageUrl: p.images?.[0]?.imageUrl,
-      });
+      form.setFieldsValue({ ...p });
+      setFileList(
+        (p.images || []).map((img, idx) => ({
+          uid: String(img.id || idx),
+          name: `image-${idx}`,
+          status: 'done',
+          url: img.imageUrl,
+        })),
+      );
       return p;
     },
   });
 
   const save = useMutation({
-    mutationFn: (values) =>
-      isEdit ? adminProductApi.update(id, values) : adminProductApi.create(values),
+    mutationFn: (values) => {
+      const imageUrls = fileList
+        .map((f) => f.url || f.response?.url)
+        .filter(Boolean);
+      const payload = { ...values, imageUrls, imageUrl: imageUrls[0] };
+      return isEdit
+        ? adminProductApi.update(id, payload)
+        : adminProductApi.create(payload);
+    },
     onSuccess: () => {
       message.success(isEdit ? 'Đã cập nhật' : 'Đã tạo sản phẩm');
       navigate('/admin/products');
@@ -48,6 +78,21 @@ export default function ProductForm() {
   const categoryOptions = (categories || [])
     .filter((c) => c.parentId)
     .map((c) => ({ value: c.id, label: c.name }));
+
+  const customUpload = async ({ file, onSuccess, onError }) => {
+    try {
+      setUploading(true);
+      const res = await uploadApi.files(file);
+      const url = res.data.url || res.data.urls?.[0];
+      onSuccess({ url });
+      message.success('Upload thành công');
+    } catch (e) {
+      onError(e);
+      message.error(e.message || 'Upload thất bại');
+    } finally {
+      setUploading(false);
+    }
+  };
 
   if (isEdit && isLoading) return <Spin />;
 
@@ -86,9 +131,59 @@ export default function ProductForm() {
         <Form.Item name="stockQuantity" label="Tồn kho">
           <InputNumber style={{ width: '100%' }} min={0} />
         </Form.Item>
-        <Form.Item name="imageUrl" label="URL ảnh">
-          <Input placeholder="https://..." />
+
+        <Form.Item label="Ảnh sản phẩm (upload hoặc dán URL)">
+          <Upload
+            listType="picture-card"
+            fileList={fileList}
+            customRequest={customUpload}
+            multiple
+            accept="image/*"
+            onChange={({ fileList: next }) => {
+              setFileList(
+                next.map((f) => ({
+                  ...f,
+                  url: f.url || f.response?.url,
+                })),
+              );
+            }}
+            onPreview={(file) => window.open(file.url || file.thumbUrl, '_blank')}
+          >
+            {fileList.length >= 8 ? null : (
+              <div>
+                <PlusOutlined />
+                <div style={{ marginTop: 8 }}>{uploading ? 'Đang tải...' : 'Upload'}</div>
+              </div>
+            )}
+          </Upload>
+          <Space.Compact style={{ width: '100%', maxWidth: 480, marginTop: 8 }}>
+            <Input
+              id="manual-image-url"
+              placeholder="Hoặc dán URL ảnh rồi Enter"
+              onPressEnter={(e) => {
+                const url = e.target.value.trim();
+                if (!url) return;
+                setFileList((prev) => [
+                  ...prev,
+                  {
+                    uid: `url-${Date.now()}`,
+                    name: 'url',
+                    status: 'done',
+                    url,
+                  },
+                ]);
+                e.target.value = '';
+              }}
+            />
+          </Space.Compact>
+          {fileList[0]?.url && (
+            <div style={{ marginTop: 8 }}>
+              <Image src={fileList[0].url} width={80} style={{ borderRadius: 8 }} />
+              <span style={{ marginLeft: 8, color: '#888' }}>Ảnh đầu = ảnh chính</span>
+            </div>
+          )}
         </Form.Item>
+
         <Form.Item name="description" label="Mô tả">
           <Input.TextArea rows={3} />
         </Form.Item>

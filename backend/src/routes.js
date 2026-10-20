@@ -16,6 +16,8 @@ import webhookRoutes from './modules/webhooks/webhooks.routes.js';
 import reviewRoutes, { adminReviewRouter } from './modules/reviews/reviews.routes.js';
 import customersRoutes from './modules/customers/customers.routes.js';
 import voucherRoutes, { adminVoucherRouter } from './modules/vouchers/vouchers.routes.js';
+import uploadRoutes from './modules/uploads/uploads.routes.js';
+import bannersRoutes from './modules/banners/banners.routes.js';
 
 const router = Router();
 
@@ -48,6 +50,8 @@ router.use('/admin/ai-marketing', marketingRoutes);
 router.use('/admin/reviews', adminReviewRouter);
 router.use('/admin/customers', customersRoutes);
 router.use('/admin/vouchers', adminVoucherRouter);
+router.use('/admin/upload', uploadRoutes);
+router.use('/admin/banners', bannersRoutes);
 router.use('/ai', marketingRoutes);
 
 export default router;

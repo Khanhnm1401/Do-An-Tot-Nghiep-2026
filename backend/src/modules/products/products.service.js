@@ -110,7 +110,28 @@ export const getBySlug = async (slug) => {
     },
   });
   if (!product) throw new ApiError(404, 'Không tìm thấy sản phẩm');
-  return toNumber(product);
+
+  const related = await prisma.product.findMany({
+    where: {
+      isActive: true,
+      isDeleted: false,
+      categoryId: product.categoryId,
+      id: { not: product.id },
+    },
+    include: productInclude,
+    take: 8,
+    orderBy: { soldCount: 'desc' },
+  });
+
+  return { ...toNumber(product), related: related.map(toNumber) };
+};
+
+const normalizeImageUrls = (data) => {
+  if (Array.isArray(data.imageUrls) && data.imageUrls.length) {
+    return data.imageUrls.map(String).filter(Boolean);
+  }
+  if (data.imageUrl) return [String(data.imageUrl)];
+  return [];
 };
 
 export const adminList = async (query) => {
@@ -156,6 +177,7 @@ export const create = async (data) => {
   }
 
   const sku = data.sku || `SKU${Date.now()}`;
+  const imageUrls = normalizeImageUrls(data);
   const product = await prisma.product.create({
     data: {
       sku,
@@ -176,9 +198,13 @@ export const create = async (data) => {
       howToUse: data.howToUse || null,
       isActive: data.isActive ?? true,
       isFeatured: data.isFeatured ?? false,
-      images: data.imageUrl
+      images: imageUrls.length
         ? {
-            create: [{ imageUrl: data.imageUrl, isMain: true, sortOrder: 0 }],
+            create: imageUrls.map((imageUrl, idx) => ({
+              imageUrl,
+              isMain: idx === 0,
+              sortOrder: idx,
+            })),
           }
         : undefined,
     },
@@ -234,10 +260,16 @@ export const update = async (id, data) => {
     include: productInclude,
   });
 
-  if (data.imageUrl) {
+  const imageUrls = normalizeImageUrls(data);
+  if (imageUrls.length) {
     await prisma.productImage.deleteMany({ where: { productId: id } });
-    await prisma.productImage.create({
-      data: { productId: id, imageUrl: data.imageUrl, isMain: true },
+    await prisma.productImage.createMany({
+      data: imageUrls.map((imageUrl, idx) => ({
+        productId: id,
+        imageUrl,
+        isMain: idx === 0,
+        sortOrder: idx,
+      })),
     });
   }
 
