@@ -183,8 +183,8 @@ AI_MOCK=true             # true = demo không cần key; false + có key = gọi
 | Việc | Trạng thái | Ghi chú |
 |---|---|---|
 | **Socket.io chat khách ↔ admin** | ✅ Hoàn thành | Widget khách + `/admin/chat` + rooms realtime |
-| Google login | ⏳ Tiếp theo | OAuth Google + `googleId` / `avatarUrl` |
-| Chatbot khách (RAG) | ⏳ Sau Google | Trả lời FAQ/SP bằng RAG |
+| **Google login** | ✅ Hoàn thành | `POST /auth/google` + nút Google trên trang Login |
+| Chatbot khách (RAG) | ⏳ Tiếp theo | Trả lời FAQ/SP bằng RAG |
 
 ### Socket.io chat – đã làm
 - [x] Schema `chat_conversations` + `chat_messages`; User hỗ trợ `googleId` / `avatarUrl` / `passwordHash` optional
@@ -192,6 +192,12 @@ AI_MOCK=true             # true = demo không cần key; false + có key = gọi
 - [x] Socket.io JWT handshake; events `chat:join`, `chat:send`, `chat:message`
 - [x] FE: nút chat nổi (khách đã login) + trang Admin **Chat khách**
 - [x] Disconnect socket khi logout
+
+### Google login – đã làm
+- [x] Backend verify ID token (`google-auth-library`) → tạo/liên kết user theo `googleId` + email
+- [x] FE `@react-oauth/google` trên trang Đăng nhập
+- [x] Env: `GOOGLE_CLIENT_ID` (backend) + `VITE_GOOGLE_CLIENT_ID` (frontend)
+- [x] Tài khoản chỉ Google không dùng mật khẩu → báo rõ khi login email/pass
 
 ## Checklist còn lại / làm sau (ưu tiên nếu còn thời gian)
 
@@ -227,4 +233,5 @@ GĐ3  71911bf  feat: API quản lý kho
 GĐ4  70fd355  feat: module AI Marketing + RAG
      c18eb00  feat: UI Admin AI Marketing
 Mở rộng  feat: Socket.io chat realtime khách–admin
+         feat: Google login OAuth
 ```

@@ -15,3 +15,9 @@ export const loginSchema = z.object({
     password: z.string().min(1, 'Vui lòng nhập mật khẩu'),
   }),
 });
+
+export const googleLoginSchema = z.object({
+  body: z.object({
+    idToken: z.string().min(10, 'Thiếu idToken Google'),
+  }),
+});

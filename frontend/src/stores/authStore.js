@@ -22,22 +22,36 @@ export const useAuthStore = create((set, get) => ({
     set({ user: null, token: null });
   },
 
+  afterLogin: async (user, token) => {
+    get().setSession(user, token);
+    const localItems = useCartStore.getState().items.map((i) => ({
+      productId: i.product.id,
+      quantity: i.quantity,
+    }));
+    if (localItems.length) {
+      const merged = await cartApi.merge(localItems);
+      useCartStore.getState().setServerItems(merged.data);
+    } else {
+      await useCartStore.getState().fetchCart();
+    }
+    return user;
+  },
+
   login: async (payload) => {
     set({ loading: true });
     try {
       const res = await authApi.login(payload);
-      get().setSession(res.data.user, res.data.token);
-      const localItems = useCartStore.getState().items.map((i) => ({
-        productId: i.product.id,
-        quantity: i.quantity,
-      }));
-      if (localItems.length) {
-        const merged = await cartApi.merge(localItems);
-        useCartStore.getState().setServerItems(merged.data);
-      } else {
-        await useCartStore.getState().fetchCart();
-      }
-      return res.data.user;
+      return await get().afterLogin(res.data.user, res.data.token);
+    } finally {
+      set({ loading: false });
+    }
+  },
+
+  loginWithGoogle: async (idToken) => {
+    set({ loading: true });
+    try {
+      const res = await authApi.googleLogin(idToken);
+      return await get().afterLogin(res.data.user, res.data.token);
     } finally {
       set({ loading: false });
     }
