@@ -215,7 +215,7 @@ export default function CustomerChatWidget() {
                         <div style={{ marginTop: 8, fontSize: 12 }}>
                           {m.products.slice(0, 3).map((p) => (
                             <div key={p.id}>
-                              <Link to={`/products/${p.slug || p.id}`}>{p.name}</Link>
+                              <Link to={`/product/${p.slug || p.id}`}>{p.name}</Link>
                             </div>
                           ))}
                         </div>
