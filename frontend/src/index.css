@@ -1,4 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap');
+
+:root {
+  --blush: #e8c7b8;
+  --blush-deep: #d4a99a;
+  --cream: #faf9f6;
+  --white: #ffffff;
+  --dusty: #a67c6d;
+  --dusty-deep: #8b6358;
+  --earth: #c4785a;
+  --text: #3d2c28;
+  --text-muted: #7a655c;
+  --footer: #5c4033;
+  --border: #ede4dc;
+  --star: #e8a87c;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+}
 
 * {
   box-sizing: border-box;
@@ -12,12 +29,247 @@ body,
 }
 
 body {
-  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
-  background: #f7f4ef;
-  color: #1f2a24;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+.brand-font {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.gs-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.gs-promo-bar {
+  background: linear-gradient(90deg, var(--blush-deep), var(--blush), #f0d6ca);
+  color: var(--text);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+}
+
+.gs-header-main {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.gs-nav-bar {
+  background: var(--blush);
+  border-bottom: 1px solid var(--blush-deep);
+}
+
+.gs-nav-bar .ant-menu {
+  background: transparent !important;
+  border: none !important;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.gs-nav-bar .ant-menu-item:hover,
+.gs-nav-bar .ant-menu-submenu-title:hover {
+  color: var(--dusty-deep) !important;
+}
+
+.gs-product-card {
+  height: 100%;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: var(--white);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gs-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(92, 64, 51, 0.1);
+}
+
+.gs-product-card .ant-card-body {
+  padding: 12px 14px 14px !important;
+}
+
+.gs-discount-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: var(--earth);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.gs-price {
+  color: var(--earth);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.gs-sort-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.gs-sort-tab {
+  background: none;
+  border: none;
+  padding: 10px 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+
+.gs-sort-tab.active {
+  color: var(--earth);
+  font-weight: 600;
+  border-bottom-color: var(--earth);
+}
+
+.gs-sidebar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.gs-sidebar h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.gs-sidebar a,
+.gs-sidebar button.linkish {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 0;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.gs-sidebar a:hover,
+.gs-sidebar a.active,
+.gs-sidebar button.linkish:hover,
+.gs-sidebar button.linkish.active {
+  color: var(--dusty-deep);
+  font-weight: 600;
+}
+
+.gs-trust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 12px;
+}
+
+.gs-trust-item {
+  text-align: center;
+  padding: 8px;
+}
+
+.gs-trust-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--dusty-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.gs-section-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 16px;
+}
+
+.gs-brand-strip {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 8px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.gs-brand-chip {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@keyframes gs-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gs-fade-up {
+  animation: gs-fade-up 0.45s ease both;
+}
+
+@media (max-width: 768px) {
+  .gs-trust {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gs-section-title {
+    font-size: 22px;
+  }
+
+  .pd-thumbs {
+    flex-direction: row !important;
+    max-height: none !important;
+    width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    order: 2;
+  }
 }

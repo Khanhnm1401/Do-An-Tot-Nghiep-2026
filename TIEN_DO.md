@@ -1,8 +1,8 @@
 # TIẾN ĐỘ TOÀN DỰ ÁN – WEBSITE TMĐT + AI MARKETING
 
-> Cập nhật: **19/10/2026**  
+> Cập nhật: **24/10/2026**  
 > Repo: https://github.com/Khanhnm1401/Do-An-Tot-Nghiep-2026  
-> Công nghệ: **React + Vite + Ant Design** · **Node.js + Express + Prisma** · **PostgreSQL**
+> Công nghệ: **React + Vite + Ant Design** · **Node.js + Express + Prisma** · **PostgreSQL** · **Socket.io**
 
 ---
 
@@ -110,6 +110,7 @@ cd frontend && npm install --legacy-peer-deps && npm run dev
 - [x] Xuất Excel báo cáo (`exceljs`)
 - [x] Quản lý khách hàng / khóa tài khoản UI
 - [x] Ẩn review vi phạm
+- [x] Kho: Excel toàn bộ tồn + AI phân tích bán chạy/chậm, tạo phiếu nhập nháp chờ admin duyệt
 
 ### Commit tiêu biểu
 - `71911bf` – API kho  
@@ -132,13 +133,15 @@ cd frontend && npm install --legacy-peer-deps && npm run dev
 - [x] FE Admin **AI Marketing**: chọn SP → reindex → phân tích → kế hoạch (biểu đồ ngân sách + lịch) → sinh content → lưu
 - [x] Kết quả AI lưu DB để xem lại / báo cáo đồ án
 
-### Chưa làm được (giai đoạn 4 / mở rộng)
+### Chưa làm được (giai đoạn 4 / mở rộng) — làm sau
 - [ ] Đổi Docker sang image `pgvector/pgvector:pg16` (hiện embedding lưu **JSON** + cosine trong Node; đủ demo, chưa dùng chỉ mục vector DB)
 - [ ] Nút “AI Marketing” ngay trên trang chi tiết sản phẩm phía storefront
 - [ ] So sánh chất lượng **có RAG / không RAG** (bảng đánh giá 20 SP cho báo cáo)
 - [ ] Crawl Tiki hàng loạt 200–500 SP + script fake orders dài hạn
 - [ ] Chatbot tư vấn sản phẩm (RAG) phía khách
-- [ ] Fine-tuning / tự đăng ads (ngoài phạm vi bắt buộc)
+- [ ] **Thanh toán MoMo** (redirect + IPN) — hiện chỉ COD / CK + VietQR
+- [ ] **WebSocket** realtime (thông báo đơn / trạng thái) — hiện chưa có
+- [ ] **Auto-post** đăng bài quảng cáo tự động lên MXH theo nội dung AI đã tạo (ngoài phạm vi bắt buộc)
 
 ### Biến môi trường AI (`backend/.env`)
 ```env
@@ -175,14 +178,34 @@ AI_MOCK=true             # true = demo không cần key; false + có key = gọi
 | Ẩn review vi phạm | ✅ |
 | Voucher / mã giảm giá | ✅ |
 
-## Checklist còn lại (ưu tiên nếu còn thời gian)
+## Mở rộng sau GĐ4 – Realtime & Auth (đang làm)
+
+| Việc | Trạng thái | Ghi chú |
+|---|---|---|
+| **Socket.io chat khách ↔ admin** | ✅ Hoàn thành | Widget khách + `/admin/chat` + rooms realtime |
+| Google login | ⏳ Tiếp theo | OAuth Google + `googleId` / `avatarUrl` |
+| Chatbot khách (RAG) | ⏳ Sau Google | Trả lời FAQ/SP bằng RAG |
+
+### Socket.io chat – đã làm
+- [x] Schema `chat_conversations` + `chat_messages`; User hỗ trợ `googleId` / `avatarUrl` / `passwordHash` optional
+- [x] REST: `/api/chat/*` (khách), `/api/admin/chat/*` (admin)
+- [x] Socket.io JWT handshake; events `chat:join`, `chat:send`, `chat:message`
+- [x] FE: nút chat nổi (khách đã login) + trang Admin **Chat khách**
+- [x] Disconnect socket khi logout
+
+## Checklist còn lại / làm sau (ưu tiên nếu còn thời gian)
 
 | Ưu tiên | Việc |
 |---|---|
 | Cao | Bật Gemini thật (`GEMINI_API_KEY`) + tắt `AI_MOCK` để demo thuyết phục |
 | Cao | Viết báo cáo / slide + quay video demo 8 bước AI |
-| Trung bình | Upload ảnh (multer), pgvector thật + đánh giá RAG vs non-RAG |
-| Thấp | Chatbot khách, crawl Tiki lớn, banner CRUD |
+| Trung bình | pgvector thật + đánh giá RAG vs non-RAG |
+| Trung bình | **MoMo** (cổng thanh toán + IPN) |
+| Trung bình | WebSocket thông báo realtime đơn hàng (ngoài chat) |
+| Thấp | **Auto-post** nội dung AI lên Facebook/TikTok |
+| Thấp | Crawl Tiki lớn |
+
+> **Lưu ý DB:** GlowSkin dùng **PostgreSQL** (Docker volume `pgdata`). Đồ án tham chiếu (Bếp Sạch Việt) dùng **MySQL** — khác hệ quản trị CSDL.
 
 ---
 
@@ -203,4 +226,5 @@ GĐ3  71911bf  feat: API quản lý kho
      08f97b3  feat: khách hàng, ẩn review, API voucher
 GĐ4  70fd355  feat: module AI Marketing + RAG
      c18eb00  feat: UI Admin AI Marketing
+Mở rộng  feat: Socket.io chat realtime khách–admin
 ```

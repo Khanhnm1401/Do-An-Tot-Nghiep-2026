@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { authApi } from '../api/auth.api';
 import { cartApi } from '../api/cart.api';
 import { useCartStore } from './cartStore';
+import { disconnectSocket } from '../lib/socket';
 
 export const useAuthStore = create((set, get) => ({
   user: JSON.parse(localStorage.getItem('user') || 'null'),
@@ -15,6 +16,7 @@ export const useAuthStore = create((set, get) => ({
   },
 
   logout: () => {
+    disconnectSocket();
     localStorage.removeItem('user');
     localStorage.removeItem('token');
     set({ user: null, token: null });

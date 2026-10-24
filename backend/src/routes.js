@@ -18,6 +18,7 @@ import customersRoutes from './modules/customers/customers.routes.js';
 import voucherRoutes, { adminVoucherRouter } from './modules/vouchers/vouchers.routes.js';
 import uploadRoutes from './modules/uploads/uploads.routes.js';
 import bannersRoutes from './modules/banners/banners.routes.js';
+import chatRoutes, { adminChatRouter } from './modules/chat/chat.routes.js';
 
 const router = Router();
 
@@ -36,6 +37,7 @@ router.use('/addresses', addressRoutes);
 router.use('/orders', orderRoutes);
 router.use('/reviews', reviewRoutes);
 router.use('/vouchers', voucherRoutes);
+router.use('/chat', chatRoutes);
 router.use('/webhooks', webhookRoutes);
 
 router.use('/admin/dashboard', dashboardRoutes);
@@ -52,6 +54,7 @@ router.use('/admin/customers', customersRoutes);
 router.use('/admin/vouchers', adminVoucherRouter);
 router.use('/admin/upload', uploadRoutes);
 router.use('/admin/banners', bannersRoutes);
+router.use('/admin/chat', adminChatRouter);
 router.use('/ai', marketingRoutes);
 
 export default router;

@@ -26,6 +26,36 @@ export const createReceipt = asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, data });
 });
 
+export const approveReceipt = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: await service.approveReceipt(req.user.id, req.params.id) });
+});
+
+export const rejectReceipt = asyncHandler(async (req, res) => {
+  res.json({
+    success: true,
+    data: await service.rejectReceipt(req.user.id, req.params.id, req.body?.reason),
+  });
+});
+
+export const inventoryAlerts = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: await service.getInventoryInsights(req.query.days) });
+});
+
+export const exportInventory = asyncHandler(async (_req, res) => {
+  const buffer = await service.exportInventoryExcel();
+  res.setHeader(
+    'Content-Type',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  );
+  res.setHeader('Content-Disposition', 'attachment; filename="ton-kho.xlsx"');
+  res.send(Buffer.from(buffer));
+});
+
+export const aiSuggestImport = asyncHandler(async (req, res) => {
+  const data = await service.aiSuggestImport(req.user.id, req.body || req.query);
+  res.status(201).json({ success: true, data });
+});
+
 export const listIssues = asyncHandler(async (req, res) => {
   res.json({ success: true, data: await service.listIssues(req.query) });
 });

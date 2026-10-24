@@ -4,9 +4,11 @@ import {
   Form,
   Input,
   InputNumber,
+  Popconfirm,
   Select,
   Space,
   Table,
+  Tag,
   Typography,
   message,
 } from 'antd';
@@ -15,6 +17,12 @@ import { useState } from 'react';
 import { stockApi } from '../../../api/admin/stock.api';
 import { adminProductApi } from '../../../api/product.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
+
+const STATUS_MAP = {
+  draft: { color: 'gold', label: 'Chờ duyệt' },
+  approved: { color: 'green', label: 'Đã nhập' },
+  rejected: { color: 'red', label: 'Từ chối' },
+};
 
 export default function ReceiptsPage() {
   const [showForm, setShowForm] = useState(false);
@@ -36,14 +44,37 @@ export default function ReceiptsPage() {
     queryFn: async () => (await stockApi.suppliers()).data,
   });
 
+  const invalidate = () => {
+    qc.invalidateQueries({ queryKey: ['stock-receipts'] });
+    qc.invalidateQueries({ queryKey: ['stock-inventory'] });
+    qc.invalidateQueries({ queryKey: ['stock-alerts'] });
+  };
+
   const create = useMutation({
     mutationFn: (values) => stockApi.createReceipt(values),
     onSuccess: () => {
       message.success('Đã tạo phiếu nhập');
       setShowForm(false);
       form.resetFields();
-      qc.invalidateQueries({ queryKey: ['stock-receipts'] });
-      qc.invalidateQueries({ queryKey: ['stock-inventory'] });
+      invalidate();
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const approve = useMutation({
+    mutationFn: (id) => stockApi.approveReceipt(id),
+    onSuccess: () => {
+      message.success('Đã duyệt — tồn kho đã cộng');
+      invalidate();
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const reject = useMutation({
+    mutationFn: (id) => stockApi.rejectReceipt(id),
+    onSuccess: () => {
+      message.success('Đã từ chối phiếu');
+      invalidate();
     },
     onError: (e) => message.error(e.message),
   });
@@ -156,6 +187,22 @@ export default function ReceiptsPage() {
         columns={[
           { title: 'Mã', dataIndex: 'code' },
           {
+            title: 'Nguồn',
+            dataIndex: 'source',
+            width: 90,
+            render: (v) =>
+              v === 'ai' ? <Tag color="purple">AI</Tag> : <Tag>Thủ công</Tag>,
+          },
+          {
+            title: 'Trạng thái',
+            dataIndex: 'status',
+            width: 120,
+            render: (s) => {
+              const m = STATUS_MAP[s] || STATUS_MAP.approved;
+              return <Tag color={m.color}>{m.label}</Tag>;
+            },
+          },
+          {
             title: 'NCC',
             dataIndex: ['supplier', 'name'],
             render: (v) => v || '—',
@@ -174,16 +221,53 @@ export default function ReceiptsPage() {
             title: 'Số dòng',
             render: (_, row) => row.items?.length || 0,
           },
+          {
+            title: 'Duyệt',
+            width: 180,
+            render: (_, row) =>
+              row.status === 'draft' ? (
+                <Space>
+                  <Button
+                    type="primary"
+                    size="small"
+                    loading={approve.isPending}
+                    onClick={() => approve.mutate(row.id)}
+                  >
+                    Duyệt nhập
+                  </Button>
+                  <Popconfirm
+                    title="Từ chối phiếu AI này?"
+                    onConfirm={() => reject.mutate(row.id)}
+                  >
+                    <Button size="small" danger loading={reject.isPending}>
+                      Từ chối
+                    </Button>
+                  </Popconfirm>
+                </Space>
+              ) : (
+                '—'
+              ),
+          },
         ]}
         expandable={{
           expandedRowRender: (row) => (
-            <ul>
-              {row.items?.map((i) => (
-                <li key={i.id}>
-                  {i.product?.name} × {i.quantity} · {formatCurrency(i.unitCost)}
-                </li>
-              ))}
-            </ul>
+            <div>
+              {row.aiSummary && (
+                <Typography.Paragraph type="secondary">
+                  AI: {row.aiSummary}
+                </Typography.Paragraph>
+              )}
+              {row.note && (
+                <Typography.Paragraph type="secondary">Ghi chú: {row.note}</Typography.Paragraph>
+              )}
+              <ul>
+                {row.items?.map((i) => (
+                  <li key={i.id}>
+                    {i.product?.name} × {i.quantity} · {formatCurrency(i.unitCost)}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ),
         }}
       />

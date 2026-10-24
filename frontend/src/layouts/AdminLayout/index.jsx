@@ -14,6 +14,7 @@ import {
   StarOutlined,
   TagOutlined,
   PictureOutlined,
+  MessageOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -79,6 +80,11 @@ const items = [
     label: <Link to="/admin/ai-marketing">AI Marketing</Link>,
   },
   {
+    key: '/admin/chat',
+    icon: <MessageOutlined />,
+    label: <Link to="/admin/chat">Chat khách</Link>,
+  },
+  {
     key: '/admin/settings',
     icon: <SettingOutlined />,
     label: <Link to="/admin/settings">Cài đặt</Link>,
@@ -103,7 +109,9 @@ export default function AdminLayout() {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Sider breakpoint="lg" collapsedWidth={64} theme="light" style={{ borderRight: '1px solid #eee' }}>
-        <div style={{ padding: 16, fontWeight: 700, color: '#2F6B4F' }}>GlowSkin Admin</div>
+        <div style={{ padding: 16, fontWeight: 700, color: '#8B6358', fontFamily: 'Cormorant Garamond, serif', fontSize: 22 }}>
+          GlowSkin Admin
+        </div>
         <Menu
           mode="inline"
           selectedKeys={[selected]}

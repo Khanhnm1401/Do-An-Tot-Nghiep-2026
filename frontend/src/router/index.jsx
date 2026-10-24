@@ -33,6 +33,7 @@ import CustomersPage from '../pages/admin/Customers';
 import AdminReviewsPage from '../pages/admin/Reviews';
 import VouchersPage from '../pages/admin/Vouchers';
 import BannersPage from '../pages/admin/Banners';
+import AdminChatPage from '../pages/admin/Chat';
 
 export const router = createBrowserRouter([
   {
@@ -122,6 +123,7 @@ export const router = createBrowserRouter([
       { path: 'banners', element: <BannersPage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: 'ai-marketing', element: <AiMarketingPage /> },
+      { path: 'chat', element: <AdminChatPage /> },
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> },
