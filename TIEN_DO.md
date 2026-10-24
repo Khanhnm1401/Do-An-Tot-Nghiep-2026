@@ -184,7 +184,7 @@ AI_MOCK=true             # true = demo không cần key; false + có key = gọi
 |---|---|---|
 | **Socket.io chat khách ↔ admin** | ✅ Hoàn thành | Widget khách + `/admin/chat` + rooms realtime |
 | **Google login** | ✅ Hoàn thành | `POST /auth/google` + nút Google trên trang Login |
-| Chatbot khách (RAG) | ⏳ Tiếp theo | Trả lời FAQ/SP bằng RAG |
+| **Chatbot khách (RAG)** | ✅ Hoàn thành | `POST /chatbot/ask` + tab Trợ lý AI trên widget chat |
 
 ### Socket.io chat – đã làm
 - [x] Schema `chat_conversations` + `chat_messages`; User hỗ trợ `googleId` / `avatarUrl` / `passwordHash` optional
@@ -198,6 +198,11 @@ AI_MOCK=true             # true = demo không cần key; false + có key = gọi
 - [x] FE `@react-oauth/google` trên trang Đăng nhập
 - [x] Env: `GOOGLE_CLIENT_ID` (backend) + `VITE_GOOGLE_CLIENT_ID` (frontend)
 - [x] Tài khoản chỉ Google không dùng mật khẩu → báo rõ khi login email/pass
+
+### Chatbot khách (RAG) – đã làm
+- [x] API công khai `POST /api/chatbot/ask` (FAQ + RAG product chunks + gợi ý SP)
+- [x] `generateText` trong LLM (Gemini / mock)
+- [x] Widget chat: tab **Trợ lý AI** (mọi khách) / **Nhân viên** (cần đăng nhập)
 
 ## Checklist còn lại / làm sau (ưu tiên nếu còn thời gian)
 
@@ -234,4 +239,5 @@ GĐ4  70fd355  feat: module AI Marketing + RAG
      c18eb00  feat: UI Admin AI Marketing
 Mở rộng  feat: Socket.io chat realtime khách–admin
          feat: Google login OAuth
+         feat: Chatbot khách RAG
 ```

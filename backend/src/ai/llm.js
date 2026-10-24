@@ -12,6 +12,44 @@ const extractJson = (text) => {
   return JSON.parse(candidate);
 };
 
+export const generateText = async ({ system, user, mockFactory }) => {
+  if (env.aiMock || !env.geminiApiKey) {
+    const text =
+      typeof mockFactory === 'function' ? mockFactory() : String(mockFactory || '');
+    return { text, model: 'mock-local' };
+  }
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.geminiModel}:generateContent?key=${env.geminiApiKey}`;
+  const prompt = `${system}\n\n${user}`;
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.5 },
+    }),
+  });
+
+  if (!res.ok) {
+    const err = await res.text();
+    console.warn('Gemini text lỗi, dùng mock:', err);
+    const text =
+      typeof mockFactory === 'function' ? mockFactory() : String(mockFactory || '');
+    return { text, model: 'mock-fallback' };
+  }
+
+  const payload = await res.json();
+  const text =
+    payload.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || '';
+  if (!text.trim()) {
+    const fallback =
+      typeof mockFactory === 'function' ? mockFactory() : String(mockFactory || '');
+    return { text: fallback, model: 'mock-empty-fallback' };
+  }
+  return { text: text.trim(), model: env.geminiModel };
+};
+
 export const generateJson = async ({ system, user, mockFactory }) => {
   if (env.aiMock || !env.geminiApiKey) {
     return {

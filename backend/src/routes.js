@@ -19,6 +19,7 @@ import voucherRoutes, { adminVoucherRouter } from './modules/vouchers/vouchers.r
 import uploadRoutes from './modules/uploads/uploads.routes.js';
 import bannersRoutes from './modules/banners/banners.routes.js';
 import chatRoutes, { adminChatRouter } from './modules/chat/chat.routes.js';
+import chatbotRoutes from './modules/chatbot/chatbot.routes.js';
 
 const router = Router();
 
@@ -38,6 +39,7 @@ router.use('/orders', orderRoutes);
 router.use('/reviews', reviewRoutes);
 router.use('/vouchers', voucherRoutes);
 router.use('/chat', chatRoutes);
+router.use('/chatbot', chatbotRoutes);
 router.use('/webhooks', webhookRoutes);
 
 router.use('/admin/dashboard', dashboardRoutes);
