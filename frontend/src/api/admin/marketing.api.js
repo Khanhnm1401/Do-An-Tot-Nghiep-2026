@@ -12,6 +12,12 @@ export const marketingApi = {
   plan: (payload) => axiosClient.post('/admin/ai-marketing/marketing-plan', payload),
   compareRag: (payload) =>
     axiosClient.post('/admin/ai-marketing/compare-rag', payload),
+  suggestAssets: (payload) =>
+    axiosClient.post('/admin/ai-marketing/suggest-assets', payload),
+  applyVoucherSuggestion: (payload) =>
+    axiosClient.post('/admin/ai-marketing/suggest-assets/apply-voucher', payload),
+  applyBannerSuggestion: (payload) =>
+    axiosClient.post('/admin/ai-marketing/suggest-assets/apply-banner', payload),
   saveContent: (payload) => axiosClient.post('/admin/ai-marketing/contents', payload),
   reindex: (productId) =>
     axiosClient.post('/admin/ai-marketing/reindex', productId ? { productId } : {}),

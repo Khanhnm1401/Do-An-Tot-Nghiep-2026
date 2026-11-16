@@ -51,6 +51,7 @@ export default function AiMarketingPage() {
   const [campaignId, setCampaignId] = useState(null);
   const [compare, setCompare] = useState(null);
   const [compareLimit, setCompareLimit] = useState(15);
+  const [assets, setAssets] = useState(null);
   const [form] = Form.useForm();
   const [contentForm] = Form.useForm();
   const qc = useQueryClient();
@@ -192,6 +193,41 @@ export default function AiMarketingPage() {
       message.success(
         `Đã so sánh ${res.data?.summary?.productCount || 0} sản phẩm (RAG vs No-RAG)`,
       );
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const suggestAssets = useMutation({
+    mutationFn: () =>
+      marketingApi.suggestAssets({
+        productId,
+        campaignId,
+        plan: plan?.result || undefined,
+        goal: form.getFieldValue('goal'),
+        audience: form.getFieldValue('targetAudience'),
+        budget: form.getFieldValue('budget'),
+      }),
+    onSuccess: (res) => {
+      setAssets(res.data);
+      message.success(`Đã gợi ý voucher/banner (${res.data.model})`);
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const applyVoucher = useMutation({
+    mutationFn: (v) => marketingApi.applyVoucherSuggestion(v),
+    onSuccess: (res) => {
+      message.success(`Đã tạo voucher ${res.data?.code}`);
+      qc.invalidateQueries({ queryKey: ['admin-vouchers'] });
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const applyBanner = useMutation({
+    mutationFn: (b) => marketingApi.applyBannerSuggestion(b),
+    onSuccess: () => {
+      message.success('Đã tạo banner');
+      qc.invalidateQueries({ queryKey: ['admin-banners'] });
     },
     onError: (e) => message.error(e.message),
   });
@@ -587,6 +623,131 @@ export default function AiMarketingPage() {
                   ))}
                 </Col>
               </Row>
+            ),
+          },
+          {
+            key: 'assets',
+            label: 'Voucher & Banner',
+            children: (
+              <>
+                <Typography.Paragraph type="secondary">
+                  AI đề xuất mã giảm giá + banner homepage dựa trên sản phẩm và kế
+                  hoạch chiến dịch (nếu đã lập). Có thể bấm tạo thật vào mục Voucher /
+                  Banner.
+                </Typography.Paragraph>
+                <Space wrap style={{ marginBottom: 16 }}>
+                  <Button
+                    type="primary"
+                    disabled={!productId}
+                    loading={suggestAssets.isPending}
+                    onClick={() => {
+                      if (!productId) return message.warning('Chọn sản phẩm trước');
+                      suggestAssets.mutate();
+                    }}
+                  >
+                    AI gợi ý voucher & banner
+                  </Button>
+                  {assets?.model && <Tag>{assets.model}</Tag>}
+                </Space>
+                {assets?.notes && (
+                  <Typography.Paragraph>
+                    <strong>Ghi chú:</strong> {assets.notes}
+                  </Typography.Paragraph>
+                )}
+                <Typography.Title level={5}>Voucher đề xuất</Typography.Title>
+                <Table
+                  rowKey={(r) => r.code}
+                  size="small"
+                  pagination={false}
+                  dataSource={assets?.vouchers || []}
+                  style={{ marginBottom: 24 }}
+                  columns={[
+                    { title: 'Mã', dataIndex: 'code' },
+                    {
+                      title: 'Loại',
+                      dataIndex: 'type',
+                      render: (t) => (t === 'fixed' ? 'Số tiền' : '%'),
+                    },
+                    {
+                      title: 'Giá trị',
+                      dataIndex: 'value',
+                      render: (v, row) =>
+                        row.type === 'fixed'
+                          ? formatCurrency(v)
+                          : `${v}%`,
+                    },
+                    {
+                      title: 'Đơn tối thiểu',
+                      dataIndex: 'minOrder',
+                      render: (v) => formatCurrency(v),
+                    },
+                    {
+                      title: 'Hiệu lực',
+                      dataIndex: 'daysValid',
+                      render: (d) => `${d} ngày`,
+                    },
+                    {
+                      title: 'Lý do',
+                      dataIndex: 'rationale',
+                      ellipsis: true,
+                    },
+                    {
+                      title: '',
+                      render: (_, row) => (
+                        <Button
+                          size="small"
+                          type="primary"
+                          loading={applyVoucher.isPending}
+                          onClick={() => applyVoucher.mutate(row)}
+                        >
+                          Tạo voucher
+                        </Button>
+                      ),
+                    },
+                  ]}
+                />
+                <Typography.Title level={5}>Banner đề xuất</Typography.Title>
+                <Row gutter={[16, 16]}>
+                  {(assets?.banners || []).map((b, i) => (
+                    <Col xs={24} md={12} key={i}>
+                      <Card
+                        cover={
+                          <img
+                            alt={b.title}
+                            src={b.imageUrl}
+                            style={{ height: 140, objectFit: 'cover' }}
+                          />
+                        }
+                        actions={[
+                          <Button
+                            key="apply"
+                            type="link"
+                            loading={applyBanner.isPending}
+                            onClick={() => applyBanner.mutate(b)}
+                          >
+                            Tạo banner
+                          </Button>,
+                        ]}
+                      >
+                        <Card.Meta
+                          title={b.title}
+                          description={
+                            <>
+                              <div>{b.subtitle}</div>
+                              <div style={{ marginTop: 8 }}>
+                                CTA: {b.ctaLabel} → <code>{b.link}</code>
+                              </div>
+                              <Typography.Text type="secondary">
+                                {b.rationale}
+                              </Typography.Text>
+                            </>
+                          }
+                        />
+                      </Card>
+                    </Col>
+                  ))}
+                </Row>
+              </>
             ),
           },
           {

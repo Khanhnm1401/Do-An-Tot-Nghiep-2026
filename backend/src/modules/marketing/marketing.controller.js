@@ -50,3 +50,18 @@ export const compareRag = asyncHandler(async (req, res) => {
 export const aiStatus = asyncHandler(async (_req, res) => {
   res.json({ success: true, data: await service.getAiStatus() });
 });
+
+export const suggestAssets = asyncHandler(async (req, res) => {
+  const data = await service.suggestAssets(req.user.id, req.body);
+  res.json({ success: true, data });
+});
+
+export const applyVoucherSuggestion = asyncHandler(async (req, res) => {
+  const data = await service.applySuggestedVoucher(req.body);
+  res.status(201).json({ success: true, data });
+});
+
+export const applyBannerSuggestion = asyncHandler(async (req, res) => {
+  const data = await service.applySuggestedBanner(req.body);
+  res.status(201).json({ success: true, data });
+});

@@ -18,6 +18,13 @@ import {
   mockPlan,
   planSystem,
 } from '../../ai/prompts/marketingPlan.js';
+import {
+  buildSuggestAssetsUser,
+  mockSuggestAssets,
+  suggestAssetsSystem,
+} from '../../ai/prompts/suggestAssets.js';
+import * as voucherService from '../vouchers/vouchers.service.js';
+import * as bannerService from '../banners/banners.service.js';
 import { getPagination, paginationMeta } from '../../utils/pagination.js';
 
 const getProduct = async (productId) => {
@@ -227,6 +234,126 @@ export const getAiStatus = async () => {
       ? 'Đang mock. Điền GEMINI_API_KEY và đặt AI_MOCK=false trong backend/.env rồi restart.'
       : `Đang dùng Gemini (${env.geminiModel}).`,
   };
+};
+
+/**
+ * Gợi ý voucher + banner từ kế hoạch AI / chiến dịch đã lưu.
+ * body: { productId, campaignId?, plan?, goal?, audience?, budget? }
+ */
+export const suggestAssets = async (userId, payload = {}) => {
+  const product = await getProduct(payload.productId);
+  let plan = payload.plan || null;
+  let goal = payload.goal;
+  let audience = payload.targetAudience || payload.audience;
+  let budget = payload.budget;
+
+  if (payload.campaignId) {
+    const campaign = await prisma.marketingCampaign.findUnique({
+      where: { id: Number(payload.campaignId) },
+      include: {
+        results: {
+          where: { type: 'plan' },
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+        },
+      },
+    });
+    if (!campaign) throw new ApiError(404, 'Không tìm thấy chiến dịch');
+    goal = goal || campaign.goal;
+    audience = audience || campaign.targetAudience;
+    budget = budget ?? (campaign.budget != null ? Number(campaign.budget) : null);
+    plan = plan || campaign.results[0]?.output || null;
+  }
+
+  const { data, model } = await generateJson({
+    system: suggestAssetsSystem,
+    user: buildSuggestAssetsUser({
+      product,
+      plan,
+      goal,
+      audience,
+      budget,
+    }),
+    mockFactory: () =>
+      mockSuggestAssets({ product, plan, goal, budget }),
+  });
+
+  // Chuẩn hoá voucher codes
+  const vouchers = (data.vouchers || []).map((v) => ({
+    ...v,
+    code: String(v.code || '')
+      .toUpperCase()
+      .replace(/\s+/g, '')
+      .slice(0, 24),
+    type: v.type === 'fixed' ? 'fixed' : 'percent',
+    value: Number(v.value) || 0,
+    maxDiscount: v.maxDiscount != null ? Number(v.maxDiscount) : null,
+    minOrder: Number(v.minOrder) || 0,
+    usageLimit: v.usageLimit != null ? Number(v.usageLimit) : null,
+    daysValid: Number(v.daysValid) || 14,
+  }));
+
+  const banners = (data.banners || []).map((b, i) => ({
+    ...b,
+    link: b.link || `/product/${product.slug}`,
+    imageUrl:
+      b.imageUrl ||
+      `https://placehold.co/1200x400/E8C7B8/8B6358?text=${encodeURIComponent(product.name.slice(0, 20))}`,
+    sortOrder: b.sortOrder != null ? Number(b.sortOrder) : i,
+  }));
+
+  await saveResult({
+    campaignId: payload.campaignId ? Number(payload.campaignId) : null,
+    productId: product.id,
+    type: 'content',
+    input: { kind: 'suggest_assets', ...payload },
+    output: { vouchers, banners, notes: data.notes },
+    modelName: model,
+  });
+
+  return {
+    model,
+    product: { id: product.id, name: product.name, slug: product.slug, price: Number(product.price) },
+    vouchers,
+    banners,
+    notes: data.notes || null,
+  };
+};
+
+/** Tạo voucher thật từ 1 gợi ý AI */
+export const applySuggestedVoucher = async (suggestion) => {
+  if (!suggestion?.code) throw new ApiError(400, 'Thiếu mã voucher gợi ý');
+  const days = Number(suggestion.daysValid) || 14;
+  const startAt = new Date();
+  const endAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+
+  // Nếu trùng mã → thêm hậu tố thời gian
+  let code = String(suggestion.code).toUpperCase().replace(/\s+/g, '');
+  const exists = await prisma.voucher.findUnique({ where: { code } });
+  if (exists) code = `${code}${Date.now().toString().slice(-4)}`;
+
+  return voucherService.create({
+    code,
+    type: suggestion.type === 'fixed' ? 'fixed' : 'percent',
+    value: Number(suggestion.value),
+    maxDiscount: suggestion.maxDiscount,
+    minOrder: suggestion.minOrder,
+    usageLimit: suggestion.usageLimit,
+    startAt: startAt.toISOString(),
+    endAt: endAt.toISOString(),
+    isActive: true,
+  });
+};
+
+/** Tạo banner thật từ 1 gợi ý AI */
+export const applySuggestedBanner = async (suggestion) => {
+  if (!suggestion?.imageUrl) throw new ApiError(400, 'Thiếu imageUrl banner');
+  return bannerService.create({
+    imageUrl: suggestion.imageUrl,
+    link: suggestion.link || null,
+    sortOrder: suggestion.sortOrder ?? 0,
+    isActive: true,
+  });
 };
 
 export const generateContent = async (userId, payload) => {
