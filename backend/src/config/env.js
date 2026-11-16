@@ -10,7 +10,38 @@ for (const key of required) {
   }
 }
 
+const isProd = process.env.NODE_ENV === 'production';
+
+const WEAK_JWT = new Set([
+  'doi-chuoi-bi-mat-nay-khi-deploy',
+  'dev-secret-do-an-2026-local',
+  'secret',
+  'jwtsecret',
+  'changeme',
+]);
+
+if (isProd) {
+  const jwt = process.env.JWT_SECRET || '';
+  if (WEAK_JWT.has(jwt) || jwt.length < 32) {
+    throw new Error(
+      'Production: JWT_SECRET phải dài ≥ 32 ký tự và không dùng giá trị mẫu/dev',
+    );
+  }
+  if (!process.env.WEBHOOK_SECRET || process.env.WEBHOOK_SECRET.length < 16) {
+    throw new Error(
+      'Production: WEBHOOK_SECRET bắt buộc (≥ 16 ký tự) — không nhận webhook khi thiếu',
+    );
+  }
+  if (!process.env.CLIENT_URL || process.env.CLIENT_URL.includes('localhost')) {
+    throw new Error(
+      'Production: CLIENT_URL phải là domain HTTPS thật (không localhost)',
+    );
+  }
+}
+
 export const env = {
+  nodeEnv: process.env.NODE_ENV || 'development',
+  isProd,
   port: Number(process.env.PORT || 5000),
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
