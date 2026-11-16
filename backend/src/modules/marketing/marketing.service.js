@@ -2,7 +2,13 @@ import { prisma } from '../../config/prisma.js';
 import { env } from '../../config/env.js';
 import { ApiError } from '../../utils/ApiError.js';
 import { generateJson } from '../../ai/llm.js';
-import { formatContext, reindexAll, reindexProduct, retrieveContext } from '../../ai/rag.js';
+import {
+  formatContext,
+  getRagBackendStatus,
+  reindexAll,
+  reindexProduct,
+  retrieveContext,
+} from '../../ai/rag.js';
 import {
   analyzeSystem,
   buildAnalyzeUser,
@@ -225,14 +231,18 @@ export const compareRag = async (userId, payload = {}) => {
 
 export const getAiStatus = async () => {
   const usingMock = Boolean(env.aiMock || !env.geminiApiKey);
+  const rag = await getRagBackendStatus();
   return {
     mode: usingMock ? 'mock' : 'gemini',
     model: usingMock ? 'mock-local' : env.geminiModel,
     geminiConfigured: Boolean(env.geminiApiKey),
     aiMockFlag: env.aiMock,
+    ragBackend: rag.mode,
+    rag: rag.pgvector,
+    embeddingDim: rag.embeddingDim,
     hint: usingMock
       ? 'Đang mock. Điền GEMINI_API_KEY và đặt AI_MOCK=false trong backend/.env rồi restart.'
-      : `Đang dùng Gemini (${env.geminiModel}).`,
+      : `Đang dùng Gemini (${env.geminiModel}). RAG: ${rag.mode}.`,
   };
 };
 

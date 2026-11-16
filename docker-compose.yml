@@ -1,7 +1,7 @@
 services:
   db:
-    # Giai đoạn 1 dùng postgres thuần. Khi làm RAG/AI sẽ đổi sang pgvector/pgvector:pg16
-    image: postgres:16
+    # PostgreSQL 16 + pgvector — RAG dùng cột embedding_vec + HNSW
+    image: pgvector/pgvector:pg16
     container_name: ai-mkt-db
     environment:
       POSTGRES_USER: postgres

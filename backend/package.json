@@ -9,7 +9,11 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "node prisma/seed.js",
-    "seed:hf-beauty": "node scripts/seed-hf-beauty.js"
+    "seed:hf-beauty": "node scripts/seed-hf-beauty.js",
+    "pgvector:setup": "node scripts/setup-pgvector.mjs",
+    "pgvector:reindex": "node scripts/setup-pgvector.mjs --reindex",
+    "pgvector:check": "node scripts/check-pgvector.mjs",
+    "pgvector:test": "node scripts/test-pgvector.mjs"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

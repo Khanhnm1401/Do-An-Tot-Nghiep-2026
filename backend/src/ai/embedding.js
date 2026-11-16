@@ -1,6 +1,31 @@
 import { env } from '../config/env.js';
 
-const DIM = 256;
+/** Cột pgvector cố định 768 — khớp outputDimensionality khi gọi Gemini. */
+export const EMBEDDING_DIM = 768;
+
+const DIM = EMBEDDING_DIM;
+
+/** Model embedding Gemini (text-embedding-004 đã deprecate trên AI Studio). */
+const embeddingModel = () =>
+  process.env.GEMINI_EMBEDDING_MODEL || 'gemini-embedding-001';
+
+/** Chuẩn hóa độ dài vector về EMBEDDING_DIM (pad 0 / cắt). */
+export const normalizeEmbeddingDim = (values = []) => {
+  const out = new Array(DIM).fill(0);
+  const n = Math.min(DIM, values.length);
+  for (let i = 0; i < n; i++) {
+    const v = Number(values[i]);
+    out[i] = Number.isFinite(v) ? v : 0;
+  }
+  return out;
+};
+
+/** Literal an toàn cho PostgreSQL vector: '[0.1,0.2,...]' */
+export const toPgVectorLiteral = (values = []) => {
+  const vec = normalizeEmbeddingDim(values);
+  if (!vec.every((v) => Number.isFinite(v))) return null;
+  return `[${vec.join(',')}]`;
+};
 
 /** Embedding giả định (hash token) – dùng khi không có Gemini API key */
 export const localEmbed = (text = '') => {
@@ -26,33 +51,51 @@ export const localEmbed = (text = '') => {
   return vec.map((v) => v / norm);
 };
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 export const embedText = async (text) => {
   if (env.aiMock || !env.geminiApiKey) {
-    return { vector: localEmbed(text), model: 'local-hash-v1' };
+    return { vector: localEmbed(text), model: 'local-hash-v1', dim: DIM };
   }
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${env.geminiApiKey}`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: 'models/text-embedding-004',
-      content: { parts: [{ text: String(text).slice(0, 8000) }] },
-    }),
+  const model = embeddingModel();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:embedContent?key=${env.geminiApiKey}`;
+  const body = JSON.stringify({
+    model: `models/${model}`,
+    content: { parts: [{ text: String(text).slice(0, 8000) }] },
+    outputDimensionality: DIM,
+    taskType: 'RETRIEVAL_DOCUMENT',
   });
 
-  if (!res.ok) {
-    const err = await res.text();
-    console.warn('Gemini embedding lỗi, fallback local:', err);
-    return { vector: localEmbed(text), model: 'local-hash-v1-fallback' };
+  let lastErr = '';
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const values = data.embedding?.values;
+      if (!values?.length) break;
+      return {
+        vector: normalizeEmbeddingDim(values),
+        model,
+        dim: DIM,
+      };
+    }
+
+    lastErr = await res.text();
+    if (res.status === 429 || res.status >= 500) {
+      await sleep(400 * 2 ** attempt);
+      continue;
+    }
+    break;
   }
 
-  const data = await res.json();
-  const values = data.embedding?.values;
-  if (!values?.length) {
-    return { vector: localEmbed(text), model: 'local-hash-v1-fallback' };
-  }
-  return { vector: values, model: 'text-embedding-004' };
+  console.warn('Gemini embedding lỗi, fallback local:', lastErr.slice(0, 300));
+  return { vector: localEmbed(text), model: 'local-hash-v1-fallback', dim: DIM };
 };
 
 export const cosineSimilarity = (a = [], b = []) => {

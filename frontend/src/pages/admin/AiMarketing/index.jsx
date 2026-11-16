@@ -87,10 +87,16 @@ export default function AiMarketingPage() {
   });
 
   const isMockMode = aiStatus?.mode === 'mock';
+  const ragIsPg = aiStatus?.ragBackend === 'pgvector';
   const modeTag = (
-    <Tag color={isMockMode ? 'orange' : 'green'}>
-      {isMockMode ? 'Mock (chưa Gemini)' : `Gemini · ${aiStatus?.model || ''}`}
-    </Tag>
+    <Space size={4} wrap>
+      <Tag color={isMockMode ? 'orange' : 'green'}>
+        {isMockMode ? 'Mock (chưa Gemini)' : `Gemini · ${aiStatus?.model || ''}`}
+      </Tag>
+      <Tag color={ragIsPg ? 'geekblue' : 'default'}>
+        {ragIsPg ? 'RAG · pgvector' : 'RAG · JSON cosine'}
+      </Tag>
+    </Space>
   );
 
   const ResultMeta = ({ model, ragUsed }) => (

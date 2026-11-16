@@ -125,22 +125,21 @@ cd frontend && npm install --legacy-peer-deps && npm run dev
 
 ### Đã làm được
 - [x] Schema AI: `product_chunks`, `marketing_campaigns`, `ai_results`, `marketing_contents`
-- [x] **RAG:** chunk mô tả / thành phần / công dụng / review → embedding → retrieve top-k (cosine)
-- [x] Embedding: Gemini `text-embedding-004` **hoặc** hash local khi không có API key
+- [x] **RAG:** chunk mô tả / thành phần / công dụng / review → embedding → retrieve top-k
+- [x] **pgvector thật:** Docker `pgvector/pgvector:pg16`, cột `embedding_vec vector(768)` + HNSW, dual-write JSON+vector, fallback cosine Node nếu extension chưa sẵn sàng
+- [x] Embedding: Gemini `gemini-embedding-001` (768) **hoặc** hash local 768 khi không có API key
 - [x] LLM: Gemini Flash **hoặc** **mock demo** (`AI_MOCK=true`) để chạy được không cần key
 - [x] API: phân tích sản phẩm, sinh content FB/TikTok (3 phiên bản), lập kế hoạch marketing
 - [x] API: reindex RAG, lưu nội dung, lịch sử AI, stats, danh sách chiến dịch
-- [x] FE Admin **AI Marketing**: chọn SP → reindex → phân tích → kế hoạch (biểu đồ ngân sách + lịch) → sinh content → lưu
+- [x] Gợi ý / tạo voucher + banner từ kế hoạch AI
+- [x] Chatbot khách gắn RAG catalog sản phẩm
+- [x] FE Admin **AI Marketing**: chọn SP → reindex → phân tích → kế hoạch → content → so sánh RAG → voucher/banner
 - [x] Kết quả AI lưu DB để xem lại / báo cáo đồ án
 
 ### Chưa làm được (giai đoạn 4 / mở rộng) — làm sau
-- [ ] Đổi Docker sang image `pgvector/pgvector:pg16` (hiện embedding lưu **JSON** + cosine trong Node; đủ demo, chưa dùng chỉ mục vector DB)
 - [ ] Nút “AI Marketing” ngay trên trang chi tiết sản phẩm phía storefront
-- [ ] So sánh chất lượng **có RAG / không RAG** (bảng đánh giá 20 SP cho báo cáo)
 - [ ] Crawl Tiki hàng loạt 200–500 SP + script fake orders dài hạn
-- [ ] Chatbot tư vấn sản phẩm (RAG) phía khách
 - [ ] **Thanh toán MoMo** (redirect + IPN) — hiện chỉ COD / CK + VietQR
-- [ ] **WebSocket** realtime (thông báo đơn / trạng thái) — hiện chưa có
 - [ ] **Auto-post** đăng bài quảng cáo tự động lên MXH theo nội dung AI đã tạo (ngoài phạm vi bắt buộc)
 
 ### Biến môi trường AI (`backend/.env`)
@@ -203,6 +202,8 @@ AI_MOCK=true             # true = demo không cần key; false + có key = gọi
 - [x] API công khai `POST /api/chatbot/ask` (FAQ + RAG product chunks + gợi ý SP)
 - [x] `generateText` trong LLM (Gemini / mock)
 - [x] Widget chat: tab **Trợ lý AI** (mọi khách) / **Nhân viên** (cần đăng nhập)
+- [x] Đọc DB **whitelist** (giá bán, công dụng, thành phần, cách dùng, còn/hết hàng…)
+- [x] Chặn tuyệt đối: giá vốn, NCC, tồn chi tiết, mật khẩu, STK, dữ liệu admin/khách khác
 
 ## Checklist còn lại / làm sau (ưu tiên nếu còn thời gian)
 
@@ -217,6 +218,8 @@ AI_MOCK=true             # true = demo không cần key; false + có key = gọi
 | Thấp | Crawl Tiki lớn |
 
 > **Lưu ý DB:** GlowSkin dùng **PostgreSQL** (Docker volume `pgdata`). Đồ án tham chiếu (Bếp Sạch Việt) dùng **MySQL** — khác hệ quản trị CSDL.
+
+> **Data SP mở rộng:** `npm run seed:hf-beauty` nạp ~100 SP từ [thebeautyapi/beautyproducts](https://huggingface.co/datasets/thebeautyapi/beautyproducts) (**CC BY-NC 4.0** — demo đồ án, không thương mại).
 
 ---
 
