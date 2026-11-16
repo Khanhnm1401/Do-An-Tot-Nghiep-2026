@@ -23,25 +23,27 @@ async function main() {
 
   await prisma.user.upsert({
     where: { email: 'admin@shop.com' },
-    update: {},
+    update: { emailVerified: true },
     create: {
       fullName: 'Quản trị viên',
       email: 'admin@shop.com',
       phone: '0900000000',
       passwordHash,
       role: 'admin',
+      emailVerified: true,
     },
   });
 
   await prisma.user.upsert({
     where: { email: 'customer@shop.com' },
-    update: {},
+    update: { emailVerified: true },
     create: {
       fullName: 'Khách hàng demo',
       email: 'customer@shop.com',
       phone: '0911111111',
       passwordHash: await bcrypt.hash('123456', 10),
       role: 'customer',
+      emailVerified: true,
     },
   });
 
@@ -298,6 +300,83 @@ async function main() {
         },
       ],
     });
+  }
+
+  // Demo đánh giá: tạo đơn completed + review để khách/guest xem trên trang SP
+  const customer = await prisma.user.findUnique({
+    where: { email: 'customer@shop.com' },
+  });
+  const reviewCount = await prisma.review.count();
+  if (customer && reviewCount === 0) {
+    const demoProducts = await prisma.product.findMany({
+      where: { isDeleted: false },
+      take: 3,
+      orderBy: { id: 'asc' },
+    });
+    if (demoProducts.length) {
+      const orderCode = `GSDEMO${Date.now().toString().slice(-6)}`;
+      const subtotal = demoProducts.reduce((s, p) => s + Number(p.price), 0);
+      const demoOrder = await prisma.order.create({
+        data: {
+          code: orderCode,
+          userId: customer.id,
+          receiverName: customer.fullName,
+          phone: customer.phone || '0911111111',
+          address: '123 Demo, Quận 1, TP.HCM',
+          subtotal,
+          shippingFee: 0,
+          discount: 0,
+          total: subtotal,
+          paymentMethod: 'cod',
+          paymentStatus: 'paid',
+          status: 'completed',
+          paidAt: new Date(),
+          confirmedAt: new Date(),
+          completedAt: new Date(),
+          items: {
+            create: demoProducts.map((p) => ({
+              productId: p.id,
+              productName: p.name,
+              productImage: null,
+              price: p.price,
+              costPrice: p.costPrice,
+              quantity: 1,
+              lineTotal: p.price,
+            })),
+          },
+        },
+      });
+
+      const sampleComments = [
+        'Sản phẩm dùng rất thích, da mềm hơn rõ. Đóng gói cẩn thận.',
+        'Chất lượng tốt so với giá, mình sẽ mua lại.',
+        'Mùi dễ chịu, thấm nhanh, không gây kích ứng.',
+      ];
+      for (let i = 0; i < demoProducts.length; i++) {
+        const p = demoProducts[i];
+        await prisma.review.create({
+          data: {
+            userId: customer.id,
+            productId: p.id,
+            orderId: demoOrder.id,
+            rating: 4 + (i % 2),
+            content: sampleComments[i] || sampleComments[0],
+          },
+        });
+        const agg = await prisma.review.aggregate({
+          where: { productId: p.id, isHidden: false },
+          _avg: { rating: true },
+          _count: { _all: true },
+        });
+        await prisma.product.update({
+          where: { id: p.id },
+          data: {
+            ratingAvg: agg._avg.rating || 0,
+            reviewCount: agg._count._all,
+          },
+        });
+      }
+    }
   }
 
   await prisma.voucher.upsert({

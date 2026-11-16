@@ -26,4 +26,11 @@ export const env = {
   aiMock: process.env.AI_MOCK === 'true' || !process.env.GEMINI_API_KEY,
   webhookSecret: process.env.WEBHOOK_SECRET || '',
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',
+  smtp: {
+    host: process.env.SMTP_HOST || '',
+    port: Number(process.env.SMTP_PORT || 587),
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+    from: process.env.SMTP_FROM || '',
+  },
 };

@@ -5,7 +5,10 @@ import PrivateRoute from './PrivateRoute';
 import AdminRoute from './AdminRoute';
 import HomePage from '../pages/client/Home';
 import LoginPage from '../pages/client/Login';
-import RegisterPage from '../pages/client/Register';
+import ForgotPasswordPage from '../pages/client/ForgotPassword';
+import ResetPasswordPage from '../pages/client/ResetPassword';
+import VerifyEmailPage from '../pages/client/VerifyEmail';
+import PolicyPage from '../pages/client/Policies';
 import SearchPage from '../pages/client/Search';
 import CategoryPage from '../pages/client/Category';
 import ProductDetailPage from '../pages/client/ProductDetail';
@@ -16,6 +19,7 @@ import ProfilePage from '../pages/client/Account/Profile';
 import OrdersPage from '../pages/client/Account/Orders';
 import OrderDetailPage from '../pages/client/Account/OrderDetail';
 import AddressesPage from '../pages/client/Account/Addresses';
+import PurchasesPage from '../pages/client/Account/Purchases';
 import AdminDashboard from '../pages/admin/Dashboard';
 import ProductList from '../pages/admin/Products/ProductList';
 import ProductForm from '../pages/admin/Products/ProductForm';
@@ -42,7 +46,11 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'login', element: <LoginPage /> },
-      { path: 'register', element: <RegisterPage /> },
+      { path: 'register', element: <Navigate to="/login?tab=register" replace /> },
+      { path: 'forgot-password', element: <ForgotPasswordPage /> },
+      { path: 'reset-password', element: <ResetPasswordPage /> },
+      { path: 'verify-email', element: <VerifyEmailPage /> },
+      { path: 'policies/:slug', element: <PolicyPage /> },
       { path: 'search', element: <SearchPage /> },
       { path: 'category/:slug', element: <CategoryPage /> },
       { path: 'product/:slug', element: <ProductDetailPage /> },
@@ -92,6 +100,14 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <AddressesPage />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: 'account/purchases',
+        element: (
+          <PrivateRoute>
+            <PurchasesPage />
           </PrivateRoute>
         ),
       },

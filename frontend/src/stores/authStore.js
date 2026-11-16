@@ -51,7 +51,8 @@ export const useAuthStore = create((set, get) => ({
     set({ loading: true });
     try {
       const res = await authApi.googleLogin(idToken);
-      return await get().afterLogin(res.data.user, res.data.token);
+      const user = await get().afterLogin(res.data.user, res.data.token);
+      return { user, isNewUser: Boolean(res.data.isNewUser) };
     } finally {
       set({ loading: false });
     }
@@ -61,10 +62,19 @@ export const useAuthStore = create((set, get) => ({
     set({ loading: true });
     try {
       const res = await authApi.register(payload);
-      get().setSession(res.data.user, res.data.token);
-      return res.data.user;
+      // Không tự đăng nhập trước khi xác minh email
+      return {
+        user: res.data.user,
+        requiresEmailVerification: Boolean(res.data.requiresEmailVerification),
+        message: res.data.message,
+      };
     } finally {
       set({ loading: false });
     }
+  },
+
+  resendVerification: async (email) => {
+    const res = await authApi.resendVerification({ email });
+    return res.data;
   },
 }));

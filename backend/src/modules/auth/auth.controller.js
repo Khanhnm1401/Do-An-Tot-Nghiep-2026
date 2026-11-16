@@ -20,3 +20,23 @@ export const me = asyncHandler(async (req, res) => {
   const data = await authService.me(req.user.id);
   res.json({ success: true, data });
 });
+
+export const forgotPassword = asyncHandler(async (req, res) => {
+  const data = await authService.forgotPassword(req.body);
+  res.json({ success: true, data });
+});
+
+export const resetPassword = asyncHandler(async (req, res) => {
+  const data = await authService.resetPassword(req.body);
+  res.json({ success: true, data });
+});
+
+export const verifyEmail = asyncHandler(async (req, res) => {
+  const data = await authService.verifyEmail(req.body);
+  res.json({ success: true, data });
+});
+
+export const resendVerification = asyncHandler(async (req, res) => {
+  const data = await authService.resendVerification(req.body);
+  res.json({ success: true, data });
+});

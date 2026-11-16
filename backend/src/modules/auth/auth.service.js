@@ -1,9 +1,15 @@
 import bcrypt from 'bcrypt';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import { OAuth2Client } from 'google-auth-library';
 import { prisma } from '../../config/prisma.js';
 import { env } from '../../config/env.js';
 import { ApiError } from '../../utils/ApiError.js';
+import {
+  resetPasswordEmailHtml,
+  sendMail,
+  verifyEmailHtml,
+} from '../../services/mail.service.js';
 
 const googleClient = env.googleClientId
   ? new OAuth2Client(env.googleClientId)
@@ -18,6 +24,7 @@ const publicUser = (user) => ({
   gender: user.gender,
   birthday: user.birthday,
   avatarUrl: user.avatarUrl,
+  emailVerified: Boolean(user.emailVerified),
   createdAt: user.createdAt,
 });
 
@@ -26,20 +33,69 @@ const signToken = (user) =>
     expiresIn: env.jwtExpiresIn,
   });
 
+const hashToken = (raw) =>
+  crypto.createHash('sha256').update(raw).digest('hex');
+
+const createEmailVerification = async (user) => {
+  const rawToken = crypto.randomBytes(32).toString('hex');
+  const tokenHash = hashToken(rawToken);
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+  await prisma.emailVerificationToken.updateMany({
+    where: { userId: user.id, usedAt: null },
+    data: { usedAt: new Date() },
+  });
+
+  await prisma.emailVerificationToken.create({
+    data: { userId: user.id, tokenHash, expiresAt },
+  });
+
+  const verifyUrl = `${env.clientUrl}/verify-email?token=${rawToken}`;
+  await sendMail({
+    to: user.email,
+    subject: `[GlowSkin] Xác minh email`,
+    html: verifyEmailHtml({ fullName: user.fullName, verifyUrl }),
+    text: `Xác minh email: ${verifyUrl}`,
+  });
+
+  if (process.env.NODE_ENV !== 'production') {
+    console.log(`[auth] Verify link (dev): ${verifyUrl}`);
+  }
+
+  return verifyUrl;
+};
+
 export const register = async ({ fullName, email, phone, password }) => {
-  const exists = await prisma.user.findUnique({ where: { email } });
+  const normalized = String(email || '').trim().toLowerCase();
+  const exists = await prisma.user.findUnique({ where: { email: normalized } });
   if (exists) throw new ApiError(409, 'Email đã được sử dụng');
 
   const passwordHash = await bcrypt.hash(password, 10);
   const user = await prisma.user.create({
-    data: { fullName, email, phone, passwordHash, role: 'customer' },
+    data: {
+      fullName,
+      email: normalized,
+      phone,
+      passwordHash,
+      role: 'customer',
+      emailVerified: false,
+    },
   });
 
-  return { user: publicUser(user), token: signToken(user) };
+  await createEmailVerification(user);
+
+  // Không cấp JWT trước khi xác minh email
+  return {
+    user: publicUser(user),
+    requiresEmailVerification: true,
+    message:
+      'Đăng ký thành công. Kiểm tra email để xác minh tài khoản trước khi đăng nhập.',
+  };
 };
 
 export const login = async ({ email, password }) => {
-  const user = await prisma.user.findUnique({ where: { email } });
+  const normalized = String(email || '').trim().toLowerCase();
+  const user = await prisma.user.findUnique({ where: { email: normalized } });
   if (!user) throw new ApiError(401, 'Email hoặc mật khẩu không đúng');
   if (!user.isActive) throw new ApiError(403, 'Tài khoản đã bị khóa');
   if (!user.passwordHash) {
@@ -48,6 +104,13 @@ export const login = async ({ email, password }) => {
 
   const ok = await bcrypt.compare(password, user.passwordHash);
   if (!ok) throw new ApiError(401, 'Email hoặc mật khẩu không đúng');
+
+  if (!user.emailVerified) {
+    throw new ApiError(
+      403,
+      'Email chưa xác minh. Kiểm tra hộp thư hoặc gửi lại link xác minh.',
+    );
+  }
 
   return { user: publicUser(user), token: signToken(user) };
 };
@@ -72,6 +135,10 @@ export const loginWithGoogle = async ({ idToken }) => {
     throw new ApiError(401, 'Token Google không hợp lệ');
   }
 
+  if (payload.email_verified !== true) {
+    throw new ApiError(401, 'Email Google chưa được xác minh');
+  }
+
   const googleId = payload.sub;
   const email = payload.email?.toLowerCase();
   const fullName = payload.name || email?.split('@')[0] || 'Khách Google';
@@ -79,38 +146,178 @@ export const loginWithGoogle = async ({ idToken }) => {
 
   if (!email) throw new ApiError(400, 'Google không trả về email');
 
-  let user = await prisma.user.findFirst({
-    where: { OR: [{ googleId }, { email }] },
-  });
+  let isNewUser = false;
+  let user = await prisma.user.findUnique({ where: { googleId } });
 
   if (user) {
     if (!user.isActive) throw new ApiError(403, 'Tài khoản đã bị khóa');
     user = await prisma.user.update({
       where: { id: user.id },
       data: {
-        googleId: user.googleId || googleId,
+        emailVerified: true,
         avatarUrl: avatarUrl || user.avatarUrl,
         fullName: user.fullName || fullName,
       },
     });
   } else {
-    user = await prisma.user.create({
-      data: {
-        email,
-        fullName,
-        googleId,
-        avatarUrl,
-        role: 'customer',
-        passwordHash: null,
-      },
-    });
+    const byEmail = await prisma.user.findUnique({ where: { email } });
+    if (byEmail) {
+      if (!byEmail.isActive) throw new ApiError(403, 'Tài khoản đã bị khóa');
+      // Chặn chiếm tài khoản: không gắn Google vào account đã có mật khẩu
+      if (byEmail.passwordHash && !byEmail.googleId) {
+        throw new ApiError(
+          409,
+          'Email này đã đăng ký bằng mật khẩu. Hãy đăng nhập bằng mật khẩu (sau khi xác minh email nếu cần).',
+        );
+      }
+      if (byEmail.googleId && byEmail.googleId !== googleId) {
+        throw new ApiError(409, 'Email đã liên kết Google khác');
+      }
+      user = await prisma.user.update({
+        where: { id: byEmail.id },
+        data: {
+          googleId,
+          emailVerified: true,
+          avatarUrl: avatarUrl || byEmail.avatarUrl,
+          fullName: byEmail.fullName || fullName,
+        },
+      });
+    } else {
+      isNewUser = true;
+      user = await prisma.user.create({
+        data: {
+          email,
+          fullName,
+          googleId,
+          avatarUrl,
+          role: 'customer',
+          passwordHash: null,
+          emailVerified: true,
+        },
+      });
+    }
   }
 
-  return { user: publicUser(user), token: signToken(user) };
+  return { user: publicUser(user), token: signToken(user), isNewUser };
+};
+
+export const verifyEmail = async ({ token }) => {
+  if (!token) throw new ApiError(400, 'Thiếu token xác minh');
+
+  const tokenHash = hashToken(token);
+  const row = await prisma.emailVerificationToken.findFirst({
+    where: { tokenHash, usedAt: null },
+    include: { user: true },
+  });
+
+  if (!row || row.expiresAt < new Date()) {
+    throw new ApiError(400, 'Link xác minh không hợp lệ hoặc đã hết hạn');
+  }
+
+  const user = await prisma.$transaction(async (tx) => {
+    await tx.emailVerificationToken.update({
+      where: { id: row.id },
+      data: { usedAt: new Date() },
+    });
+    return tx.user.update({
+      where: { id: row.userId },
+      data: { emailVerified: true },
+    });
+  });
+
+  return {
+    user: publicUser(user),
+    token: signToken(user),
+    message: 'Email đã xác minh. Bạn đã đăng nhập.',
+  };
+};
+
+export const resendVerification = async ({ email }) => {
+  const normalized = String(email || '').trim().toLowerCase();
+  const generic = {
+    message:
+      'Nếu email tồn tại và chưa xác minh, chúng tôi đã gửi lại link xác minh.',
+  };
+
+  const user = await prisma.user.findUnique({ where: { email: normalized } });
+  if (!user || !user.isActive || user.emailVerified || !user.passwordHash) {
+    return generic;
+  }
+
+  await createEmailVerification(user);
+  return generic;
 };
 
 export const me = async (userId) => {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw new ApiError(404, 'Không tìm thấy người dùng');
   return publicUser(user);
+};
+
+/** Luôn trả message giống nhau để tránh dò email */
+export const forgotPassword = async ({ email }) => {
+  const normalized = String(email || '').trim().toLowerCase();
+  const generic = {
+    message:
+      'Nếu email tồn tại, chúng tôi đã gửi link đặt lại mật khẩu. Kiểm tra hộp thư (và spam).',
+  };
+
+  const user = await prisma.user.findUnique({ where: { email: normalized } });
+  if (!user || !user.isActive || !user.passwordHash) return generic;
+
+  const rawToken = crypto.randomBytes(32).toString('hex');
+  const tokenHash = hashToken(rawToken);
+  const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
+
+  await prisma.passwordResetToken.updateMany({
+    where: { userId: user.id, usedAt: null },
+    data: { usedAt: new Date() },
+  });
+
+  await prisma.passwordResetToken.create({
+    data: { userId: user.id, tokenHash, expiresAt },
+  });
+
+  const resetUrl = `${env.clientUrl}/reset-password?token=${rawToken}`;
+  await sendMail({
+    to: user.email,
+    subject: `[GlowSkin] Đặt lại mật khẩu`,
+    html: resetPasswordEmailHtml({ fullName: user.fullName, resetUrl }),
+    text: `Đặt lại mật khẩu: ${resetUrl}`,
+  });
+
+  if (process.env.NODE_ENV !== 'production') {
+    console.log(`[auth] Reset link (dev): ${resetUrl}`);
+  }
+
+  return generic;
+};
+
+export const resetPassword = async ({ token, password }) => {
+  if (!token || !password) throw new ApiError(400, 'Thiếu token hoặc mật khẩu mới');
+  if (password.length < 6) throw new ApiError(400, 'Mật khẩu tối thiểu 6 ký tự');
+
+  const tokenHash = hashToken(token);
+  const row = await prisma.passwordResetToken.findFirst({
+    where: { tokenHash, usedAt: null },
+    include: { user: true },
+  });
+
+  if (!row || row.expiresAt < new Date()) {
+    throw new ApiError(400, 'Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn');
+  }
+
+  const passwordHash = await bcrypt.hash(password, 10);
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: row.userId },
+      data: { passwordHash, emailVerified: true },
+    }),
+    prisma.passwordResetToken.update({
+      where: { id: row.id },
+      data: { usedAt: new Date() },
+    }),
+  ]);
+
+  return { message: 'Đã đổi mật khẩu. Bạn có thể đăng nhập.' };
 };
