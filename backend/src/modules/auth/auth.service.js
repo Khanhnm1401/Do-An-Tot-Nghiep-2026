@@ -251,7 +251,43 @@ export const resendVerification = async ({ email }) => {
 export const me = async (userId) => {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw new ApiError(404, 'Không tìm thấy người dùng');
-  return publicUser(user);
+  return {
+    ...publicUser(user),
+    hasPassword: Boolean(user.passwordHash),
+  };
+};
+
+/** Đổi MK khi đã đăng nhập. Account Google-only (chưa có MK) chỉ cần newPassword. */
+export const changePassword = async (userId, { currentPassword, newPassword }) => {
+  if (!newPassword || newPassword.length < 6) {
+    throw new ApiError(400, 'Mật khẩu mới tối thiểu 6 ký tự');
+  }
+
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user || !user.isActive) throw new ApiError(404, 'Không tìm thấy người dùng');
+
+  if (user.passwordHash) {
+    if (!currentPassword) {
+      throw new ApiError(400, 'Vui lòng nhập mật khẩu hiện tại');
+    }
+    const ok = await bcrypt.compare(currentPassword, user.passwordHash);
+    if (!ok) throw new ApiError(401, 'Mật khẩu hiện tại không đúng');
+    const same = await bcrypt.compare(newPassword, user.passwordHash);
+    if (same) throw new ApiError(400, 'Mật khẩu mới phải khác mật khẩu hiện tại');
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 10);
+  await prisma.user.update({
+    where: { id: userId },
+    data: { passwordHash, emailVerified: true },
+  });
+
+  return {
+    message: user.passwordHash
+      ? 'Đã đổi mật khẩu thành công'
+      : 'Đã đặt mật khẩu — bạn có thể đăng nhập bằng email lần sau',
+    hasPassword: true,
+  };
 };
 
 /** Luôn trả message giống nhau để tránh dò email */

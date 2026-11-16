@@ -46,3 +46,10 @@ export const resendVerificationSchema = z.object({
     email: z.string().email('Email không hợp lệ'),
   }),
 });
+
+export const changePasswordSchema = z.object({
+  body: z.object({
+    currentPassword: z.string().optional(),
+    newPassword: z.string().min(6, 'Mật khẩu mới tối thiểu 6 ký tự'),
+  }),
+});

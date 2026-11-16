@@ -40,3 +40,8 @@ export const resendVerification = asyncHandler(async (req, res) => {
   const data = await authService.resendVerification(req.body);
   res.json({ success: true, data });
 });
+
+export const changePassword = asyncHandler(async (req, res) => {
+  const data = await authService.changePassword(req.user.id, req.body);
+  res.json({ success: true, data });
+});

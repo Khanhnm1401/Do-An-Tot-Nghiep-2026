@@ -7,6 +7,7 @@ import {
   authLimiter,
 } from '../../middlewares/rateLimit.js';
 import {
+  changePasswordSchema,
   forgotPasswordSchema,
   googleLoginSchema,
   loginSchema,
@@ -36,5 +37,12 @@ router.post(
   controller.resendVerification,
 );
 router.get('/me', authenticate, controller.me);
+router.post(
+  '/change-password',
+  authenticate,
+  authLimiter,
+  validate(changePasswordSchema),
+  controller.changePassword,
+);
 
 export default router;
