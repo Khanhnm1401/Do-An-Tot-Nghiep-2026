@@ -1,4 +1,5 @@
 import { prisma } from '../../config/prisma.js';
+import { env } from '../../config/env.js';
 import { ApiError } from '../../utils/ApiError.js';
 import { generateJson } from '../../ai/llm.js';
 import { formatContext, reindexAll, reindexProduct, retrieveContext } from '../../ai/rag.js';
@@ -40,31 +41,192 @@ const saveResult = async ({ campaignId, productId, type, input, output, modelNam
     },
   });
 
-export const analyzeProduct = async (userId, { productId, campaignId }) => {
+const groundednessScore = (product, result) => {
+  const text = [
+    result?.summary,
+    ...(result?.strengths || []),
+    ...(result?.weaknesses || []),
+    result?.usp,
+    result?.categoryComparison,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  const tokens = [
+    product.name,
+    product.brand?.name,
+    product.category?.name,
+    product.ingredients,
+    product.uses,
+    product.skinType,
+  ]
+    .filter(Boolean)
+    .flatMap((s) =>
+      String(s)
+        .toLowerCase()
+        .split(/[^a-z0-9à-ỹ]+/i)
+        .filter((w) => w.length >= 4),
+    );
+
+  const unique = [...new Set(tokens)].slice(0, 40);
+  if (!unique.length) return 0;
+  const hits = unique.filter((t) => text.includes(t)).length;
+  return Math.round((hits / unique.length) * 100);
+};
+
+export const analyzeProduct = async (
+  userId,
+  { productId, campaignId, useRag = true },
+) => {
   const product = await getProduct(productId);
-  const chunks = await retrieveContext({
-    productId: product.id,
-    query: `phân tích sản phẩm ${product.name} ${product.ingredients || ''} ${product.uses || ''}`,
-    topK: 6,
-  });
-  const context = formatContext(chunks);
+  let chunks = [];
+  let context = '';
+
+  if (useRag !== false) {
+    chunks = await retrieveContext({
+      productId: product.id,
+      query: `phân tích sản phẩm ${product.name} ${product.ingredients || ''} ${product.uses || ''}`,
+      topK: 6,
+    });
+    context = formatContext(chunks);
+  }
 
   const { data, model } = await generateJson({
     system: analyzeSystem,
     user: buildAnalyzeUser({ product, context }),
-    mockFactory: () => mockAnalyze(product),
+    mockFactory: () => mockAnalyze(product, context),
   });
+
+  const grounded = groundednessScore(product, data);
 
   const saved = await saveResult({
     campaignId,
     productId: product.id,
     type: 'analysis',
-    input: { productId: product.id },
-    output: { ...data, ragChunks: chunks.map((c) => ({ type: c.chunkType, score: c.score, content: c.content })) },
+    input: { productId: product.id, useRag: useRag !== false },
+    output: {
+      ...data,
+      groundedness: grounded,
+      ragChunks: chunks.map((c) => ({
+        type: c.chunkType,
+        score: c.score,
+        content: c.content,
+      })),
+    },
     modelName: model,
   });
 
-  return { result: data, model, id: saved.id, ragUsed: chunks.length };
+  return {
+    result: data,
+    model,
+    id: saved.id,
+    ragUsed: chunks.length,
+    useRag: useRag !== false,
+    groundedness: grounded,
+  };
+};
+
+/**
+ * So sánh phân tích CÓ RAG vs KHÔNG RAG trên N sản phẩm (phụ lục đồ án).
+ * body: { limit?: 10-20, productIds?: number[], reindex?: boolean }
+ */
+export const compareRag = async (userId, payload = {}) => {
+  const limit = Math.min(20, Math.max(5, Number(payload.limit) || 15));
+  let products;
+
+  if (Array.isArray(payload.productIds) && payload.productIds.length) {
+    products = await prisma.product.findMany({
+      where: {
+        id: { in: payload.productIds.map(Number) },
+        isDeleted: false,
+      },
+      include: { brand: true, category: true },
+      take: limit,
+    });
+  } else {
+    products = await prisma.product.findMany({
+      where: { isDeleted: false, isActive: true },
+      include: { brand: true, category: true },
+      orderBy: [{ soldCount: 'desc' }, { reviewCount: 'desc' }],
+      take: limit,
+    });
+  }
+
+  if (payload.reindex !== false) {
+    for (const p of products) {
+      await reindexProduct(p.id);
+    }
+  }
+
+  const rows = [];
+  for (const p of products) {
+    const withRag = await analyzeProduct(userId, {
+      productId: p.id,
+      useRag: true,
+    });
+    const withoutRag = await analyzeProduct(userId, {
+      productId: p.id,
+      useRag: false,
+    });
+
+    rows.push({
+      productId: p.id,
+      productName: p.name,
+      brand: p.brand?.name || null,
+      category: p.category?.name || null,
+      withRag: {
+        model: withRag.model,
+        ragUsed: withRag.ragUsed,
+        groundedness: withRag.groundedness,
+        summary: withRag.result?.summary,
+        strengthsCount: withRag.result?.strengths?.length || 0,
+      },
+      withoutRag: {
+        model: withoutRag.model,
+        ragUsed: withoutRag.ragUsed,
+        groundedness: withoutRag.groundedness,
+        summary: withoutRag.result?.summary,
+        strengthsCount: withoutRag.result?.strengths?.length || 0,
+      },
+      deltaGroundedness:
+        (withRag.groundedness || 0) - (withoutRag.groundedness || 0),
+      winner:
+        (withRag.groundedness || 0) >= (withoutRag.groundedness || 0)
+          ? 'with_rag'
+          : 'without_rag',
+    });
+  }
+
+  const avg = (key) =>
+    rows.length
+      ? Math.round(
+          rows.reduce((s, r) => s + (r[key]?.groundedness || 0), 0) / rows.length,
+        )
+      : 0;
+
+  const summary = {
+    productCount: rows.length,
+    avgGroundednessWithRag: avg('withRag'),
+    avgGroundednessWithoutRag: avg('withoutRag'),
+    ragWins: rows.filter((r) => r.winner === 'with_rag').length,
+    modelHint: rows[0]?.withRag?.model || null,
+  };
+
+  return { summary, rows };
+};
+
+export const getAiStatus = async () => {
+  const usingMock = Boolean(env.aiMock || !env.geminiApiKey);
+  return {
+    mode: usingMock ? 'mock' : 'gemini',
+    model: usingMock ? 'mock-local' : env.geminiModel,
+    geminiConfigured: Boolean(env.geminiApiKey),
+    aiMockFlag: env.aiMock,
+    hint: usingMock
+      ? 'Đang mock. Điền GEMINI_API_KEY và đặt AI_MOCK=false trong backend/.env rồi restart.'
+      : `Đang dùng Gemini (${env.geminiModel}).`,
+  };
 };
 
 export const generateContent = async (userId, payload) => {

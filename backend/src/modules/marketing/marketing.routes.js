@@ -7,12 +7,14 @@ const router = Router();
 router.use(authenticate, requireRole('admin'));
 
 router.get('/stats', controller.stats);
+router.get('/status', controller.aiStatus);
 router.get('/history', controller.history);
 router.get('/campaigns', controller.listCampaigns);
 router.get('/campaigns/:id', controller.getCampaign);
 router.post('/analyze-product', controller.analyze);
 router.post('/generate-content', controller.generateContent);
 router.post('/marketing-plan', controller.plan);
+router.post('/compare-rag', controller.compareRag);
 router.post('/contents', controller.saveContent);
 router.put('/contents', controller.saveContent);
 router.post('/reindex', controller.reindex);

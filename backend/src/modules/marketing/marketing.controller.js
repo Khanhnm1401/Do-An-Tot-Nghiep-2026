@@ -41,3 +41,12 @@ export const reindex = asyncHandler(async (req, res) => {
   const data = await service.reindex(req.body.productId);
   res.json({ success: true, data });
 });
+
+export const compareRag = asyncHandler(async (req, res) => {
+  const data = await service.compareRag(req.user.id, req.body);
+  res.json({ success: true, data });
+});
+
+export const aiStatus = asyncHandler(async (_req, res) => {
+  res.json({ success: true, data: await service.getAiStatus() });
+});

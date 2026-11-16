@@ -41,6 +41,8 @@ export default function AiMarketingPage() {
   const [plan, setPlan] = useState(null);
   const [contents, setContents] = useState(null);
   const [campaignId, setCampaignId] = useState(null);
+  const [compare, setCompare] = useState(null);
+  const [compareLimit, setCompareLimit] = useState(15);
   const [form] = Form.useForm();
   const [contentForm] = Form.useForm();
   const qc = useQueryClient();
@@ -128,6 +130,21 @@ export default function AiMarketingPage() {
       message.success('Đã lưu nội dung');
       qc.invalidateQueries({ queryKey: ['ai-stats'] });
       qc.invalidateQueries({ queryKey: ['ai-campaigns'] });
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const runCompare = useMutation({
+    mutationFn: () =>
+      marketingApi.compareRag({
+        limit: compareLimit,
+        reindex: true,
+      }),
+    onSuccess: (res) => {
+      setCompare(res.data);
+      message.success(
+        `Đã so sánh ${res.data?.summary?.productCount || 0} sản phẩm (RAG vs No-RAG)`,
+      );
     },
     onError: (e) => message.error(e.message),
   });
@@ -436,6 +453,134 @@ export default function AiMarketingPage() {
                   ))}
                 </Col>
               </Row>
+            ),
+          },
+          {
+            key: 'compare',
+            label: 'So sánh RAG',
+            children: (
+              <>
+                <Typography.Paragraph type="secondary">
+                  Chạy phân tích song song <strong>có RAG</strong> và{' '}
+                  <strong>không RAG</strong> trên 10–20 sản phẩm, đo groundedness
+                  (% khớp token tên/brand/thành phần trong kết quả) — dùng làm bảng
+                  phụ lục đồ án. Nên bật Gemini thật (
+                  <code>GEMINI_API_KEY</code> + <code>AI_MOCK=false</code>) để kết
+                  quả thuyết phục hơn mock.
+                </Typography.Paragraph>
+                <Space wrap style={{ marginBottom: 16 }}>
+                  <InputNumber
+                    min={5}
+                    max={20}
+                    value={compareLimit}
+                    onChange={(v) => setCompareLimit(v || 15)}
+                    addonBefore="Số SP"
+                  />
+                  <Button
+                    type="primary"
+                    loading={runCompare.isPending}
+                    onClick={() => runCompare.mutate()}
+                  >
+                    Chạy so sánh RAG vs No-RAG
+                  </Button>
+                </Space>
+                {runCompare.isPending && (
+                  <Spin tip="Đang reindex + phân tích từng SP (có thể mất vài phút)…" />
+                )}
+                {compare?.summary && (
+                  <Row gutter={16} style={{ marginBottom: 16 }}>
+                    <Col xs={12} md={6}>
+                      <Card>
+                        <Statistic
+                          title="Số SP"
+                          value={compare.summary.productCount}
+                        />
+                      </Card>
+                    </Col>
+                    <Col xs={12} md={6}>
+                      <Card>
+                        <Statistic
+                          title="TB groundedness +RAG"
+                          value={compare.summary.avgGroundednessWithRag}
+                          suffix="%"
+                        />
+                      </Card>
+                    </Col>
+                    <Col xs={12} md={6}>
+                      <Card>
+                        <Statistic
+                          title="TB groundedness no-RAG"
+                          value={compare.summary.avgGroundednessWithoutRag}
+                          suffix="%"
+                        />
+                      </Card>
+                    </Col>
+                    <Col xs={12} md={6}>
+                      <Card>
+                        <Statistic
+                          title="RAG thắng"
+                          value={compare.summary.ragWins}
+                          suffix={`/ ${compare.summary.productCount}`}
+                        />
+                      </Card>
+                    </Col>
+                  </Row>
+                )}
+                <Table
+                  rowKey="productId"
+                  size="small"
+                  loading={runCompare.isPending}
+                  dataSource={compare?.rows || []}
+                  scroll={{ x: 960 }}
+                  columns={[
+                    { title: 'Sản phẩm', dataIndex: 'productName', width: 220 },
+                    { title: 'Brand', dataIndex: 'brand', width: 120 },
+                    {
+                      title: 'Chunks RAG',
+                      dataIndex: ['withRag', 'ragUsed'],
+                      width: 100,
+                    },
+                    {
+                      title: 'Grounded +RAG',
+                      dataIndex: ['withRag', 'groundedness'],
+                      width: 120,
+                      render: (v) => `${v}%`,
+                    },
+                    {
+                      title: 'Grounded no-RAG',
+                      dataIndex: ['withoutRag', 'groundedness'],
+                      width: 130,
+                      render: (v) => `${v}%`,
+                    },
+                    {
+                      title: 'Δ',
+                      dataIndex: 'deltaGroundedness',
+                      width: 80,
+                      render: (v) => (
+                        <Tag color={v >= 0 ? 'green' : 'red'}>
+                          {v >= 0 ? `+${v}` : v}
+                        </Tag>
+                      ),
+                    },
+                    {
+                      title: 'Thắng',
+                      dataIndex: 'winner',
+                      width: 100,
+                      render: (v) =>
+                        v === 'with_rag' ? (
+                          <Tag color="green">RAG</Tag>
+                        ) : (
+                          <Tag>No-RAG</Tag>
+                        ),
+                    },
+                    {
+                      title: 'Model',
+                      dataIndex: ['withRag', 'model'],
+                      width: 120,
+                    },
+                  ]}
+                />
+              </>
             ),
           },
           {
