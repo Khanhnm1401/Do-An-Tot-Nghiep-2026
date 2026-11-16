@@ -19,7 +19,25 @@ app.use(
 );
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.use(
+  '/uploads',
+  express.static(path.join(__dirname, '../uploads'), {
+    setHeaders(res, filePath) {
+      const ext = path.extname(filePath).toLowerCase();
+      const types = {
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.png': 'image/png',
+        '.webp': 'image/webp',
+        '.gif': 'image/gif',
+      };
+      if (types[ext]) {
+        res.setHeader('Content-Type', types[ext]);
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+      }
+    },
+  }),
+);
 
 app.use('/api', routes);
 

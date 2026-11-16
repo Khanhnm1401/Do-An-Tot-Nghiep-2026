@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticate } from '../../middlewares/auth.js';
 import { requireRole } from '../../middlewares/requireRole.js';
-import { upload } from '../../middlewares/upload.js';
+import { upload, assertUploadedImages } from '../../middlewares/upload.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { ApiError } from '../../utils/ApiError.js';
 
@@ -22,6 +22,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const files = req.files || [];
     if (!files.length) throw new ApiError(400, 'Chưa chọn file ảnh');
+    assertUploadedImages(files);
     const urls = files.map((f) => `/uploads/${f.filename}`);
     res.status(201).json({
       success: true,
