@@ -69,10 +69,32 @@ export default function AiMarketingPage() {
     queryFn: async () => (await marketingApi.stats()).data,
   });
 
+  const { data: aiStatus } = useQuery({
+    queryKey: ['ai-status'],
+    queryFn: async () => (await marketingApi.status()).data,
+    refetchInterval: 60_000,
+  });
+
   const { data: products } = useQuery({
     queryKey: ['admin-products-options'],
     queryFn: async () => (await adminProductApi.list({ limit: 100 })).data.items,
   });
+
+  const isMockMode = aiStatus?.mode === 'mock';
+  const modeTag = (
+    <Tag color={isMockMode ? 'orange' : 'green'}>
+      {isMockMode ? 'Mock (chưa Gemini)' : `Gemini · ${aiStatus?.model || ''}`}
+    </Tag>
+  );
+
+  const ResultMeta = ({ model, ragUsed }) => (
+    <Space size={4} wrap>
+      <Tag color={String(model || '').includes('mock') ? 'orange' : 'green'}>
+        {model || '—'}
+      </Tag>
+      <Tag color="blue">RAG: {ragUsed ?? 0} chunk</Tag>
+    </Space>
+  );
 
   const { data: history } = useQuery({
     queryKey: ['ai-history'],
@@ -99,9 +121,12 @@ export default function AiMarketingPage() {
     mutationFn: () => marketingApi.analyze({ productId, campaignId }),
     onSuccess: (res) => {
       setAnalysis(res.data);
-      message.success(`Phân tích xong (model: ${res.data.model})`);
+      message.success(
+        `Phân tích xong · ${res.data.model} · RAG ${res.data.ragUsed || 0} chunk`,
+      );
       qc.invalidateQueries({ queryKey: ['ai-history'] });
       qc.invalidateQueries({ queryKey: ['ai-stats'] });
+      qc.invalidateQueries({ queryKey: ['ai-status'] });
     },
     onError: (e) => message.error(e.message),
   });
@@ -173,7 +198,17 @@ export default function AiMarketingPage() {
 
   return (
     <div>
-      <Typography.Title level={3}>AI Marketing</Typography.Title>
+      <Space align="center" style={{ marginBottom: 8 }} wrap>
+        <Typography.Title level={3} style={{ margin: 0 }}>
+          AI Marketing
+        </Typography.Title>
+        {modeTag}
+      </Space>
+      {aiStatus?.hint && (
+        <Typography.Paragraph type="secondary" style={{ marginBottom: 16 }}>
+          {aiStatus.hint}
+        </Typography.Paragraph>
+      )}
 
       <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
         <Col xs={12} md={6}>
@@ -221,6 +256,7 @@ export default function AiMarketingPage() {
           >
             AI phân tích sản phẩm
           </Button>
+          {modeTag}
         </Space>
       </Card>
 
@@ -284,7 +320,12 @@ export default function AiMarketingPage() {
                 <Col xs={24} md={14}>
                   {createPlan.isPending && <Spin />}
                   {plan?.result && (
-                    <Card title="Kết quả kế hoạch" extra={<Tag>{plan.model}</Tag>}>
+                    <Card
+                      title="Kết quả kế hoạch"
+                      extra={
+                        <ResultMeta model={plan.model} ragUsed={plan.ragUsed} />
+                      }
+                    >
                       <Typography.Paragraph>
                         <strong>SMART:</strong> {plan.result.smartGoal}
                       </Typography.Paragraph>
@@ -340,7 +381,12 @@ export default function AiMarketingPage() {
             key: 'analysis',
             label: 'Phân tích sản phẩm',
             children: analysis?.result ? (
-              <Card title="Kết quả phân tích" extra={<Tag>{analysis.model}</Tag>}>
+              <Card
+                title="Kết quả phân tích"
+                extra={
+                  <ResultMeta model={analysis.model} ragUsed={analysis.ragUsed} />
+                }
+              >
                 <Typography.Paragraph>{analysis.result.summary}</Typography.Paragraph>
                 <Row gutter={16}>
                   <Col span={12}>
@@ -368,9 +414,12 @@ export default function AiMarketingPage() {
                   {analysis.result.targetCustomer?.ageRange} ·{' '}
                   {analysis.result.targetCustomer?.gender}
                 </Typography.Paragraph>
-                <Typography.Text type="secondary">
-                  RAG dùng {analysis.ragUsed} đoạn context
-                </Typography.Text>
+                {analysis.groundedness != null && (
+                  <Typography.Text type="secondary">
+                    Groundedness: {analysis.groundedness}% · RAG {analysis.ragUsed}{' '}
+                    chunk
+                  </Typography.Text>
+                )}
               </Card>
             ) : (
               <Typography.Text type="secondary">
@@ -420,6 +469,11 @@ export default function AiMarketingPage() {
                   </Form>
                 </Col>
                 <Col xs={24} md={16}>
+                  {contents && (
+                    <div style={{ marginBottom: 12 }}>
+                      <ResultMeta model={contents.model} ragUsed={contents.ragUsed} />
+                    </div>
+                  )}
                   {(contents?.result?.versions || []).map((v, idx) => (
                     <Card
                       key={idx}
