@@ -345,7 +345,18 @@ export const confirmPaymentByTransfer = async ({ content, amount, source }) => {
   if (order.paymentMethod !== 'bank_transfer' || order.status === 'cancelled') {
     return { matched: false, message: `Đơn ${code} không hợp lệ để xác nhận CK` };
   }
-  if (amount != null && Number(amount) < Number(order.total)) {
+  // Bắt buộc có số tiền và đủ (hoặc dư) so với tổng đơn — tránh mark paid khi thiếu/không gửi amount
+  if (amount == null || amount === '' || Number.isNaN(Number(amount))) {
+    return {
+      matched: true,
+      rejected: true,
+      reason: 'missing_amount',
+      orderCode: code,
+      expected: Number(order.total),
+      message: 'Webhook thiếu số tiền chuyển khoản — từ chối xác nhận',
+    };
+  }
+  if (Number(amount) < Number(order.total)) {
     return {
       matched: true,
       underpaid: true,

@@ -5,12 +5,17 @@ import { ApiError } from '../../utils/ApiError.js';
 
 const assertWebhookSecret = (req) => {
   const secret = env.webhookSecret;
-  if (!secret) return;
+  if (!secret) {
+    throw new ApiError(
+      503,
+      'WEBHOOK_SECRET chưa được cấu hình — từ chối mọi webhook',
+    );
+  }
   const header =
     req.headers['x-webhook-secret'] ||
     req.headers['authorization']?.replace(/^Apikey\s+/i, '') ||
     req.query.secret;
-  if (header !== secret) {
+  if (!header || header !== secret) {
     throw new ApiError(401, 'Webhook secret không hợp lệ');
   }
 };
