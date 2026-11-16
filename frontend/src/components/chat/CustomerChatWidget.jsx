@@ -212,11 +212,60 @@ export default function CustomerChatWidget() {
                       )}
                       <div>{m.content}</div>
                       {m.products?.length > 0 && (
-                        <div style={{ marginTop: 8, fontSize: 12 }}>
+                        <div style={{ marginTop: 10, display: 'grid', gap: 8 }}>
                           {m.products.slice(0, 3).map((p) => (
-                            <div key={p.id}>
-                              <Link to={`/product/${p.slug || p.id}`}>{p.name}</Link>
-                            </div>
+                            <Link
+                              key={p.id}
+                              to={`/product/${p.slug || p.id}`}
+                              onClick={() => setOpen(false)}
+                              style={{
+                                display: 'flex',
+                                gap: 8,
+                                alignItems: 'center',
+                                padding: 6,
+                                borderRadius: 8,
+                                background: '#fff',
+                                border: '1px solid #ede4dc',
+                                color: 'inherit',
+                                textDecoration: 'none',
+                              }}
+                            >
+                              {p.imageUrl ? (
+                                <img
+                                  src={p.imageUrl}
+                                  alt=""
+                                  width={40}
+                                  height={40}
+                                  style={{ objectFit: 'cover', borderRadius: 6 }}
+                                />
+                              ) : (
+                                <div
+                                  style={{
+                                    width: 40,
+                                    height: 40,
+                                    borderRadius: 6,
+                                    background: '#f0e6df',
+                                  }}
+                                />
+                              )}
+                              <div style={{ minWidth: 0, flex: 1 }}>
+                                <div
+                                  style={{
+                                    fontSize: 12,
+                                    fontWeight: 600,
+                                    whiteSpace: 'nowrap',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
+                                  }}
+                                >
+                                  {p.name}
+                                </div>
+                                <div style={{ fontSize: 11, opacity: 0.75 }}>
+                                  {Number(p.price || 0).toLocaleString('vi-VN')}đ
+                                  {p.availability ? ` · ${p.availability}` : ''}
+                                </div>
+                              </div>
+                            </Link>
                           ))}
                         </div>
                       )}
