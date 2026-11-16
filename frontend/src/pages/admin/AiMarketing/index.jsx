@@ -30,9 +30,14 @@ import {
 } from 'recharts';
 import dayjs from 'dayjs';
 import { useSearchParams } from 'react-router-dom';
+import { DownloadOutlined, FileMarkdownOutlined } from '@ant-design/icons';
 import { marketingApi } from '../../../api/admin/marketing.api';
 import { adminProductApi } from '../../../api/product.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
+import {
+  downloadMarketingMarkdown,
+  printMarketingPdf,
+} from '../../../utils/marketingExport';
 
 const COLORS = ['#2F6B4F', '#C4A574', '#5B8A72', '#8B5E3C'];
 
@@ -196,13 +201,70 @@ export default function AiMarketingPage() {
     value: Number(b.amount) || 0,
   }));
 
+  const selectedProductName =
+    productOptions.find((p) => p.value === productId)?.label || '';
+
+  const exportPayload = () => ({
+    productName: selectedProductName,
+    aiStatus,
+    analysis,
+    plan,
+    contents,
+    compare,
+  });
+
+  const canExport = Boolean(
+    analysis?.result || plan?.result || contents?.result || compare?.rows?.length,
+  );
+
+  const onExportMd = () => {
+    if (!canExport) return message.warning('Chưa có kết quả AI để xuất');
+    downloadMarketingMarkdown(
+      exportPayload(),
+      `glowskin-ai-${productId || 'report'}-${new Date().toISOString().slice(0, 10)}.md`,
+    );
+    message.success('Đã tải file Markdown');
+  };
+
+  const onExportPdf = () => {
+    if (!canExport) return message.warning('Chưa có kết quả AI để xuất');
+    try {
+      printMarketingPdf(exportPayload());
+    } catch (e) {
+      message.error(e.message);
+    }
+  };
+
   return (
     <div>
-      <Space align="center" style={{ marginBottom: 8 }} wrap>
-        <Typography.Title level={3} style={{ margin: 0 }}>
-          AI Marketing
-        </Typography.Title>
-        {modeTag}
+      <Space
+        align="center"
+        style={{ marginBottom: 8, width: '100%', justifyContent: 'space-between' }}
+        wrap
+      >
+        <Space align="center" wrap>
+          <Typography.Title level={3} style={{ margin: 0 }}>
+            AI Marketing
+          </Typography.Title>
+          {modeTag}
+        </Space>
+        <Space wrap>
+          <Button
+            icon={<FileMarkdownOutlined />}
+            disabled={!canExport}
+            onClick={onExportMd}
+          >
+            Xuất Markdown
+          </Button>
+          <Button
+            type="primary"
+            icon={<DownloadOutlined />}
+            disabled={!canExport}
+            onClick={onExportPdf}
+          >
+            Xuất PDF
+          </Button>
+        </Space>
       </Space>
       {aiStatus?.hint && (
         <Typography.Paragraph type="secondary" style={{ marginBottom: 16 }}>
