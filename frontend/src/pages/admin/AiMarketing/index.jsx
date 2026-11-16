@@ -20,7 +20,7 @@ import {
   Divider,
 } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Cell,
   Pie,
@@ -29,6 +29,7 @@ import {
   Tooltip,
 } from 'recharts';
 import dayjs from 'dayjs';
+import { useSearchParams } from 'react-router-dom';
 import { marketingApi } from '../../../api/admin/marketing.api';
 import { adminProductApi } from '../../../api/product.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
@@ -36,7 +37,9 @@ import { formatCurrency } from '../../../utils/formatCurrency';
 const COLORS = ['#2F6B4F', '#C4A574', '#5B8A72', '#8B5E3C'];
 
 export default function AiMarketingPage() {
-  const [productId, setProductId] = useState();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialProductId = Number(searchParams.get('productId')) || undefined;
+  const [productId, setProductId] = useState(initialProductId);
   const [analysis, setAnalysis] = useState(null);
   const [plan, setPlan] = useState(null);
   const [contents, setContents] = useState(null);
@@ -46,6 +49,20 @@ export default function AiMarketingPage() {
   const [form] = Form.useForm();
   const [contentForm] = Form.useForm();
   const qc = useQueryClient();
+
+  useEffect(() => {
+    const fromUrl = Number(searchParams.get('productId'));
+    if (fromUrl && fromUrl !== productId) setProductId(fromUrl);
+  }, [searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const onSelectProduct = (id) => {
+    setProductId(id);
+    setAnalysis(null);
+    setPlan(null);
+    setContents(null);
+    if (id) setSearchParams({ productId: String(id) });
+    else setSearchParams({});
+  };
 
   const { data: stats, isLoading: loadingStats } = useQuery({
     queryKey: ['ai-stats'],
@@ -190,7 +207,8 @@ export default function AiMarketingPage() {
             style={{ width: 360 }}
             options={productOptions}
             value={productId}
-            onChange={setProductId}
+            onChange={onSelectProduct}
+            allowClear
           />
           <Button disabled={!productId} loading={reindex.isPending} onClick={() => reindex.mutate()}>
             Đồng bộ RAG (reindex)

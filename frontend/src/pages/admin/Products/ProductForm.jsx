@@ -12,9 +12,9 @@ import {
   message,
   Spin,
 } from 'antd';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusOutlined, RobotOutlined } from '@ant-design/icons';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { adminProductApi } from '../../../api/product.api';
 import { adminCategoryApi } from '../../../api/category.api';
@@ -97,7 +97,18 @@ export default function ProductForm() {
   if (isEdit && isLoading) return <Spin />;
 
   return (
-    <Card title={isEdit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}>
+    <Card
+      title={isEdit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}
+      extra={
+        isEdit ? (
+          <Link to={`/admin/ai-marketing?productId=${id}`}>
+            <Button type="primary" icon={<RobotOutlined />}>
+              AI Marketing
+            </Button>
+          </Link>
+        ) : null
+      }
+    >
       <Form
         form={form}
         layout="vertical"
