@@ -18,6 +18,12 @@ const toNumber = (p) => ({
   ratingAvg: Number(p.ratingAvg),
 });
 
+/** Public API — không lộ giá vốn */
+const toPublic = (p) => {
+  const { costPrice: _cost, ...rest } = toNumber(p);
+  return rest;
+};
+
 export const listPublic = async (query) => {
   const { page, limit, skip } = getPagination(query);
   const where = {
@@ -76,7 +82,7 @@ export const listPublic = async (query) => {
   ]);
 
   return {
-    items: items.map(toNumber),
+    items: items.map(toPublic),
     meta: paginationMeta(total, page, limit),
   };
 };
@@ -93,7 +99,7 @@ export const suggest = async (q) => {
     take: 5,
     orderBy: { soldCount: 'desc' },
   });
-  return items.map(toNumber);
+  return items.map(toPublic);
 };
 
 export const getBySlug = async (slug) => {
@@ -123,7 +129,7 @@ export const getBySlug = async (slug) => {
     orderBy: { soldCount: 'desc' },
   });
 
-  return { ...toNumber(product), related: related.map(toNumber) };
+  return { ...toPublic(product), related: related.map(toPublic) };
 };
 
 const normalizeImageUrls = (data) => {

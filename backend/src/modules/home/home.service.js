@@ -1,12 +1,14 @@
 import { prisma } from '../../config/prisma.js';
 
-const mapProduct = (p) => ({
-  ...p,
-  originalPrice: Number(p.originalPrice),
-  price: Number(p.price),
-  costPrice: Number(p.costPrice),
-  ratingAvg: Number(p.ratingAvg),
-});
+const mapProduct = (p) => {
+  const { costPrice: _cost, ...rest } = p;
+  return {
+    ...rest,
+    originalPrice: Number(p.originalPrice),
+    price: Number(p.price),
+    ratingAvg: Number(p.ratingAvg),
+  };
+};
 
 const productSelect = {
   include: {

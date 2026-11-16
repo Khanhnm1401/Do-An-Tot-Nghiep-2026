@@ -1,16 +1,19 @@
 import { prisma } from '../../config/prisma.js';
 import { ApiError } from '../../utils/ApiError.js';
 
-const mapItem = (item) => ({
-  id: item.id,
-  quantity: item.quantity,
-  product: {
-    ...item.product,
-    originalPrice: Number(item.product.originalPrice),
-    price: Number(item.product.price),
-    ratingAvg: Number(item.product.ratingAvg),
-  },
-});
+const mapItem = (item) => {
+  const { costPrice: _cost, ...product } = item.product;
+  return {
+    id: item.id,
+    quantity: item.quantity,
+    product: {
+      ...product,
+      originalPrice: Number(item.product.originalPrice),
+      price: Number(item.product.price),
+      ratingAvg: Number(item.product.ratingAvg),
+    },
+  };
+};
 
 export const getCart = async (userId) => {
   const items = await prisma.cartItem.findMany({

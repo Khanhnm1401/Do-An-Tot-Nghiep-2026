@@ -1,4 +1,4 @@
-import { prisma } from '../../config/prisma.js';
+﻿import { prisma } from '../../config/prisma.js';
 import { ApiError } from '../../utils/ApiError.js';
 import { generateOrderCode } from '../../utils/generateCode.js';
 import { buildVietQrUrl } from '../../utils/vietqr.js';
@@ -7,22 +7,26 @@ import { getPagination, paginationMeta } from '../../utils/pagination.js';
 import { exportForSale, restoreForOrder } from '../stock/stock.service.js';
 import { applyVoucher } from '../vouchers/vouchers.service.js';
 
-const mapMoney = (order) => ({
+const mapMoney = (order, { includeCost = false } = {}) => ({
   ...order,
   subtotal: Number(order.subtotal),
   shippingFee: Number(order.shippingFee),
   discount: Number(order.discount),
   total: Number(order.total),
-  items: order.items?.map((i) => ({
-    ...i,
-    price: Number(i.price),
-    costPrice: Number(i.costPrice),
-    lineTotal: Number(i.lineTotal),
-  })),
+  items: order.items?.map((i) => {
+    const { costPrice, ...rest } = i;
+    const mapped = {
+      ...rest,
+      price: Number(i.price),
+      lineTotal: Number(i.lineTotal),
+    };
+    if (includeCost) mapped.costPrice = Number(costPrice);
+    return mapped;
+  }),
 });
 
-const withQr = async (order) => {
-  const mapped = mapMoney(order);
+const withQr = async (order, opts) => {
+  const mapped = mapMoney(order, opts);
   if (
     mapped.paymentMethod === 'bank_transfer' &&
     ['awaiting_payment', 'unpaid'].includes(mapped.paymentStatus) &&
@@ -277,7 +281,7 @@ export const adminList = async (query) => {
   ]);
 
   return {
-    items: items.map(mapMoney),
+    items: items.map((o) => mapMoney(o, { includeCost: true })),
     meta: paginationMeta(total, page, limit),
   };
 };
@@ -288,7 +292,7 @@ export const adminGetById = async (id) => {
     include: orderInclude,
   });
   if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
-  return await withQr(order);
+  return await withQr(order, { includeCost: true });
 };
 
 export const confirmPayment = async (adminId, id, note) => {
@@ -320,7 +324,7 @@ export const confirmPayment = async (adminId, id, note) => {
     return result;
   });
 
-  return mapMoney(updated);
+  return mapMoney(updated, { includeCost: true });
 };
 
 /** Tìm mã DH...... trong nội dung chuyển khoản (SePay / Casso) */
@@ -454,5 +458,5 @@ export const updateStatus = async (adminId, id, { status, note, cancelReason }) 
     return result;
   });
 
-  return mapMoney(updated);
+  return mapMoney(updated, { includeCost: true });
 };
