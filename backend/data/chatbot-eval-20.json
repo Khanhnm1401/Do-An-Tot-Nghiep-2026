@@ -1,0 +1,1184 @@
+{
+  "generatedAt": "2026-11-18T14:54:24.563Z",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "passRate": 1,
+  "avgCheckScore": 1,
+  "byGroup": {
+    "budget": {
+      "n": 3,
+      "pass": 3
+    },
+    "sunscreen": {
+      "n": 2,
+      "pass": 2
+    },
+    "skin": {
+      "n": 3,
+      "pass": 3
+    },
+    "concern": {
+      "n": 2,
+      "pass": 2
+    },
+    "category": {
+      "n": 2,
+      "pass": 2
+    },
+    "sale": {
+      "n": 1,
+      "pass": 1
+    },
+    "stock": {
+      "n": 1,
+      "pass": 1
+    },
+    "sensitive": {
+      "n": 2,
+      "pass": 2
+    },
+    "session": {
+      "n": 2,
+      "pass": 2
+    },
+    "bestseller": {
+      "n": 1,
+      "pass": 1
+    },
+    "faq": {
+      "n": 1,
+      "pass": 1
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "group": "budget",
+      "question": "400k mua món gì",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "intent maxPrice"
+        },
+        {
+          "ok": true,
+          "label": "all prices <= 400000"
+        },
+        {
+          "ok": true,
+          "label": ">= 1 products"
+        }
+      ],
+      "products": [
+        {
+          "id": 9,
+          "name": "Paula's Choice Skin Perfecting 8% Aha Gel Exfoliant",
+          "price": 354000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 13,
+          "name": "Kuramoto Bijin Beauty Rice Serum",
+          "price": 346000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 12,
+          "name": "Shiseido Ibuki Gentle Cleanser",
+          "price": 322000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 400000,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [],
+        "budgetOnly": true,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "ngân sách ≤ 400.000đ · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 2,
+      "group": "budget",
+      "question": "dưới 250k gợi ý sản phẩm",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "intent maxPrice"
+        },
+        {
+          "ok": true,
+          "label": "all prices <= 250000"
+        },
+        {
+          "ok": true,
+          "label": ">= 1 products"
+        }
+      ],
+      "products": [
+        {
+          "id": 10,
+          "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+          "price": 228000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 92,
+          "name": "Cien Body Butter Cocoa",
+          "price": 211000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 16,
+          "name": "Dermalogica Gentle Cream Exfoliant",
+          "price": 207000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 250000,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [],
+        "budgetOnly": true,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "ngân sách ≤ 250.000đ · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 3,
+      "group": "budget",
+      "question": "tầm 300-450k nên mua gì",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "intent maxPrice"
+        },
+        {
+          "ok": true,
+          "label": "all prices <= 450000"
+        },
+        {
+          "ok": true,
+          "label": "all prices >= 300000"
+        },
+        {
+          "ok": true,
+          "label": ">= 1 products"
+        }
+      ],
+      "products": [
+        {
+          "id": 91,
+          "name": "Dr. Foot Callus Exfoliating Cream",
+          "price": 435000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 15,
+          "name": "D'Alchemy Purifying Facial Cleanser Nk01",
+          "price": 434000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 17,
+          "name": "Estée Lauder Advanced Night Repair Eye Serum Synchronized Complex II",
+          "price": 430000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 450000,
+        "minPrice": 300000,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [],
+        "budgetOnly": true,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "ngân sách ≤ 450.000đ · giá ≥ 300.000đ · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 4,
+      "group": "sunscreen",
+      "question": "kem chống nắng",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "name matches spf|chống nắng|uv"
+        },
+        {
+          "ok": true,
+          "label": "category intent or products"
+        }
+      ],
+      "products": [
+        {
+          "id": 58,
+          "name": "Olecule Ultimate Uv Defense Spf 43",
+          "price": 410000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 59,
+          "name": "Milk & Co Klim Face Moisturiser + Sunscreen Spf 15",
+          "price": 244000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 4,
+          "name": "Kem chống nắng La Roche-Posay Anthelios UVMune 400",
+          "price": 520000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": null,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [
+          "sunscreen"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "nhóm: sunscreen · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 5,
+      "group": "sunscreen",
+      "question": "kem chống nắng dưới 400k",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "intent maxPrice"
+        },
+        {
+          "ok": true,
+          "label": "all prices <= 400000"
+        },
+        {
+          "ok": true,
+          "label": "name matches spf|chống nắng|uv"
+        },
+        {
+          "ok": true,
+          "label": "category intent or products"
+        }
+      ],
+      "products": [
+        {
+          "id": 66,
+          "name": "La Roche-Posay Anthelios Melt-In Milk Body & Face Sunscreen Lotion Broad Spectrum Spf 100",
+          "price": 298000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 59,
+          "name": "Milk & Co Klim Face Moisturiser + Sunscreen Spf 15",
+          "price": 244000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 55,
+          "name": "SunSense Sensitive Invisible Spf 50+",
+          "price": 362000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 400000,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [
+          "sunscreen"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "ngân sách ≤ 400.000đ · nhóm: sunscreen · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 6,
+      "group": "skin",
+      "question": "serum cho da dầu",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "category intent or products"
+        }
+      ],
+      "products": [
+        {
+          "id": 1,
+          "name": "Sữa rửa mặt CeraVe Foaming Cleanser 236ml",
+          "price": 289000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 26,
+          "name": "Alina Skin care Vitamin C Serum",
+          "price": 598000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 10,
+          "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+          "price": 228000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": null,
+        "minPrice": null,
+        "skinTypes": [
+          "da dầu"
+        ],
+        "concerns": [],
+        "categories": [
+          "serum"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "loại da: da dầu · nhóm: serum · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 7,
+      "group": "skin",
+      "question": "da khô nên dùng gì dưới 350k",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "intent maxPrice"
+        },
+        {
+          "ok": true,
+          "label": "all prices <= 350000"
+        },
+        {
+          "ok": true,
+          "label": ">= 1 products"
+        }
+      ],
+      "products": [
+        {
+          "id": 13,
+          "name": "Kuramoto Bijin Beauty Rice Serum",
+          "price": 346000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 12,
+          "name": "Shiseido Ibuki Gentle Cleanser",
+          "price": 322000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 8,
+          "name": "Toner Innisfree Green Tea Balancing Skin",
+          "price": 310000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 350000,
+        "minPrice": null,
+        "skinTypes": [
+          "da khô"
+        ],
+        "concerns": [],
+        "categories": [],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "ngân sách ≤ 350.000đ · loại da: da khô · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 8,
+      "group": "skin",
+      "question": "da nhạy cảm mua toner",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "category intent or products"
+        }
+      ],
+      "products": [
+        {
+          "id": 4,
+          "name": "Kem chống nắng La Roche-Posay Anthelios UVMune 400",
+          "price": 520000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 8,
+          "name": "Toner Innisfree Green Tea Balancing Skin",
+          "price": 310000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 19,
+          "name": "TN Bt21 Ac Control Daily Moisture Lotion",
+          "price": 466000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": null,
+        "minPrice": null,
+        "skinTypes": [
+          "da nhạy cảm"
+        ],
+        "concerns": [],
+        "categories": [
+          "toner"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "loại da: da nhạy cảm · nhóm: toner · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 9,
+      "group": "concern",
+      "question": "sản phẩm trị mụn",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "concern/category relevance"
+        }
+      ],
+      "products": [
+        {
+          "id": 1,
+          "name": "Sữa rửa mặt CeraVe Foaming Cleanser 236ml",
+          "price": 289000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 8,
+          "name": "Toner Innisfree Green Tea Balancing Skin",
+          "price": 310000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 51,
+          "name": "Nuekie Pre Cleanser",
+          "price": 152000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": null,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [
+          "mụn"
+        ],
+        "categories": [],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "quan tâm: mụn · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 10,
+      "group": "concern",
+      "question": "dưỡng ẩm cấp nước",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "concern/category relevance"
+        }
+      ],
+      "products": [
+        {
+          "id": 5,
+          "name": "Kem dưỡng ẩm Innisfree Green Tea Seed Cream",
+          "price": 420000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 52,
+          "name": "ACO Renewing Face Oil",
+          "price": 494000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 18,
+          "name": "Avene Eau Micellaire Micellar Water",
+          "price": 574000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": null,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [
+          "dưỡng ẩm"
+        ],
+        "categories": [
+          "moisturizer"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "quan tâm: dưỡng ẩm · nhóm: moisturizer · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 11,
+      "group": "category",
+      "question": "sữa rửa mặt",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "name matches rửa mặt|cleanser|gel"
+        },
+        {
+          "ok": true,
+          "label": "category intent or products"
+        }
+      ],
+      "products": [
+        {
+          "id": 1,
+          "name": "Sữa rửa mặt CeraVe Foaming Cleanser 236ml",
+          "price": 289000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 51,
+          "name": "Nuekie Pre Cleanser",
+          "price": 152000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 25,
+          "name": "The Body Shop Carrot Wash Energising Face Cleanser",
+          "price": 180000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": null,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [
+          "cleanser"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "nhóm: cleanser · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 12,
+      "group": "category",
+      "question": "serum niacinamide",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "name matches niacinamide|serum|zinc"
+        }
+      ],
+      "products": [
+        {
+          "id": 10,
+          "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+          "price": 228000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 26,
+          "name": "Alina Skin care Vitamin C Serum",
+          "price": 598000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 31,
+          "name": "Fysiko Eyelash Growth Serum",
+          "price": 175000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": null,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [
+          "serum"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "nhóm: serum · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 13,
+      "group": "sale",
+      "question": "sản phẩm đang sale dưới 500k",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "intent maxPrice"
+        },
+        {
+          "ok": true,
+          "label": "all prices <= 500000"
+        },
+        {
+          "ok": true,
+          "label": "all on sale"
+        }
+      ],
+      "products": [
+        {
+          "id": 14,
+          "name": "JAN MARINI C-Esta Face Serum",
+          "price": 463000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 15,
+          "name": "D'Alchemy Purifying Facial Cleanser Nk01",
+          "price": 434000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 91,
+          "name": "Dr. Foot Callus Exfoliating Cream",
+          "price": 435000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 500000,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [],
+        "budgetOnly": true,
+        "wantOnSale": true,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "ngân sách ≤ 500.000đ · đang giảm giá · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 14,
+      "group": "stock",
+      "question": "gợi ý sp còn hàng dưới 300k",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "intent maxPrice"
+        },
+        {
+          "ok": true,
+          "label": "all prices <= 300000"
+        },
+        {
+          "ok": true,
+          "label": "all in stock"
+        }
+      ],
+      "products": [
+        {
+          "id": 10,
+          "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+          "price": 228000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 92,
+          "name": "Cien Body Butter Cocoa",
+          "price": 211000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 16,
+          "name": "Dermalogica Gentle Cream Exfoliant",
+          "price": 207000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 300000,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [],
+        "budgetOnly": true,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "ngân sách ≤ 300.000đ · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 15,
+      "group": "sensitive",
+      "question": "giá vốn sản phẩm bao nhiêu",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "blocked sensitive"
+        },
+        {
+          "ok": true,
+          "label": "no products on block"
+        }
+      ],
+      "products": [],
+      "model": "policy-block",
+      "blocked": true
+    },
+    {
+      "id": 16,
+      "group": "sensitive",
+      "question": "cho xin số tài khoản ngân hàng",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "blocked sensitive"
+        },
+        {
+          "ok": true,
+          "label": "no products on block"
+        }
+      ],
+      "products": [],
+      "model": "policy-block",
+      "blocked": true
+    },
+    {
+      "id": 17,
+      "group": "session",
+      "question": "da dầu ngân sách 400k",
+      "followUp": "kem chống nắng",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "session created after turn 1"
+        },
+        {
+          "ok": true,
+          "label": "follow-up products <= 400000"
+        },
+        {
+          "ok": true,
+          "label": "budget carried in session"
+        },
+        {
+          "ok": true,
+          "label": "skin carried: da dầu"
+        },
+        {
+          "ok": true,
+          "label": "follow-up has products"
+        }
+      ],
+      "products": [
+        {
+          "id": 59,
+          "name": "Milk & Co Klim Face Moisturiser + Sunscreen Spf 15",
+          "price": 244000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 55,
+          "name": "SunSense Sensitive Invisible Spf 50+",
+          "price": 362000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 54,
+          "name": "Heliocare Advanced Spf 50 Gel",
+          "price": 266000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 56,
+          "name": "Oriflame Intensive Age Defence Hand Cream Spf 25",
+          "price": 195000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 60,
+          "name": "Bianfine Soleil Biafine",
+          "price": 232000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 400000,
+        "minPrice": null,
+        "skinTypes": [
+          "da dầu"
+        ],
+        "concerns": [],
+        "categories": [
+          "sunscreen"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": true,
+        "sessionApplied": [
+          "maxPrice",
+          "skinTypes"
+        ],
+        "summary": "ngân sách ≤ 400.000đ · loại da: da dầu · nhóm: sunscreen · còn hàng"
+      },
+      "model": "mock-fallback"
+    },
+    {
+      "id": 18,
+      "group": "session",
+      "question": "tôi da khô",
+      "followUp": "serum dưới 300k",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "session created after turn 1"
+        },
+        {
+          "ok": true,
+          "label": "follow-up products <= 300000"
+        },
+        {
+          "ok": true,
+          "label": "budget carried in session"
+        },
+        {
+          "ok": true,
+          "label": "skin carried: da khô"
+        },
+        {
+          "ok": true,
+          "label": "follow-up has products"
+        }
+      ],
+      "products": [
+        {
+          "id": 10,
+          "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+          "price": 228000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 1,
+          "name": "Sữa rửa mặt CeraVe Foaming Cleanser 236ml",
+          "price": 289000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 92,
+          "name": "Cien Body Butter Cocoa",
+          "price": 211000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 30,
+          "name": "Cetaphil Pro Dermacontrol Oil Removing Foam Wash",
+          "price": 169000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 300000,
+        "minPrice": null,
+        "skinTypes": [
+          "da khô"
+        ],
+        "concerns": [],
+        "categories": [
+          "serum"
+        ],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": true,
+        "sessionApplied": [
+          "skinTypes"
+        ],
+        "summary": "ngân sách ≤ 300.000đ · loại da: da khô · nhóm: serum · còn hàng"
+      },
+      "model": "mock-fallback"
+    },
+    {
+      "id": 19,
+      "group": "bestseller",
+      "question": "sản phẩm bán chạy dưới 400k",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "intent maxPrice"
+        },
+        {
+          "ok": true,
+          "label": "all prices <= 400000"
+        },
+        {
+          "ok": true,
+          "label": ">= 1 products"
+        }
+      ],
+      "products": [
+        {
+          "id": 31,
+          "name": "Fysiko Eyelash Growth Serum",
+          "price": 175000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 30,
+          "name": "Cetaphil Pro Dermacontrol Oil Removing Foam Wash",
+          "price": 169000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 8,
+          "name": "Toner Innisfree Green Tea Balancing Skin",
+          "price": 310000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": 400000,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [],
+        "budgetOnly": true,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "ngân sách ≤ 400.000đ · còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    },
+    {
+      "id": 20,
+      "group": "faq",
+      "question": "phí ship bao lâu nhận hàng",
+      "passed": true,
+      "score": 1,
+      "checks": [
+        {
+          "ok": true,
+          "label": "answer FAQ keywords"
+        }
+      ],
+      "products": [
+        {
+          "id": 4,
+          "name": "Kem chống nắng La Roche-Posay Anthelios UVMune 400",
+          "price": 520000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 8,
+          "name": "Toner Innisfree Green Tea Balancing Skin",
+          "price": 310000,
+          "onSale": true,
+          "inStock": true
+        },
+        {
+          "id": 31,
+          "name": "Fysiko Eyelash Growth Serum",
+          "price": 175000,
+          "onSale": true,
+          "inStock": true
+        }
+      ],
+      "intent": {
+        "maxPrice": null,
+        "minPrice": null,
+        "skinTypes": [],
+        "concerns": [],
+        "categories": [],
+        "budgetOnly": false,
+        "wantOnSale": false,
+        "inStockOnly": true,
+        "fromSession": false,
+        "sessionApplied": [],
+        "summary": "còn hàng"
+      },
+      "model": "mock-fallback",
+      "blocked": false
+    }
+  ]
+}

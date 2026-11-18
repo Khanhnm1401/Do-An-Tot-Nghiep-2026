@@ -92,6 +92,9 @@ export const parseIntent = (question = '') => {
     budgetOnly: false,
     wantCheap: false,
     wantBestseller: false,
+    wantOnSale: false,
+    inStockOnly: true, // mặc định chỉ gợi ý còn hàng
+    clearSession: false,
   };
 
   // Khoảng giá: 200-300k / từ 200k đến 400k
@@ -142,6 +145,17 @@ export const parseIntent = (question = '') => {
 
   intent.wantCheap = /rẻ|re\b|tiết\s*kiệm|tiet\s*kiem|giá\s*tốt|gia\s*tot/.test(q);
   intent.wantBestseller = /bán\s*chạy|ban\s*chay|best\s*seller|hot|phổ\s*biến/.test(q);
+  intent.wantOnSale =
+    /đang\s*sale|dang\s*sale|giảm\s*giá|giam\s*gia|khuyến\s*mãi|khuyen\s*mai|discount|sale\b/.test(
+      q,
+    );
+  if (/hết\s*hàng\s*cũng\s*được|het\s*hang|kể\s*cả\s*hết\s*hàng/.test(q)) {
+    intent.inStockOnly = false;
+  }
+  intent.clearSession =
+    /đổi\s*nhu\s*cầu|doi\s*nhu\s*cau|bỏ\s*ngân\s*sách|bo\s*ngan\s*sach|reset|làm\s*lại|lam\s*lai|quên\s*đi|quen\s*di|xóa\s*bộ\s*nhớ|xoa\s*bo\s*nho/.test(
+      q,
+    );
 
   intent.keywords = q
     .split(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+/i)
@@ -181,8 +195,95 @@ export const intentSummary = (intent) => {
   if (intent.skinTypes.length) parts.push(`loại da: ${intent.skinTypes.join(', ')}`);
   if (intent.concerns.length) parts.push(`quan tâm: ${intent.concerns.join(', ')}`);
   if (intent.categories.length) parts.push(`nhóm: ${intent.categories.join(', ')}`);
+  if (intent.wantOnSale) parts.push('đang giảm giá');
+  if (intent.inStockOnly !== false) parts.push('còn hàng');
   return parts.join(' · ') || 'không ràng buộc rõ';
 };
+
+const uniq = (arr = []) => [...new Set(arr.filter(Boolean))];
+
+/**
+ * Gộp session nhớ (lượt trước) với intent câu hiện tại.
+ * Câu mới ghi đè ngân sách / cờ sale nếu có; loại da & concern tích lũy.
+ */
+export const mergeSessionIntent = (current, session = null) => {
+  if (!session || current.clearSession) {
+    return {
+      ...current,
+      fromSession: false,
+      sessionApplied: [],
+    };
+  }
+
+  const prev = {
+    maxPrice: session.maxPrice ?? null,
+    minPrice: session.minPrice ?? null,
+    skinTypes: Array.isArray(session.skinTypes) ? session.skinTypes : [],
+    concerns: Array.isArray(session.concerns) ? session.concerns : [],
+    categories: Array.isArray(session.categories) ? session.categories : [],
+    wantOnSale: Boolean(session.wantOnSale),
+    inStockOnly: session.inStockOnly !== false,
+  };
+
+  const applied = [];
+  const merged = { ...current, fromSession: false, sessionApplied: applied };
+
+  if (merged.maxPrice == null && prev.maxPrice != null) {
+    merged.maxPrice = Number(prev.maxPrice);
+    applied.push('maxPrice');
+  }
+  if (merged.minPrice == null && prev.minPrice != null) {
+    merged.minPrice = Number(prev.minPrice);
+    applied.push('minPrice');
+  }
+  if (!merged.skinTypes.length && prev.skinTypes.length) {
+    merged.skinTypes = [...prev.skinTypes];
+    applied.push('skinTypes');
+  } else if (prev.skinTypes.length) {
+    merged.skinTypes = uniq([...prev.skinTypes, ...merged.skinTypes]);
+  }
+  if (!merged.concerns.length && prev.concerns.length) {
+    merged.concerns = [...prev.concerns];
+    applied.push('concerns');
+  } else if (prev.concerns.length) {
+    merged.concerns = uniq([...prev.concerns, ...merged.concerns]);
+  }
+  if (!merged.categories.length && prev.categories.length) {
+    merged.categories = [...prev.categories];
+    applied.push('categories');
+  }
+  if (!merged.wantOnSale && prev.wantOnSale) {
+    merged.wantOnSale = true;
+    applied.push('wantOnSale');
+  }
+  if (merged.inStockOnly !== false && prev.inStockOnly === false) {
+    merged.inStockOnly = false;
+  }
+
+  // Recalc budgetOnly after merge
+  const hasProductSignal =
+    merged.categories.length > 0 ||
+    merged.skinTypes.length > 0 ||
+    merged.concerns.length > 0;
+  merged.budgetOnly = Boolean(
+    (merged.maxPrice || merged.minPrice) && !hasProductSignal,
+  );
+  merged.fromSession = applied.length > 0;
+  merged.sessionApplied = applied;
+  return merged;
+};
+
+/** Payload nhẹ lưu phía client giữa các lượt chat */
+export const toSessionPayload = (intent) => ({
+  maxPrice: intent.maxPrice,
+  minPrice: intent.minPrice,
+  skinTypes: intent.skinTypes || [],
+  concerns: intent.concerns || [],
+  categories: intent.categories || [],
+  wantOnSale: Boolean(intent.wantOnSale),
+  inStockOnly: intent.inStockOnly !== false,
+  summary: intentSummary(intent),
+});
 
 export const categoryKeywords = (intent) => {
   const keys = new Set();

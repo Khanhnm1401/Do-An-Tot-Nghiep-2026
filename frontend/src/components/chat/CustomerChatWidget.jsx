@@ -5,10 +5,17 @@ import {
   Input,
   Segmented,
   Space,
+  Tag,
   Typography,
   message,
 } from 'antd';
-import { CommentOutlined, RobotOutlined, SendOutlined, UserOutlined } from '@ant-design/icons';
+import {
+  CommentOutlined,
+  RobotOutlined,
+  SendOutlined,
+  UserOutlined,
+  ClearOutlined,
+} from '@ant-design/icons';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -16,6 +23,112 @@ import { chatApi } from '../../api/chat.api';
 import { chatbotApi } from '../../api/chatbot.api';
 import { getSocket } from '../../lib/socket';
 import { colors } from '../../theme/tokens';
+import { formatCurrency } from '../../utils/formatCurrency';
+
+const SESSION_KEY = 'glowskin_chatbot_session';
+const FILTERS_KEY = 'glowskin_chatbot_filters';
+
+const loadJson = (key, fallback) => {
+  try {
+    const raw = sessionStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+function ProductChatCard({ product, onNavigate }) {
+  const inStock = product.inStock !== false && product.availability !== 'tạm hết hàng';
+  const onSale = Boolean(product.onSale) || Number(product.originalPrice) > Number(product.price);
+  const discount =
+    product.discountPct ||
+    (onSale
+      ? Math.round((1 - Number(product.price) / Number(product.originalPrice)) * 100)
+      : 0);
+
+  return (
+    <Link
+      to={`/product/${product.slug || product.id}`}
+      onClick={onNavigate}
+      style={{
+        display: 'flex',
+        gap: 8,
+        alignItems: 'center',
+        padding: 6,
+        borderRadius: 8,
+        background: '#fff',
+        border: '1px solid #ede4dc',
+        color: 'inherit',
+        textDecoration: 'none',
+      }}
+    >
+      <div style={{ position: 'relative', flexShrink: 0 }}>
+        <img
+          src={product.imageUrl || '/placeholder-product.svg'}
+          alt=""
+          width={44}
+          height={44}
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = '/placeholder-product.svg';
+          }}
+          style={{ objectFit: 'cover', borderRadius: 6, display: 'block' }}
+        />
+        {onSale && discount > 0 && (
+          <span
+            style={{
+              position: 'absolute',
+              top: -4,
+              left: -4,
+              background: colors.earth || '#8B6358',
+              color: '#fff',
+              fontSize: 9,
+              fontWeight: 700,
+              padding: '1px 4px',
+              borderRadius: 4,
+            }}
+          >
+            -{discount}%
+          </span>
+        )}
+      </div>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div
+          style={{
+            fontSize: 12,
+            fontWeight: 600,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}
+        >
+          {product.name}
+        </div>
+        <div style={{ fontSize: 11, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ fontWeight: 600, color: colors.dusty }}>{formatCurrency(product.price)}</span>
+          {onSale && (
+            <span style={{ textDecoration: 'line-through', opacity: 0.55 }}>
+              {formatCurrency(product.originalPrice)}
+            </span>
+          )}
+        </div>
+        <div style={{ marginTop: 2, display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+          <Tag
+            color={inStock ? 'success' : 'default'}
+            style={{ margin: 0, fontSize: 10, lineHeight: '16px', padding: '0 4px' }}
+          >
+            {inStock ? 'Còn hàng' : 'Hết hàng'}
+          </Tag>
+          {onSale && (
+            <Tag color="volcano" style={{ margin: 0, fontSize: 10, lineHeight: '16px', padding: '0 4px' }}>
+              Đang sale
+            </Tag>
+          )}
+        </div>
+      </div>
+    </Link>
+  );
+}
 
 export default function CustomerChatWidget() {
   const user = useAuthStore((s) => s.user);
@@ -28,13 +141,34 @@ export default function CustomerChatWidget() {
       id: 'welcome',
       role: 'bot',
       content:
-        'Xin chào! Mình là trợ lý AI GlowSkin. Hỏi về sản phẩm, loại da, giao hàng… hoặc chuyển sang Chat nhân viên.',
+        'Xin chào! Mình là trợ lý AI GlowSkin. Có thể nhớ ngân sách / loại da trong phiên chat. Ví dụ: “da dầu dưới 400k” rồi hỏi tiếp “kem chống nắng”.',
     },
   ]);
+  const [session, setSession] = useState(() => loadJson(SESSION_KEY, null));
+  const [filters, setFilters] = useState(() =>
+    loadJson(FILTERS_KEY, { onSale: false, inStock: true }),
+  );
   const [text, setText] = useState('');
   const [unread, setUnread] = useState(0);
   const [botLoading, setBotLoading] = useState(false);
   const bottomRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch {
+      /* ignore */
+    }
+  }, [session]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(FILTERS_KEY, JSON.stringify(filters));
+    } catch {
+      /* ignore */
+    }
+  }, [filters]);
 
   useEffect(() => {
     if (!user || user.role !== 'customer') return undefined;
@@ -87,6 +221,18 @@ export default function CustomerChatWidget() {
     }
   };
 
+  const clearBotSession = () => {
+    setSession(null);
+    setFilters({ onSale: false, inStock: true });
+    setBotMessages([
+      {
+        id: `reset-${Date.now()}`,
+        role: 'bot',
+        content: 'Đã xóa bộ nhớ phiên (ngân sách / loại da). Bạn hỏi lại từ đầu nhé.',
+      },
+    ]);
+  };
+
   const sendAdmin = () => {
     const content = text.trim();
     if (!content) return;
@@ -109,12 +255,15 @@ export default function CustomerChatWidget() {
     setText('');
     setBotLoading(true);
     try {
-      const res = await chatbotApi.ask({ question: content });
+      const res = await chatbotApi.ask({
+        question: content,
+        session,
+        filters,
+      });
       const data = res.data;
-      const productHints = (data.products || [])
-        .slice(0, 3)
-        .map((p) => p.name)
-        .join(', ');
+      if (data.session) setSession(data.session);
+      else if (data.intent?.clearSession) setSession(null);
+
       setBotMessages((prev) => [
         ...prev,
         {
@@ -122,7 +271,8 @@ export default function CustomerChatWidget() {
           role: 'bot',
           content: data.answer,
           products: data.products,
-          hint: productHints ? `Gợi ý: ${productHints}` : null,
+          intentSummary: data.intent?.summary,
+          fromSession: data.intent?.fromSession,
         },
       ]);
     } catch (e) {
@@ -141,6 +291,10 @@ export default function CustomerChatWidget() {
   };
 
   const send = () => (mode === 'bot' ? sendBot() : sendAdmin());
+
+  const toggleFilter = (key) => {
+    setFilters((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   return (
     <>
@@ -185,6 +339,51 @@ export default function CustomerChatWidget() {
 
         {mode === 'bot' ? (
           <>
+            <div
+              style={{
+                marginBottom: 10,
+                padding: 8,
+                borderRadius: 10,
+                background: '#faf6f2',
+                border: '1px solid #ede4dc',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>
+                <Typography.Text style={{ fontSize: 12 }}>
+                  {session?.summary ? (
+                    <>
+                      Đang nhớ: <strong>{session.summary}</strong>
+                    </>
+                  ) : (
+                    'Chưa có bộ nhớ phiên'
+                  )}
+                </Typography.Text>
+                <Button
+                  type="link"
+                  size="small"
+                  icon={<ClearOutlined />}
+                  onClick={clearBotSession}
+                  style={{ padding: 0, height: 'auto' }}
+                >
+                  Xóa nhớ
+                </Button>
+              </div>
+              <Space size={[6, 6]} wrap>
+                <Tag.CheckableTag
+                  checked={filters.inStock}
+                  onChange={() => toggleFilter('inStock')}
+                >
+                  Còn hàng
+                </Tag.CheckableTag>
+                <Tag.CheckableTag
+                  checked={filters.onSale}
+                  onChange={() => toggleFilter('onSale')}
+                >
+                  Đang sale
+                </Tag.CheckableTag>
+              </Space>
+            </div>
+
             <div style={{ flex: 1, overflowY: 'auto', marginBottom: 12 }}>
               {botMessages.map((m) => {
                 const mine = m.role === 'user';
@@ -199,7 +398,7 @@ export default function CustomerChatWidget() {
                   >
                     <div
                       style={{
-                        maxWidth: '85%',
+                        maxWidth: '88%',
                         padding: '8px 12px',
                         borderRadius: 12,
                         background: mine ? colors.blush : '#f5f5f5',
@@ -208,57 +407,20 @@ export default function CustomerChatWidget() {
                       }}
                     >
                       {!mine && (
-                        <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 2 }}>Trợ lý AI</div>
+                        <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 2 }}>
+                          Trợ lý AI
+                          {m.fromSession ? ' · nhớ phiên' : ''}
+                        </div>
                       )}
                       <div>{m.content}</div>
                       {m.products?.length > 0 && (
                         <div style={{ marginTop: 10, display: 'grid', gap: 8 }}>
                           {m.products.slice(0, 3).map((p) => (
-                            <Link
+                            <ProductChatCard
                               key={p.id}
-                              to={`/product/${p.slug || p.id}`}
-                              onClick={() => setOpen(false)}
-                              style={{
-                                display: 'flex',
-                                gap: 8,
-                                alignItems: 'center',
-                                padding: 6,
-                                borderRadius: 8,
-                                background: '#fff',
-                                border: '1px solid #ede4dc',
-                                color: 'inherit',
-                                textDecoration: 'none',
-                              }}
-                            >
-                              <img
-                                src={p.imageUrl || '/placeholder-product.svg'}
-                                alt=""
-                                width={40}
-                                height={40}
-                                onError={(e) => {
-                                  e.currentTarget.onerror = null;
-                                  e.currentTarget.src = '/placeholder-product.svg';
-                                }}
-                                style={{ objectFit: 'cover', borderRadius: 6 }}
-                              />
-                              <div style={{ minWidth: 0, flex: 1 }}>
-                                <div
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: 600,
-                                    whiteSpace: 'nowrap',
-                                    overflow: 'hidden',
-                                    textOverflow: 'ellipsis',
-                                  }}
-                                >
-                                  {p.name}
-                                </div>
-                                <div style={{ fontSize: 11, opacity: 0.75 }}>
-                                  {Number(p.price || 0).toLocaleString('vi-VN')}đ
-                                  {p.availability ? ` · ${p.availability}` : ''}
-                                </div>
-                              </div>
-                            </Link>
+                              product={p}
+                              onNavigate={() => setOpen(false)}
+                            />
                           ))}
                         </div>
                       )}
@@ -328,7 +490,13 @@ export default function CustomerChatWidget() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               onPressEnter={send}
-              placeholder={mode === 'bot' ? 'Hỏi trợ lý AI…' : 'Nhập tin nhắn…'}
+              placeholder={
+                mode === 'bot'
+                  ? session?.maxPrice
+                    ? `Hỏi tiếp (≤ ${Number(session.maxPrice).toLocaleString('vi-VN')}đ)…`
+                    : 'Hỏi trợ lý AI…'
+                  : 'Nhập tin nhắn…'
+              }
               disabled={botLoading && mode === 'bot'}
             />
             <Button

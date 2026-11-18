@@ -5,7 +5,9 @@ import { ApiError } from '../../utils/ApiError.js';
 import {
   categoryKeywords,
   intentSummary,
+  mergeSessionIntent,
   parseIntent,
+  toSessionPayload,
 } from './intent.js';
 
 /** Chỉ các field được phép đưa vào ngữ cảnh chatbot (tư vấn khách). */
@@ -151,10 +153,20 @@ const priceWhere = (intent) => {
   return Object.keys(price).length ? { price } : {};
 };
 
+const isOnSale = (product) =>
+  Number(product.originalPrice) > Number(product.price);
+
 const passesPrice = (product, intent) => {
   const price = Number(product.price);
   if (intent.maxPrice != null && price > intent.maxPrice) return false;
   if (intent.minPrice != null && price < intent.minPrice) return false;
+  return true;
+};
+
+const passesConstraints = (product, intent) => {
+  if (!passesPrice(product, intent)) return false;
+  if (intent.inStockOnly !== false && Number(product.stockQuantity) <= 0) return false;
+  if (intent.wantOnSale && !isOnSale(product)) return false;
   return true;
 };
 
@@ -188,6 +200,11 @@ const scoreIntentFit = (product, intent) => {
     if (blob.includes(kw.toLowerCase())) score += 0.2;
   }
   if (Number(product.stockQuantity) > 0) score += 0.05;
+  if (isOnSale(product)) {
+    const disc =
+      1 - Number(product.price) / Math.max(Number(product.originalPrice), 1);
+    score += intent.wantOnSale ? 0.2 + Math.min(0.15, disc) : 0.05;
+  }
   // Gần trần ngân sách nhưng không vượt → ưu tiên nhẹ giá trị
   if (intent.maxPrice != null) {
     const price = Number(product.price);
@@ -228,6 +245,7 @@ const searchByKeywords = async (question, intent, take = 8) => {
   const where = {
     isDeleted: false,
     isActive: true,
+    ...(intent.inStockOnly !== false ? { stockQuantity: { gt: 0 } } : {}),
     ...priceWhere(intent),
     ...(words.length
       ? {
@@ -244,14 +262,15 @@ const searchByKeywords = async (question, intent, take = 8) => {
       : {}),
   };
 
-  return prisma.product.findMany({
+  const rows = await prisma.product.findMany({
     where,
     select: PUBLIC_PRODUCT_SELECT,
-    take,
+    take: take * 2,
     orderBy: intent.wantCheap
       ? [{ price: 'asc' }, { soldCount: 'desc' }]
       : [{ soldCount: 'desc' }, { ratingAvg: 'desc' }],
   });
+  return rows.filter((p) => passesConstraints(p, intent)).slice(0, take);
 };
 
 /** Ngân sách / bestseller khi câu hỏi không nêu loại SP */
@@ -259,17 +278,18 @@ const searchByBudget = async (intent, take = 8) => {
   const where = {
     isDeleted: false,
     isActive: true,
-    stockQuantity: { gt: 0 },
+    ...(intent.inStockOnly !== false ? { stockQuantity: { gt: 0 } } : {}),
     ...priceWhere(intent),
   };
-  return prisma.product.findMany({
+  const rows = await prisma.product.findMany({
     where,
     select: PUBLIC_PRODUCT_SELECT,
-    take,
+    take: take * 3,
     orderBy: intent.wantCheap
       ? [{ price: 'asc' }, { ratingAvg: 'desc' }]
       : [{ soldCount: 'desc' }, { ratingAvg: 'desc' }, { price: 'asc' }],
   });
+  return rows.filter((p) => passesConstraints(p, intent)).slice(0, take);
 };
 
 /**
@@ -337,7 +357,7 @@ const resolveCatalogFromRag = async (question, productId, intent) => {
     });
     ragProducts = rows
       .map((p) => ({ ...p, _ragScore: scoreByProduct.get(p.id) || 0 }))
-      .filter((p) => passesPrice(p, intent));
+      .filter((p) => passesConstraints(p, intent));
   }
 
   if (productId) {
@@ -372,7 +392,7 @@ const resolveCatalogFromRag = async (question, productId, intent) => {
     const seen = new Set(products.map((p) => p.id));
     for (const p of kw) {
       if (seen.has(p.id)) continue;
-      if (!passesPrice(p, intent)) continue;
+      if (!passesConstraints(p, intent)) continue;
       products.push({ ...p, _ragScore: 0.1 });
       seen.add(p.id);
     }
@@ -388,7 +408,7 @@ const resolveCatalogFromRag = async (question, productId, intent) => {
 
   // Lọc cứng lần cuối + xếp hạng
   products = rankProducts(
-    products.filter((p) => passesPrice(p, intent)),
+    products.filter((p) => passesConstraints(p, intent)),
     intent,
   ).slice(0, 5);
 
@@ -434,7 +454,7 @@ const mockAnswer = ({ question, faq, products, intent }) => {
   return 'Xin chào! Mình tư vấn theo catalog GlowSkin. Ví dụ: “400k mua gì”, “serum da dầu dưới 300k”, “kem chống nắng”…';
 };
 
-export const ask = async ({ question, productId }) => {
+export const ask = async ({ question, productId, session = null, filters = null }) => {
   const q = String(question || '').trim();
   if (!q) throw new ApiError(400, 'Vui lòng nhập câu hỏi');
   if (q.length > 1000) throw new ApiError(400, 'Câu hỏi quá dài');
@@ -448,28 +468,44 @@ export const ask = async ({ question, productId }) => {
       ragUsed: 0,
       catalogSource: 'blocked',
       blocked: true,
+      session: null,
     };
   }
 
-  const intent = parseIntent(q);
+  let intent = mergeSessionIntent(parseIntent(q), session);
+  // UI chips ghi đè / bổ sung
+  if (filters && typeof filters === 'object') {
+    if (filters.onSale === true) intent.wantOnSale = true;
+    if (filters.onSale === false) intent.wantOnSale = false;
+    if (filters.inStock === true) intent.inStockOnly = true;
+    if (filters.inStock === false) intent.inStockOnly = false;
+  }
+
   const faq = matchFaq(q);
   const { products, chunks, source } = await resolveCatalogFromRag(q, productId, intent);
   const catalog = products.length ? formatPublicCatalog(products) : '';
   const ragContext = formatContext(chunks);
   const summary = intentSummary(intent);
+  const sessionNote =
+    intent.fromSession && intent.sessionApplied?.length
+      ? `Đang nhớ từ lượt trước: ${intent.sessionApplied.join(', ')}.`
+      : '';
 
   const userPrompt = [
     `Câu hỏi khách: ${q}`,
-    `Ý định đã phân tích: ${summary}`,
+    `Ý định (đã gộp session nếu có): ${summary}`,
+    sessionNote,
     intent.maxPrice != null
       ? `QUAN TRỌNG: Chỉ được gợi ý SP giá ≤ ${intent.maxPrice.toLocaleString('vi-VN')}đ.`
       : '',
+    intent.wantOnSale ? 'Chỉ gợi ý sản phẩm đang giảm giá (giá < giá gốc).' : '',
+    intent.inStockOnly !== false ? 'Chỉ gợi ý sản phẩm còn hàng.' : '',
     faq ? `FAQ công khai: ${faq}` : '',
     catalog
       ? `CATALOG đã lọc & xếp hạng (CHỈ dùng list này):\n${catalog}`
       : 'Không có sản phẩm nào thỏa ràng buộc trong catalog.',
     ragContext ? `Đoạn RAG bổ sung:\n${ragContext}` : '',
-    'Trả lời: nêu vì sao hợp nhu cầu (giá/loại da/công dụng). Không chèn link /product/. Không vượt ngân sách.',
+    'Trả lời: nêu vì sao hợp nhu cầu (giá/loại da/công dụng/sale). Không chèn link /product/. Không vượt ngân sách. Giọng tự nhiên, ngắn.',
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -513,6 +549,8 @@ export const ask = async ({ question, productId }) => {
     finalModel = 'constraint-fallback';
   }
 
+  const nextSession = intent.clearSession ? null : toSessionPayload(intent);
+
   return {
     answer,
     model: finalModel,
@@ -525,8 +563,13 @@ export const ask = async ({ question, productId }) => {
       concerns: intent.concerns,
       categories: intent.categories,
       budgetOnly: intent.budgetOnly,
+      wantOnSale: Boolean(intent.wantOnSale),
+      inStockOnly: intent.inStockOnly !== false,
+      fromSession: Boolean(intent.fromSession),
+      sessionApplied: intent.sessionApplied || [],
       summary,
     },
+    session: nextSession,
     sources: chunks.map((c) => ({
       productId: c.productId,
       chunkType: c.chunkType,
@@ -538,13 +581,21 @@ export const ask = async ({ question, productId }) => {
         ragScore: p._ragScore != null ? Number(p._ragScore) : null,
         fitScore: p._fitScore != null ? Number(p._fitScore) : null,
       });
+      const onSale = pub.originalPrice > pub.price;
+      const discountPct = onSale
+        ? Math.round((1 - pub.price / pub.originalPrice) * 100)
+        : 0;
       return {
         id: pub.id,
         name: pub.name,
         slug: pub.slug,
         price: pub.price,
+        originalPrice: pub.originalPrice,
+        onSale,
+        discountPct,
         brand: pub.brand,
         availability: pub.availability,
+        inStock: pub.availability === 'còn hàng',
         imageUrl: pub.imageUrl,
         ragScore: pub.ragScore,
         fitScore: pub.fitScore,

@@ -14,7 +14,9 @@
     "pgvector:reindex": "node scripts/setup-pgvector.mjs --reindex",
     "pgvector:check": "node scripts/check-pgvector.mjs",
     "pgvector:test": "node scripts/test-pgvector.mjs",
-    "images:localize": "node scripts/localize-product-images.mjs"
+    "images:localize": "node scripts/localize-product-images.mjs",
+    "chatbot:test": "node scripts/test-chatbot-rag.mjs",
+    "chatbot:eval": "node scripts/eval-chatbot-20.mjs"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
