@@ -223,10 +223,27 @@ Can't reach database server at localhost:5432
 
 → Mở **Docker Desktop**, chờ sẵn sàng, rồi `docker compose up -d`.
 
-### Port đang bị chiếm
+### Port đang bị chiếm (EADDRINUSE · cổng 5000)
 
-- `5000` (backend) hoặc `5173` (frontend) đang dùng bởi process khác.
-- Tắt terminal cũ đang chạy `npm run dev`, hoặc đổi `PORT` trong `backend/.env`.
+Backend tự giải phóng cổng trước khi chạy:
+
+```powershell
+cd backend
+npm run restart
+# hoặc
+npm run free-port
+npm run dev
+```
+
+Nếu vẫn lỗi: tắt hết Node cũ rồi chạy lại.
+
+```powershell
+Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force
+cd backend
+npm run dev
+```
+
+- `5173` (frontend) bị chiếm → tắt terminal Vite cũ, hoặc đổi port Vite.
 
 ### Prisma EPERM khi `prisma generate` (Windows)
 

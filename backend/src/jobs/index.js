@@ -1,7 +1,15 @@
 import cron from 'node-cron';
-import { cancelExpiredBankOrders } from './cancelExpiredOrders.js';
+import {
+  cancelExpiredBankOrders,
+  normalizeCancelledPayments,
+} from './cancelExpiredOrders.js';
 
 export const startJobs = () => {
+  // Chuẩn hoá data lệch payment/status ngay khi boot (demo ổn định)
+  normalizeCancelledPayments().catch((err) =>
+    console.error('[boot] normalizeCancelledPayments:', err.message),
+  );
+
   // Mỗi 15 phút
   cron.schedule('*/15 * * * *', async () => {
     try {

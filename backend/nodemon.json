@@ -1,0 +1,7 @@
+{
+  "watch": ["src"],
+  "ext": "js,mjs,cjs,json",
+  "ignore": ["scripts/**", "uploads/**", "prisma/**", "node_modules/**"],
+  "delay": 800,
+  "signal": "SIGTERM"
+}

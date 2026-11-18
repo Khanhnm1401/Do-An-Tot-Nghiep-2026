@@ -12,85 +12,138 @@ const extractJson = (text) => {
   return JSON.parse(candidate);
 };
 
+const withTimeout = async (ms, fn) => {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fn(ctrl.signal);
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
+const mockText = (mockFactory) =>
+  typeof mockFactory === 'function' ? mockFactory() : String(mockFactory || '');
+
+const mockPayload = (mockFactory) =>
+  typeof mockFactory === 'function' ? mockFactory() : mockFactory;
+
+const asMock = (model, reason) => ({
+  source: 'mock',
+  fallback: model !== 'mock-local',
+  fallbackReason: reason || null,
+  model,
+});
+
+const asGemini = () => ({
+  source: 'gemini',
+  fallback: false,
+  fallbackReason: null,
+  model: env.geminiModel,
+});
+
 export const generateText = async ({ system, user, mockFactory }) => {
   if (env.aiMock || !env.geminiApiKey) {
-    const text =
-      typeof mockFactory === 'function' ? mockFactory() : String(mockFactory || '');
-    return { text, model: 'mock-local' };
+    return { text: mockText(mockFactory), ...asMock('mock-local', 'AI_MOCK hoặc thiếu GEMINI_API_KEY') };
   }
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.geminiModel}:generateContent?key=${env.geminiApiKey}`;
   const prompt = `${system}\n\n${user}`;
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.5 },
-    }),
-  });
+  try {
+    const res = await withTimeout(25_000, (signal) =>
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.5 },
+        }),
+        signal,
+      }),
+    );
 
-  if (!res.ok) {
-    const err = await res.text();
-    console.warn('Gemini text lỗi, dùng mock:', err);
+    if (!res.ok) {
+      const err = await res.text();
+      console.warn('Gemini text lỗi, dùng mock:', err.slice(0, 300));
+      return {
+        text: mockText(mockFactory),
+        ...asMock('mock-fallback', `Gemini HTTP ${res.status}`),
+      };
+    }
+
+    const payload = await res.json();
     const text =
-      typeof mockFactory === 'function' ? mockFactory() : String(mockFactory || '');
-    return { text, model: 'mock-fallback' };
+      payload.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || '';
+    if (!text.trim()) {
+      return {
+        text: mockText(mockFactory),
+        ...asMock('mock-empty-fallback', 'Gemini trả về rỗng'),
+      };
+    }
+    return { text: text.trim(), ...asGemini() };
+  } catch (e) {
+    console.warn('Gemini text timeout/error, dùng mock:', e.message);
+    return {
+      text: mockText(mockFactory),
+      ...asMock('mock-fallback', e.message || 'timeout/error'),
+    };
   }
-
-  const payload = await res.json();
-  const text =
-    payload.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || '';
-  if (!text.trim()) {
-    const fallback =
-      typeof mockFactory === 'function' ? mockFactory() : String(mockFactory || '');
-    return { text: fallback, model: 'mock-empty-fallback' };
-  }
-  return { text: text.trim(), model: env.geminiModel };
 };
 
 export const generateJson = async ({ system, user, mockFactory }) => {
   if (env.aiMock || !env.geminiApiKey) {
     return {
-      data: typeof mockFactory === 'function' ? mockFactory() : mockFactory,
-      model: 'mock-local',
+      data: mockPayload(mockFactory),
+      ...asMock('mock-local', 'AI_MOCK hoặc thiếu GEMINI_API_KEY'),
     };
   }
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.geminiModel}:generateContent?key=${env.geminiApiKey}`;
   const prompt = `${system}\n\nYêu cầu: chỉ trả về JSON hợp lệ, không markdown.\n\n${user}`;
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.7,
-        responseMimeType: 'application/json',
-      },
-    }),
-  });
-
-  if (!res.ok) {
-    const err = await res.text();
-    console.warn('Gemini lỗi, dùng mock:', err);
-    return {
-      data: typeof mockFactory === 'function' ? mockFactory() : mockFactory,
-      model: 'mock-fallback',
-    };
-  }
-
-  const payload = await res.json();
-  const text = payload.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || '';
   try {
-    return { data: extractJson(text), model: env.geminiModel };
+    const res = await withTimeout(25_000, (signal) =>
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            responseMimeType: 'application/json',
+          },
+        }),
+        signal,
+      }),
+    );
+
+    if (!res.ok) {
+      const err = await res.text();
+      console.warn('Gemini lỗi, dùng mock:', err.slice(0, 300));
+      return {
+        data: mockPayload(mockFactory),
+        ...asMock('mock-fallback', `Gemini HTTP ${res.status}`),
+      };
+    }
+
+    const payload = await res.json();
+    const text =
+      payload.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || '';
+    try {
+      return { data: extractJson(text), ...asGemini() };
+    } catch (e) {
+      console.warn('Parse JSON Gemini thất bại, dùng mock:', e.message);
+      return {
+        data: mockPayload(mockFactory),
+        ...asMock('mock-parse-fallback', e.message || 'parse JSON thất bại'),
+      };
+    }
   } catch (e) {
-    console.warn('Parse JSON Gemini thất bại, dùng mock:', e.message);
+    console.warn('Gemini JSON timeout/error, dùng mock:', e.message);
     return {
-      data: typeof mockFactory === 'function' ? mockFactory() : mockFactory,
-      model: 'mock-parse-fallback',
+      data: mockPayload(mockFactory),
+      ...asMock('mock-fallback', e.message || 'timeout/error'),
     };
   }
 };

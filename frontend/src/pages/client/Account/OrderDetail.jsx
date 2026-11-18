@@ -24,7 +24,7 @@ import {
   ORDER_STATUS_COLOR,
   ORDER_STATUS_LABEL,
   PAYMENT_METHOD_LABEL,
-  PAYMENT_STATUS_LABEL,
+  displayPaymentStatus,
 } from '../../../constants/orderStatus';
 
 export default function OrderDetailPage() {
@@ -47,6 +47,8 @@ export default function OrderDetailPage() {
     onError: (e) => message.error(e.message),
   });
 
+  const reviewedIds = new Set(order?.reviewedProductIds || []);
+
   const submitReview = useMutation({
     mutationFn: (values) =>
       reviewApi.create({
@@ -59,6 +61,9 @@ export default function OrderDetailPage() {
       message.success('Đã gửi đánh giá');
       setReviewItem(null);
       form.resetFields();
+      qc.invalidateQueries({ queryKey: ['order', code] });
+      qc.invalidateQueries({ queryKey: ['product-reviews'] });
+      qc.invalidateQueries({ queryKey: ['review-eligibility'] });
     },
     onError: (e) => message.error(e.message),
   });
@@ -99,7 +104,7 @@ export default function OrderDetailPage() {
           </Descriptions.Item>
           <Descriptions.Item label="Địa chỉ">{order.address}</Descriptions.Item>
           <Descriptions.Item label="Thanh toán">
-            {PAYMENT_METHOD_LABEL[order.paymentMethod]} · {PAYMENT_STATUS_LABEL[order.paymentStatus]}
+            {PAYMENT_METHOD_LABEL[order.paymentMethod]} · {displayPaymentStatus(order)}
           </Descriptions.Item>
           <Descriptions.Item label="Tổng tiền">{formatCurrency(order.total)}</Descriptions.Item>
         </Descriptions>
@@ -130,18 +135,22 @@ export default function OrderDetailPage() {
             ...(order.status === 'completed'
               ? [
                   {
-                    title: '',
-                    render: (_, row) => (
-                      <Button
-                        type="link"
-                        onClick={() => {
-                          setReviewItem(row);
-                          form.setFieldsValue({ rating: 5, content: '' });
-                        }}
-                      >
-                        Đánh giá
-                      </Button>
-                    ),
+                    title: 'Đánh giá',
+                    width: 120,
+                    render: (_, row) =>
+                      reviewedIds.has(row.productId) ? (
+                        <Tag color="green">Đã đánh giá</Tag>
+                      ) : (
+                        <Button
+                          type="link"
+                          onClick={() => {
+                            setReviewItem(row);
+                            form.setFieldsValue({ rating: 5, content: '' });
+                          }}
+                        >
+                          Viết đánh giá
+                        </Button>
+                      ),
                   },
                 ]
               : []),
@@ -176,11 +185,15 @@ export default function OrderDetailPage() {
         confirmLoading={submitReview.isPending}
       >
         <Form form={form} layout="vertical" onFinish={(v) => submitReview.mutate(v)}>
-          <Form.Item name="rating" label="Số sao" rules={[{ required: true }]}>
+          <Form.Item name="rating" label="Chất lượng sản phẩm" rules={[{ required: true }]}>
             <Rate />
           </Form.Item>
-          <Form.Item name="content" label="Nội dung">
-            <Input.TextArea rows={3} />
+          <Form.Item
+            name="content"
+            label="Nhận xét"
+            rules={[{ required: true, min: 5, message: 'Viết ít nhất 5 ký tự' }]}
+          >
+            <Input.TextArea rows={3} placeholder="Cảm nhận về chất lượng sản phẩm..." />
           </Form.Item>
         </Form>
       </Modal>

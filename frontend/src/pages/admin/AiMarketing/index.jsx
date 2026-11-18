@@ -18,6 +18,7 @@ import {
   Spin,
   List,
   Divider,
+  Alert,
 } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
@@ -52,6 +53,7 @@ export default function AiMarketingPage() {
   const [compare, setCompare] = useState(null);
   const [compareLimit, setCompareLimit] = useState(15);
   const [assets, setAssets] = useState(null);
+  const [lastCallMeta, setLastCallMeta] = useState(null);
   const [form] = Form.useForm();
   const [contentForm] = Form.useForm();
   const qc = useQueryClient();
@@ -88,10 +90,17 @@ export default function AiMarketingPage() {
 
   const isMockMode = aiStatus?.mode === 'mock';
   const ragIsPg = aiStatus?.ragBackend === 'pgvector';
+  const lastWasFallback =
+    lastCallMeta?.fallback || String(lastCallMeta?.model || '').includes('mock');
+
   const modeTag = (
     <Space size={4} wrap>
-      <Tag color={isMockMode ? 'orange' : 'green'}>
-        {isMockMode ? 'Mock (chưa Gemini)' : `Gemini · ${aiStatus?.model || ''}`}
+      <Tag color={isMockMode ? 'orange' : lastWasFallback ? 'gold' : 'green'}>
+        {isMockMode
+          ? 'Mock (chưa Gemini)'
+          : lastWasFallback
+            ? `Gemini cấu hình · kết quả vừa rồi: ${lastCallMeta?.model || 'mock'}`
+            : `Gemini · ${aiStatus?.model || ''}`}
       </Tag>
       <Tag color={ragIsPg ? 'geekblue' : 'default'}>
         {ragIsPg ? 'RAG · pgvector' : 'RAG · JSON cosine'}
@@ -99,14 +108,30 @@ export default function AiMarketingPage() {
     </Space>
   );
 
-  const ResultMeta = ({ model, ragUsed }) => (
-    <Space size={4} wrap>
-      <Tag color={String(model || '').includes('mock') ? 'orange' : 'green'}>
-        {model || '—'}
-      </Tag>
-      <Tag color="blue">RAG: {ragUsed ?? 0} chunk</Tag>
-    </Space>
-  );
+  const rememberMeta = (data) => {
+    if (!data) return;
+    setLastCallMeta({
+      model: data.model,
+      source: data.source,
+      fallback: data.fallback,
+      fallbackReason: data.fallbackReason,
+    });
+  };
+
+  const ResultMeta = ({ model, ragUsed, source, fallback, fallbackReason }) => {
+    const isMock = fallback || String(model || '').includes('mock');
+    return (
+      <Space size={4} wrap>
+        <Tag color={isMock ? 'orange' : 'green'}>
+          {isMock
+            ? `Mock${fallback ? '-fallback' : ''} · ${model || '—'}`
+            : `Gemini · ${model || source || '—'}`}
+        </Tag>
+        {fallbackReason ? <Tag color="volcano">{fallbackReason}</Tag> : null}
+        <Tag color="blue">RAG: {ragUsed ?? 0} chunk</Tag>
+      </Space>
+    );
+  };
 
   const { data: history } = useQuery({
     queryKey: ['ai-history'],
@@ -133,8 +158,12 @@ export default function AiMarketingPage() {
     mutationFn: () => marketingApi.analyze({ productId, campaignId }),
     onSuccess: (res) => {
       setAnalysis(res.data);
-      message.success(
-        `Phân tích xong · ${res.data.model} · RAG ${res.data.ragUsed || 0} chunk`,
+      rememberMeta(res.data);
+      const fb = res.data.fallback || String(res.data.model || '').includes('mock');
+      message[fb ? 'warning' : 'success'](
+        fb
+          ? `Phân tích bằng mock-fallback (${res.data.model})${res.data.fallbackReason ? ` — ${res.data.fallbackReason}` : ''}`
+          : `Phân tích xong · Gemini · RAG ${res.data.ragUsed || 0} chunk`,
       );
       qc.invalidateQueries({ queryKey: ['ai-history'] });
       qc.invalidateQueries({ queryKey: ['ai-stats'] });
@@ -155,7 +184,11 @@ export default function AiMarketingPage() {
     onSuccess: (res) => {
       setPlan(res.data);
       setCampaignId(res.data.campaignId);
-      message.success('Đã sinh kế hoạch marketing');
+      rememberMeta(res.data);
+      const fb = res.data.fallback || String(res.data.model || '').includes('mock');
+      message[fb ? 'warning' : 'success'](
+        fb ? `Kế hoạch mock-fallback · ${res.data.model}` : 'Đã sinh kế hoạch marketing (Gemini)',
+      );
       qc.invalidateQueries({ queryKey: ['ai-campaigns'] });
       qc.invalidateQueries({ queryKey: ['ai-history'] });
       qc.invalidateQueries({ queryKey: ['ai-stats'] });
@@ -172,7 +205,11 @@ export default function AiMarketingPage() {
       }),
     onSuccess: (res) => {
       setContents(res.data);
-      message.success('Đã sinh nội dung');
+      rememberMeta(res.data);
+      const fb = res.data.fallback || String(res.data.model || '').includes('mock');
+      message[fb ? 'warning' : 'success'](
+        fb ? `Nội dung mock-fallback · ${res.data.model}` : 'Đã sinh nội dung (Gemini)',
+      );
       qc.invalidateQueries({ queryKey: ['ai-history'] });
     },
     onError: (e) => message.error(e.message),
@@ -215,7 +252,13 @@ export default function AiMarketingPage() {
       }),
     onSuccess: (res) => {
       setAssets(res.data);
-      message.success(`Đã gợi ý voucher/banner (${res.data.model})`);
+      rememberMeta(res.data);
+      const fb = res.data.fallback || String(res.data.model || '').includes('mock');
+      message[fb ? 'warning' : 'success'](
+        fb
+          ? `Gợi ý assets mock-fallback · ${res.data.model}`
+          : `Đã gợi ý voucher/banner (Gemini · ${res.data.model})`,
+      );
     },
     onError: (e) => message.error(e.message),
   });
@@ -309,9 +352,22 @@ export default function AiMarketingPage() {
         </Space>
       </Space>
       {aiStatus?.hint && (
-        <Typography.Paragraph type="secondary" style={{ marginBottom: 16 }}>
+        <Typography.Paragraph type="secondary" style={{ marginBottom: 8 }}>
           {aiStatus.hint}
         </Typography.Paragraph>
+      )}
+      {lastWasFallback && !isMockMode && (
+        <Alert
+          type="warning"
+          showIcon
+          style={{ marginBottom: 16 }}
+          message="Kết quả vừa rồi là mock-fallback, không phải Gemini thật"
+          description={
+            lastCallMeta?.fallbackReason
+              ? `Lý do: ${lastCallMeta.fallbackReason}. Badge xanh “Gemini” chỉ nghĩa là đã cấu hình key — nội dung request này đã fallback.`
+              : 'Badge cấu hình Gemini ≠ nội dung Gemini. Xem tag trên từng kết quả (model mock-fallback).'
+          }
+        />
       )}
 
       <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
@@ -427,7 +483,13 @@ export default function AiMarketingPage() {
                     <Card
                       title="Kết quả kế hoạch"
                       extra={
-                        <ResultMeta model={plan.model} ragUsed={plan.ragUsed} />
+                        <ResultMeta
+                          model={plan.model}
+                          ragUsed={plan.ragUsed}
+                          source={plan.source}
+                          fallback={plan.fallback}
+                          fallbackReason={plan.fallbackReason}
+                        />
                       }
                     >
                       <Typography.Paragraph>
@@ -488,7 +550,13 @@ export default function AiMarketingPage() {
               <Card
                 title="Kết quả phân tích"
                 extra={
-                  <ResultMeta model={analysis.model} ragUsed={analysis.ragUsed} />
+                  <ResultMeta
+                    model={analysis.model}
+                    ragUsed={analysis.ragUsed}
+                    source={analysis.source}
+                    fallback={analysis.fallback}
+                    fallbackReason={analysis.fallbackReason}
+                  />
                 }
               >
                 <Typography.Paragraph>{analysis.result.summary}</Typography.Paragraph>
@@ -575,7 +643,13 @@ export default function AiMarketingPage() {
                 <Col xs={24} md={16}>
                   {contents && (
                     <div style={{ marginBottom: 12 }}>
-                      <ResultMeta model={contents.model} ragUsed={contents.ragUsed} />
+                      <ResultMeta
+                        model={contents.model}
+                        ragUsed={contents.ragUsed}
+                        source={contents.source}
+                        fallback={contents.fallback}
+                        fallbackReason={contents.fallbackReason}
+                      />
                     </div>
                   )}
                   {(contents?.result?.versions || []).map((v, idx) => (

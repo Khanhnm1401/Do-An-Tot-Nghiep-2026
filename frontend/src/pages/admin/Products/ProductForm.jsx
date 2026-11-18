@@ -19,7 +19,7 @@ import { useState } from 'react';
 import { adminProductApi } from '../../../api/product.api';
 import { adminCategoryApi } from '../../../api/category.api';
 import { uploadApi } from '../../../api/admin/upload.api';
-import axiosClient from '../../../api/axiosClient';
+import { adminBrandApi } from '../../../api/brand.api';
 
 export default function ProductForm() {
   const { id } = useParams();
@@ -35,8 +35,8 @@ export default function ProductForm() {
   });
 
   const { data: brands } = useQuery({
-    queryKey: ['brands'],
-    queryFn: async () => (await axiosClient.get('/brands')).data,
+    queryKey: ['admin-brands'],
+    queryFn: async () => (await adminBrandApi.list()).data,
   });
 
   const { isLoading } = useQuery({
@@ -75,9 +75,10 @@ export default function ProductForm() {
     onError: (e) => message.error(e.message),
   });
 
-  const categoryOptions = (categories || [])
-    .filter((c) => c.parentId)
-    .map((c) => ({ value: c.id, label: c.name }));
+  const categoryOptions = (categories || []).map((c) => ({
+    value: c.id,
+    label: c.parent?.name ? `${c.parent.name} › ${c.name}` : c.name,
+  }));
 
   const customUpload = async ({ file, onSuccess, onError }) => {
     try {

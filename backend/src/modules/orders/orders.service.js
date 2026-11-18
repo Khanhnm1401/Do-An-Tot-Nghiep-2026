@@ -1,4 +1,4 @@
-﻿import { prisma } from '../../config/prisma.js';
+import { prisma } from '../../config/prisma.js';
 import { ApiError } from '../../utils/ApiError.js';
 import { generateOrderCode } from '../../utils/generateCode.js';
 import { buildVietQrUrl } from '../../utils/vietqr.js';
@@ -6,6 +6,15 @@ import { ALLOWED_TRANSITIONS } from '../../constants/orderStatus.js';
 import { getPagination, paginationMeta } from '../../utils/pagination.js';
 import { exportForSale, restoreForOrder } from '../stock/stock.service.js';
 import { applyVoucher } from '../vouchers/vouchers.service.js';
+import {
+  orderCreatedEmailHtml,
+  orderStatusEmailHtml,
+  sendMail,
+} from '../../services/mail.service.js';
+
+/** Khi huỷ đơn: paid → refunded; awaiting_payment/unpaid → unpaid (xoá “chờ CK”). */
+export const paymentStatusOnCancel = (current) =>
+  current === 'paid' ? 'refunded' : 'unpaid';
 
 const mapMoney = (order, { includeCost = false } = {}) => ({
   ...order,
@@ -157,12 +166,23 @@ export const createOrder = async (userId, payload) => {
     return created;
   });
 
-  return await withQr(
+  const full = await withQr(
     await prisma.order.findUnique({
       where: { id: order.id },
       include: orderInclude,
     }),
   );
+
+  const customerEmail = full.user?.email;
+  if (customerEmail) {
+    sendMail({
+      to: customerEmail,
+      subject: `[GlowSkin] Đặt hàng thành công — ${full.code}`,
+      html: orderCreatedEmailHtml(full),
+    }).catch(() => {});
+  }
+
+  return full;
 };
 
 export const myOrders = async (userId, query) => {
@@ -193,7 +213,16 @@ export const getByCodeForUser = async (userId, code) => {
     include: orderInclude,
   });
   if (!order) throw new ApiError(404, 'Không tìm thấy đơn hàng');
-  return await withQr(order);
+
+  const reviewed = await prisma.review.findMany({
+    where: { orderId: order.id, userId },
+    select: { productId: true },
+  });
+  const withQrOrder = await withQr(order);
+  return {
+    ...withQrOrder,
+    reviewedProductIds: reviewed.map((r) => r.productId),
+  };
 };
 
 export const cancelByCustomer = async (userId, code, reason) => {
@@ -212,8 +241,7 @@ export const cancelByCustomer = async (userId, code, reason) => {
       data: {
         status: 'cancelled',
         cancelReason: reason || 'Khách huỷ đơn',
-        paymentStatus:
-          order.paymentStatus === 'paid' ? 'refunded' : order.paymentStatus,
+        paymentStatus: paymentStatusOnCancel(order.paymentStatus),
       },
       include: orderInclude,
     });
@@ -437,7 +465,10 @@ export const updateStatus = async (adminId, id, { status, note, cancelReason }) 
         data.paidAt = new Date();
       }
     }
-    if (status === 'cancelled' && order.paymentStatus === 'paid') {
+    if (status === 'cancelled') {
+      data.paymentStatus = paymentStatusOnCancel(order.paymentStatus);
+    }
+    if (status === 'returned' && order.paymentStatus === 'paid') {
       data.paymentStatus = 'refunded';
     }
 
@@ -458,5 +489,15 @@ export const updateStatus = async (adminId, id, { status, note, cancelReason }) 
     return result;
   });
 
-  return mapMoney(updated, { includeCost: true });
+  const mapped = mapMoney(updated, { includeCost: true });
+  const customerEmail = mapped.user?.email;
+  if (customerEmail) {
+    sendMail({
+      to: customerEmail,
+      subject: `[GlowSkin] Đơn ${mapped.code} — ${mapped.status}`,
+      html: orderStatusEmailHtml(mapped, order.status),
+    }).catch(() => {});
+  }
+
+  return mapped;
 };

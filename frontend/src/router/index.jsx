@@ -24,6 +24,7 @@ import AdminDashboard from '../pages/admin/Dashboard';
 import ProductList from '../pages/admin/Products/ProductList';
 import ProductForm from '../pages/admin/Products/ProductForm';
 import CategoriesPage from '../pages/admin/Categories';
+import BrandsPage from '../pages/admin/Brands';
 import OrderList from '../pages/admin/Orders/OrderList';
 import AdminOrderDetail from '../pages/admin/Orders/OrderDetail';
 import InventoryPage from '../pages/admin/Stock/Inventory';
@@ -126,6 +127,7 @@ export const router = createBrowserRouter([
       { path: 'products/new', element: <ProductForm /> },
       { path: 'products/:id', element: <ProductForm /> },
       { path: 'categories', element: <CategoriesPage /> },
+      { path: 'brands', element: <BrandsPage /> },
       { path: 'orders', element: <OrderList /> },
       { path: 'orders/:id', element: <AdminOrderDetail /> },
       { path: 'stock/inventory', element: <InventoryPage /> },

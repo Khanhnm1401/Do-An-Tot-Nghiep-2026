@@ -15,6 +15,7 @@ import {
   TagOutlined,
   PictureOutlined,
   MessageOutlined,
+  ShopOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -37,6 +38,11 @@ const items = [
     key: '/admin/categories',
     icon: <AppstoreOutlined />,
     label: <Link to="/admin/categories">Danh mục</Link>,
+  },
+  {
+    key: '/admin/brands',
+    icon: <ShopOutlined />,
+    label: <Link to="/admin/brands">Thương hiệu</Link>,
   },
   {
     key: 'stock',

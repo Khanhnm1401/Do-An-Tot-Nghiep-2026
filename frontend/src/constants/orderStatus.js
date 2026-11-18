@@ -27,3 +27,30 @@ export const PAYMENT_METHOD_LABEL = {
   cod: 'COD – Thanh toán khi nhận hàng',
   bank_transfer: 'Chuyển khoản trước',
 };
+
+/**
+ * Rule hiển thị:
+ * - Đơn huỷ/hoàn: awaiting → “Không áp dụng”; paid → hoàn tiền.
+ * - COD đã xác nhận nhưng chưa completed: “COD — thu khi giao”.
+ * - Bank: chỉ confirmed khi đã paid (backend enforce).
+ */
+export const displayPaymentStatus = (order) => {
+  if (!order) return '—';
+  const { status, paymentStatus, paymentMethod } = order;
+
+  if (status === 'cancelled' || status === 'returned') {
+    if (paymentStatus === 'refunded') return PAYMENT_STATUS_LABEL.refunded;
+    if (paymentStatus === 'paid') return 'Đã thanh toán (cần hoàn)';
+    return 'Không áp dụng (đơn đã huỷ)';
+  }
+
+  if (
+    paymentMethod === 'cod' &&
+    paymentStatus === 'unpaid' &&
+    ['confirmed', 'shipping'].includes(status)
+  ) {
+    return 'COD — thu khi giao';
+  }
+
+  return PAYMENT_STATUS_LABEL[paymentStatus] || paymentStatus || '—';
+};

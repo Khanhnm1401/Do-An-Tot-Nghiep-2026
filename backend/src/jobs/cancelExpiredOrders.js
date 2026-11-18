@@ -1,10 +1,30 @@
 import { prisma } from '../config/prisma.js';
+import { paymentStatusOnCancel } from '../modules/orders/orders.service.js';
+
+/**
+ * Đồng bộ paymentStatus cho đơn đã huỷ nhưng còn awaiting_payment (data cũ).
+ */
+export const normalizeCancelledPayments = async () => {
+  const result = await prisma.order.updateMany({
+    where: {
+      status: { in: ['cancelled', 'returned'] },
+      paymentStatus: 'awaiting_payment',
+    },
+    data: { paymentStatus: 'unpaid' },
+  });
+  if (result.count > 0) {
+    console.log(`[cron] Đã chuẩn hoá paymentStatus cho ${result.count} đơn đã huỷ`);
+  }
+  return result;
+};
 
 /**
  * Huỷ đơn chuyển khoản còn pending + awaiting_payment quá 24 giờ.
  * Đơn pending chưa trừ kho nên không cần hoàn tồn.
  */
 export const cancelExpiredBankOrders = async () => {
+  await normalizeCancelledPayments();
+
   const deadline = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
   const expired = await prisma.order.findMany({
@@ -24,6 +44,7 @@ export const cancelExpiredBankOrders = async () => {
         data: {
           status: 'cancelled',
           cancelReason: 'Tự huỷ: quá 24 giờ chưa chuyển khoản',
+          paymentStatus: paymentStatusOnCancel(order.paymentStatus),
         },
       });
       await tx.orderStatusHistory.create({

@@ -21,7 +21,7 @@ import {
   ORDER_STATUS_COLOR,
   ORDER_STATUS_LABEL,
   PAYMENT_METHOD_LABEL,
-  PAYMENT_STATUS_LABEL,
+  displayPaymentStatus,
 } from '../../../constants/orderStatus';
 import { ALLOWED_TRANSITIONS } from './transitions';
 
@@ -83,7 +83,7 @@ export default function AdminOrderDetail() {
           <Descriptions.Item label="Địa chỉ">{order.address}</Descriptions.Item>
           <Descriptions.Item label="Thanh toán">
             {PAYMENT_METHOD_LABEL[order.paymentMethod]} ·{' '}
-            {PAYMENT_STATUS_LABEL[order.paymentStatus]}
+            {displayPaymentStatus(order)}
           </Descriptions.Item>
           <Descriptions.Item label="Tổng">{formatCurrency(order.total)}</Descriptions.Item>
           {order.note && <Descriptions.Item label="Ghi chú">{order.note}</Descriptions.Item>}

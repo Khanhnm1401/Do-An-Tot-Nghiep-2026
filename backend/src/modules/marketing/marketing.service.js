@@ -105,7 +105,7 @@ export const analyzeProduct = async (
     context = formatContext(chunks);
   }
 
-  const { data, model } = await generateJson({
+  const { data, model, source, fallback, fallbackReason } = await generateJson({
     system: analyzeSystem,
     user: buildAnalyzeUser({ product, context }),
     mockFactory: () => mockAnalyze(product, context),
@@ -121,6 +121,9 @@ export const analyzeProduct = async (
     output: {
       ...data,
       groundedness: grounded,
+      source,
+      fallback,
+      fallbackReason,
       ragChunks: chunks.map((c) => ({
         type: c.chunkType,
         score: c.score,
@@ -133,6 +136,9 @@ export const analyzeProduct = async (
   return {
     result: data,
     model,
+    source,
+    fallback: Boolean(fallback),
+    fallbackReason: fallbackReason || null,
     id: saved.id,
     ragUsed: chunks.length,
     useRag: useRag !== false,
@@ -240,9 +246,10 @@ export const getAiStatus = async () => {
     ragBackend: rag.mode,
     rag: rag.pgvector,
     embeddingDim: rag.embeddingDim,
+    canRuntimeFallback: !usingMock,
     hint: usingMock
       ? 'Đang mock. Điền GEMINI_API_KEY và đặt AI_MOCK=false trong backend/.env rồi restart.'
-      : `Đang dùng Gemini (${env.geminiModel}). RAG: ${rag.mode}.`,
+      : `Cấu hình Gemini (${env.geminiModel}). Nếu API lỗi/quota/503, từng request có thể fallback mock — xem badge trên kết quả. RAG: ${rag.mode}.`,
   };
 };
 
@@ -275,7 +282,7 @@ export const suggestAssets = async (userId, payload = {}) => {
     plan = plan || campaign.results[0]?.output || null;
   }
 
-  const { data, model } = await generateJson({
+  const { data, model, source, fallback, fallbackReason } = await generateJson({
     system: suggestAssetsSystem,
     user: buildSuggestAssetsUser({
       product,
@@ -323,6 +330,9 @@ export const suggestAssets = async (userId, payload = {}) => {
 
   return {
     model,
+    source,
+    fallback: Boolean(fallback),
+    fallbackReason: fallbackReason || null,
     product: { id: product.id, name: product.name, slug: product.slug, price: Number(product.price) },
     vouchers,
     banners,
@@ -376,7 +386,7 @@ export const generateContent = async (userId, payload) => {
   });
   const context = formatContext(chunks);
 
-  const { data, model } = await generateJson({
+  const { data, model, source, fallback, fallbackReason } = await generateJson({
     system: contentSystem,
     user: buildContentUser({
       product,
@@ -398,7 +408,15 @@ export const generateContent = async (userId, payload) => {
     modelName: model,
   });
 
-  return { result: data, model, id: saved.id, ragUsed: chunks.length };
+  return {
+    result: data,
+    model,
+    source,
+    fallback: Boolean(fallback),
+    fallbackReason: fallbackReason || null,
+    id: saved.id,
+    ragUsed: chunks.length,
+  };
 };
 
 export const marketingPlan = async (userId, payload) => {
@@ -410,7 +428,7 @@ export const marketingPlan = async (userId, payload) => {
   });
   const context = formatContext(chunks);
 
-  const { data, model } = await generateJson({
+  const { data, model, source, fallback, fallbackReason } = await generateJson({
     system: planSystem,
     user: buildPlanUser({
       product,
@@ -464,6 +482,9 @@ export const marketingPlan = async (userId, payload) => {
   return {
     result: data,
     model,
+    source,
+    fallback: Boolean(fallback),
+    fallbackReason: fallbackReason || null,
     id: saved.id,
     campaignId: campaign?.id || null,
     ragUsed: chunks.length,
