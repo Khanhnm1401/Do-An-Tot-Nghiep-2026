@@ -1,4 +1,5 @@
 import {
+  Alert,
   Badge,
   Button,
   Drawer,
@@ -15,13 +16,14 @@ import {
   SendOutlined,
   UserOutlined,
   ClearOutlined,
+  ReloadOutlined,
 } from '@ant-design/icons';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
 import { chatApi } from '../../api/chat.api';
 import { chatbotApi } from '../../api/chatbot.api';
-import { getSocket } from '../../lib/socket';
+import { getSocket, getSocketStatus } from '../../lib/socket';
 import { colors } from '../../theme/tokens';
 import { formatCurrency } from '../../utils/formatCurrency';
 
@@ -151,7 +153,11 @@ export default function CustomerChatWidget() {
   const [text, setText] = useState('');
   const [unread, setUnread] = useState(0);
   const [botLoading, setBotLoading] = useState(false);
+  const [sendingAdmin, setSendingAdmin] = useState(false);
+  const [socketInfo, setSocketInfo] = useState(() => getSocketStatus());
   const bottomRef = useRef(null);
+
+  const refreshSocketInfo = () => setSocketInfo(getSocketStatus());
 
   useEffect(() => {
     try {
@@ -173,8 +179,10 @@ export default function CustomerChatWidget() {
   useEffect(() => {
     if (!user || user.role !== 'customer') return undefined;
     const s = getSocket();
+    refreshSocketInfo();
     if (!s) return undefined;
 
+    const bump = () => refreshSocketInfo();
     const onMessage = (msg) => {
       if (conversationId && msg.conversationId !== conversationId) return;
       setMessages((prev) => {
@@ -183,8 +191,16 @@ export default function CustomerChatWidget() {
       });
       if (!open && msg.senderRole === 'admin') setUnread((n) => n + 1);
     };
+    s.on('connect', bump);
+    s.on('disconnect', bump);
+    s.on('connect_error', bump);
     s.on('chat:message', onMessage);
-    return () => s.off('chat:message', onMessage);
+    return () => {
+      s.off('connect', bump);
+      s.off('disconnect', bump);
+      s.off('connect_error', bump);
+      s.off('chat:message', onMessage);
+    };
   }, [user, conversationId, open]);
 
   useEffect(() => {
@@ -198,7 +214,9 @@ export default function CustomerChatWidget() {
       setConversationId(id);
       const msgRes = await chatApi.messages(id);
       setMessages(msgRes.data.messages || []);
-      getSocket()?.emit('chat:join', { conversationId: id });
+      const s = getSocket();
+      if (s?.connected) s.emit('chat:join', { conversationId: id });
+      refreshSocketInfo();
     } catch (e) {
       message.error(e.message);
     }
@@ -233,18 +251,77 @@ export default function CustomerChatWidget() {
     ]);
   };
 
-  const sendAdmin = () => {
+  const sendViaRest = async (content) => {
+    if (!conversationId) throw new Error('Chưa có hội thoại');
+    const res = await chatApi.send({ conversationId, content });
+    const msg = res.data;
+    if (msg) {
+      setMessages((prev) => {
+        if (prev.some((m) => m.id === msg.id)) return prev;
+        return [...prev, msg];
+      });
+    }
+    setText('');
+    message.success('Đã gửi qua REST (socket chưa sẵn sàng)');
+  };
+
+  const sendAdmin = async () => {
     const content = text.trim();
-    if (!content) return;
+    if (!content || !conversationId || sendingAdmin) return;
+    setSendingAdmin(true);
+    try {
+      const s = getSocket();
+      refreshSocketInfo();
+
+      if (!s) {
+        await sendViaRest(content);
+        return;
+      }
+      if (!s.connected) {
+        s.connect();
+        await new Promise((r) => setTimeout(r, 400));
+      }
+      if (!s.connected) {
+        await sendViaRest(content);
+        return;
+      }
+
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('Socket timeout')), 4000);
+        s.emit('chat:send', { conversationId, content }, (ack) => {
+          clearTimeout(timer);
+          if (!ack?.ok) reject(new Error(ack?.message || 'Socket từ chối gửi'));
+          else {
+            setText('');
+            resolve();
+          }
+        });
+      });
+    } catch (e) {
+      try {
+        await sendViaRest(text.trim());
+      } catch (restErr) {
+        message.error(
+          `${e.message || 'Gửi thất bại'} · REST: ${restErr.message || 'lỗi'} · ${getSocketStatus().detail}`,
+        );
+      }
+    } finally {
+      setSendingAdmin(false);
+      refreshSocketInfo();
+    }
+  };
+
+  const reconnectSocket = () => {
     const s = getSocket();
     if (!s) {
-      message.error('Chưa kết nối chat');
+      message.error('Chưa đăng nhập — không có token socket');
+      refreshSocketInfo();
       return;
     }
-    s.emit('chat:send', { conversationId, content }, (ack) => {
-      if (!ack?.ok) message.error(ack?.message || 'Gửi thất bại');
-      else setText('');
-    });
+    s.disconnect();
+    s.connect();
+    message.info('Đang kết nối lại socket…');
+    setTimeout(refreshSocketInfo, 500);
   };
 
   const sendBot = async () => {
@@ -264,6 +341,12 @@ export default function CustomerChatWidget() {
       if (data.session) setSession(data.session);
       else if (data.intent?.clearSession) setSession(null);
 
+      const isMock =
+        data.fallback ||
+        data.source === 'mock' ||
+        String(data.model || '').includes('mock') ||
+        String(data.model || '').includes('fallback');
+
       setBotMessages((prev) => [
         ...prev,
         {
@@ -273,8 +356,19 @@ export default function CustomerChatWidget() {
           products: data.products,
           intentSummary: data.intent?.summary,
           fromSession: data.intent?.fromSession,
+          model: data.model,
+          source: data.source,
+          fallback: isMock,
+          fallbackReason: data.fallbackReason,
         },
       ]);
+      if (isMock) {
+        message.warning(
+          data.fallbackReason
+            ? `Trả lời mock/fallback: ${data.fallbackReason}`
+            : `Trả lời mock (${data.model || 'mock'}) — không phải Gemini thật`,
+        );
+      }
     } catch (e) {
       message.error(e.message);
       setBotMessages((prev) => [
@@ -295,6 +389,13 @@ export default function CustomerChatWidget() {
   const toggleFilter = (key) => {
     setFilters((prev) => ({ ...prev, [key]: !prev[key] }));
   };
+
+  const socketColor =
+    socketInfo.state === 'connected'
+      ? 'green'
+      : socketInfo.state === 'no_token'
+        ? 'red'
+        : 'orange';
 
   return (
     <>
@@ -407,9 +508,25 @@ export default function CustomerChatWidget() {
                       }}
                     >
                       {!mine && (
-                        <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 2 }}>
-                          Trợ lý AI
-                          {m.fromSession ? ' · nhớ phiên' : ''}
+                        <div style={{ fontSize: 11, opacity: 0.85, marginBottom: 4 }}>
+                          <Space size={4} wrap>
+                            <span>Trợ lý AI{m.fromSession ? ' · nhớ phiên' : ''}</span>
+                            {m.model && (
+                              <Tag
+                                color={m.fallback ? 'orange' : 'green'}
+                                style={{ margin: 0, fontSize: 10, lineHeight: '16px', padding: '0 4px' }}
+                              >
+                                {m.fallback
+                                  ? `Mock · ${m.model}`
+                                  : `Gemini · ${m.model}`}
+                              </Tag>
+                            )}
+                          </Space>
+                          {m.fallback && m.fallbackReason && (
+                            <div style={{ fontSize: 10, color: '#a8611a', marginTop: 2 }}>
+                              {m.fallbackReason}
+                            </div>
+                          )}
                         </div>
                       )}
                       <div>{m.content}</div>
@@ -444,44 +561,61 @@ export default function CustomerChatWidget() {
             </div>
           </div>
         ) : (
-          <div style={{ flex: 1, overflowY: 'auto', marginBottom: 12 }}>
-            {messages.length === 0 && (
-              <Typography.Text type="secondary">
-                Gửi tin nhắn để được nhân viên hỗ trợ.
-              </Typography.Text>
+          <>
+            <div style={{ marginBottom: 8, display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <Tag color={socketColor}>{socketInfo.detail}</Tag>
+              <Button size="small" icon={<ReloadOutlined />} onClick={reconnectSocket}>
+                Kết nối lại
+              </Button>
+            </div>
+            {socketInfo.state !== 'connected' && (
+              <Alert
+                type="warning"
+                showIcon
+                style={{ marginBottom: 8 }}
+                message="Socket chưa sẵn sàng — gửi tin sẽ tự fallback REST"
+                description={socketInfo.detail}
+              />
             )}
-            {messages.map((m) => {
-              const mine = m.senderId === user.id;
-              return (
-                <div
-                  key={m.id}
-                  style={{
-                    display: 'flex',
-                    justifyContent: mine ? 'flex-end' : 'flex-start',
-                    marginBottom: 8,
-                  }}
-                >
+            <div style={{ flex: 1, overflowY: 'auto', marginBottom: 12 }}>
+              {messages.length === 0 && (
+                <Typography.Text type="secondary">
+                  Gửi tin nhắn để được nhân viên hỗ trợ.
+                </Typography.Text>
+              )}
+              {messages.map((m) => {
+                const mine = m.senderId === user.id;
+                return (
                   <div
+                    key={m.id}
                     style={{
-                      maxWidth: '80%',
-                      padding: '8px 12px',
-                      borderRadius: 12,
-                      background: mine ? colors.blush : '#f5f5f5',
-                      color: colors.text,
+                      display: 'flex',
+                      justifyContent: mine ? 'flex-end' : 'flex-start',
+                      marginBottom: 8,
                     }}
                   >
-                    {!mine && (
-                      <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 2 }}>
-                        {m.sender?.fullName || 'Admin'}
-                      </div>
-                    )}
-                    <div>{m.content}</div>
+                    <div
+                      style={{
+                        maxWidth: '80%',
+                        padding: '8px 12px',
+                        borderRadius: 12,
+                        background: mine ? colors.blush : '#f5f5f5',
+                        color: colors.text,
+                      }}
+                    >
+                      {!mine && (
+                        <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 2 }}>
+                          {m.sender?.fullName || 'Admin'}
+                        </div>
+                      )}
+                      <div>{m.content}</div>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-            <div ref={bottomRef} />
-          </div>
+                );
+              })}
+              <div ref={bottomRef} />
+            </div>
+          </>
         )}
 
         {(mode === 'bot' || (user && user.role === 'customer')) && (
@@ -497,13 +631,13 @@ export default function CustomerChatWidget() {
                     : 'Hỏi trợ lý AI…'
                   : 'Nhập tin nhắn…'
               }
-              disabled={botLoading && mode === 'bot'}
+              disabled={(botLoading && mode === 'bot') || sendingAdmin}
             />
             <Button
               type="primary"
               icon={<SendOutlined />}
               onClick={send}
-              loading={mode === 'bot' && botLoading}
+              loading={(mode === 'bot' && botLoading) || sendingAdmin}
             />
           </Space.Compact>
         )}

@@ -1,4 +1,4 @@
-import { Typography, Button, Rate } from 'antd';
+import { Typography, Button, Rate, message } from 'antd';
 import { Link } from 'react-router-dom';
 import { ShoppingCartOutlined } from '@ant-design/icons';
 import { formatCurrency } from '../../utils/formatCurrency';
@@ -93,7 +93,14 @@ export default function ProductCard({ product }) {
           block
           size="middle"
           style={{ background: colors.dusty, borderColor: colors.dusty }}
-          onClick={() => addItem(product, 1)}
+          onClick={async () => {
+            try {
+              await addItem(product, 1);
+              message.success('Đã thêm vào giỏ');
+            } catch (e) {
+              message.error(e.message || 'Không thêm được vào giỏ');
+            }
+          }}
         >
           Thêm vào giỏ
         </Button>

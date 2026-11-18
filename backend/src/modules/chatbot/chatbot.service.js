@@ -463,6 +463,9 @@ export const ask = async ({ question, productId, session = null, filters = null 
     return {
       answer: REFUSAL_SENSITIVE,
       model: 'policy-block',
+      source: 'mock',
+      fallback: true,
+      fallbackReason: 'Câu hỏi bị chặn bởi chính sách',
       sources: [],
       products: [],
       ragUsed: 0,
@@ -512,7 +515,7 @@ export const ask = async ({ question, productId, session = null, filters = null 
 
   const publicProducts = products.map((p) => toPublicProduct(p));
 
-  const { text, model } = await generateText({
+  const llm = await generateText({
     system: SYSTEM_PROMPT,
     user: userPrompt,
     mockFactory: () =>
@@ -525,28 +528,40 @@ export const ask = async ({ question, productId, session = null, filters = null 
   });
 
   // Hậu kiểm: nếu model (hiếm) nhắc SP ngoài list / vượt ngân sách → dùng mock an toàn
-  let answer = text;
-  let finalModel = model;
+  let answer = llm.text;
+  let finalModel = llm.model;
+  let llmSource =
+    llm.source || (String(llm.model || '').includes('mock') ? 'mock' : 'gemini');
+  let llmFallback = Boolean(llm.fallback || String(llm.model || '').includes('mock'));
+  let llmFallbackReason = llm.fallbackReason || null;
+
   const overBudgetMentioned =
     intent.maxPrice != null &&
     publicProducts.length > 0 &&
-    /520\.?000|giá vốn/i.test(text) === false &&
+    /520\.?000|giá vốn/i.test(llm.text) === false &&
     (() => {
-      // Nếu câu trả lời không chứa tên SP nào trong list nhưng có số giá > max → fallback
-      const prices = [...String(text).matchAll(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*đ/gi)].map((m) =>
-        Number(String(m[1]).replace(/[.,]/g, '')),
+      // Nếu câu trả lời không nhắc tên SP nào trong list nhưng có số giá > max → fallback
+      const prices = [...String(llm.text).matchAll(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*đ/gi)].map(
+        (m) => Number(String(m[1]).replace(/[.,]/g, '')),
       );
       return prices.some((p) => p > intent.maxPrice);
     })();
 
   const leaked =
-    isSensitiveQuestion(text) || /giá vốn|cost_price|nhà cung cấp|password/i.test(text);
+    isSensitiveQuestion(llm.text) ||
+    /giá vốn|cost_price|nhà cung cấp|password/i.test(llm.text);
   if (leaked) {
     answer = REFUSAL_SENSITIVE;
     finalModel = 'policy-sanitize';
+    llmSource = 'mock';
+    llmFallback = true;
+    llmFallbackReason = 'Nội dung nhạy cảm — đã chặn';
   } else if (overBudgetMentioned) {
     answer = mockAnswer({ question: q, faq, products: publicProducts, intent });
     finalModel = 'constraint-fallback';
+    llmSource = 'mock';
+    llmFallback = true;
+    llmFallbackReason = 'Câu trả lời vượt ngân sách — dùng gợi ý an toàn';
   }
 
   const nextSession = intent.clearSession ? null : toSessionPayload(intent);
@@ -554,6 +569,9 @@ export const ask = async ({ question, productId, session = null, filters = null 
   return {
     answer,
     model: finalModel,
+    source: llmSource,
+    fallback: llmFallback,
+    fallbackReason: llmFallbackReason,
     ragUsed: chunks.length,
     catalogSource: source,
     intent: {

@@ -47,11 +47,15 @@ export const listPublic = async (query) => {
       where.categoryId = { in: [category.id, ...childIds] };
     }
   }
-  if (query.brand) where.brandId = Number(query.brand);
-  if (query.min_price || query.max_price) {
+  if (query.brand || query.brandId) {
+    where.brandId = Number(query.brand || query.brandId);
+  }
+  const minPrice = query.min_price ?? query.minPrice;
+  const maxPrice = query.max_price ?? query.maxPrice;
+  if (minPrice || maxPrice) {
     where.price = {};
-    if (query.min_price) where.price.gte = Number(query.min_price);
-    if (query.max_price) where.price.lte = Number(query.max_price);
+    if (minPrice) where.price.gte = Number(minPrice);
+    if (maxPrice) where.price.lte = Number(maxPrice);
   }
 
   let orderBy = { createdAt: 'desc' };

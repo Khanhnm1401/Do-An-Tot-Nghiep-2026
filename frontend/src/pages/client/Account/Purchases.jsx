@@ -1,13 +1,28 @@
-import { Card, Col, Empty, Row, Spin, Statistic, Table, Typography } from 'antd';
+import { Card, Col, Empty, Row, Spin, Statistic, Table, Tag, Typography } from 'antd';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { orderApi } from '../../../api/order.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
+import {
+  ORDER_STATUS_COLOR,
+  ORDER_STATUS_LABEL,
+  PAYMENT_METHOD_LABEL,
+  displayPaymentStatus,
+} from '../../../constants/orderStatus';
 import { colors } from '../../../theme/tokens';
 
-/** Đơn đã thanh toán / hoàn thành — tính vào lịch sử mua */
-const PAID_STATUSES = new Set(['confirmed', 'shipping', 'completed']);
-const PAID_PAYMENT = new Set(['paid']);
+/**
+ * Chỉ tính đơn đã thanh toán thật:
+ * - paymentStatus === 'paid' (CK đã nhận / COD đã completed)
+ * - hoặc completed (an toàn nếu COD set paid lúc hoàn thành)
+ * Không tính COD confirmed/shipping còn unpaid.
+ */
+const isPaidPurchase = (order) => {
+  if (!order || ['cancelled', 'returned'].includes(order.status)) return false;
+  if (order.paymentStatus === 'paid') return true;
+  if (order.status === 'completed' && order.paymentStatus !== 'refunded') return true;
+  return false;
+};
 
 export default function PurchasesPage() {
   const { data, isLoading } = useQuery({
@@ -15,10 +30,7 @@ export default function PurchasesPage() {
     queryFn: async () => (await orderApi.myOrders({ limit: 100 })).data,
   });
 
-  const orders = (data?.items || []).filter(
-    (o) => PAID_STATUSES.has(o.status) || PAID_PAYMENT.has(o.paymentStatus),
-  );
-
+  const orders = (data?.items || []).filter(isPaidPurchase);
   const totalPaid = orders.reduce((s, o) => s + Number(o.total || 0), 0);
 
   const productMap = new Map();
@@ -50,7 +62,8 @@ export default function PurchasesPage() {
         Lịch sử mua hàng
       </Typography.Title>
       <Typography.Paragraph type="secondary">
-        Tổng hợp đơn đã thanh toán / hoàn thành: số tiền đã trả và sản phẩm đã mua.
+        Chỉ gồm đơn đã thanh toán thật (CK đã nhận tiền, hoặc COD đã hoàn thành). Đơn COD đang giao
+        chưa thu tiền không tính vào tổng.
       </Typography.Paragraph>
 
       <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
@@ -61,7 +74,7 @@ export default function PurchasesPage() {
         </Col>
         <Col xs={24} sm={8}>
           <Card>
-            <Statistic title="Số đơn đã mua" value={orders.length} />
+            <Statistic title="Số đơn đã thanh toán" value={orders.length} />
           </Card>
         </Col>
         <Col xs={24} sm={8}>
@@ -116,6 +129,21 @@ export default function PurchasesPage() {
               title: 'Ngày',
               dataIndex: 'createdAt',
               render: (v) => new Date(v).toLocaleString('vi-VN'),
+            },
+            {
+              title: 'Trạng thái',
+              dataIndex: 'status',
+              render: (v) => (
+                <Tag color={ORDER_STATUS_COLOR[v]}>{ORDER_STATUS_LABEL[v]}</Tag>
+              ),
+            },
+            {
+              title: 'Thanh toán',
+              render: (_, row) => (
+                <span>
+                  {PAYMENT_METHOD_LABEL[row.paymentMethod]} · {displayPaymentStatus(row)}
+                </span>
+              ),
             },
             {
               title: 'Số tiền',
