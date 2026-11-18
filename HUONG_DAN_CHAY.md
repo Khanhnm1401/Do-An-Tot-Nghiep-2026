@@ -63,6 +63,15 @@ npm run pgvector:reindex   # đồng bộ embedding 768 + dual-write
 npm run pgvector:test
 ```
 
+**Ảnh sản phẩm local** (tránh phụ thuộc Unsplash/HuggingFace trên trình duyệt):
+
+```powershell
+cd backend
+npm run images:localize
+```
+
+Script tải ảnh remote → `backend/uploads/products/` và cập nhật `product_images.imageUrl` thành `/uploads/...` (Vite đã proxy `/uploads` → backend).
+
 Nếu vừa đổi từ `postgres:16` sang `pgvector/pgvector:pg16` mà extension vẫn thiếu: `docker compose down` rồi `docker compose up -d` (volume `pgdata` giữ dữ liệu).
 
 ---

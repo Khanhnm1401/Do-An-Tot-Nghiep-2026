@@ -13,7 +13,8 @@
     "pgvector:setup": "node scripts/setup-pgvector.mjs",
     "pgvector:reindex": "node scripts/setup-pgvector.mjs --reindex",
     "pgvector:check": "node scripts/check-pgvector.mjs",
-    "pgvector:test": "node scripts/test-pgvector.mjs"
+    "pgvector:test": "node scripts/test-pgvector.mjs",
+    "images:localize": "node scripts/localize-product-images.mjs"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

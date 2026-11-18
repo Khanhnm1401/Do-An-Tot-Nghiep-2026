@@ -230,24 +230,17 @@ export default function CustomerChatWidget() {
                                 textDecoration: 'none',
                               }}
                             >
-                              {p.imageUrl ? (
-                                <img
-                                  src={p.imageUrl}
-                                  alt=""
-                                  width={40}
-                                  height={40}
-                                  style={{ objectFit: 'cover', borderRadius: 6 }}
-                                />
-                              ) : (
-                                <div
-                                  style={{
-                                    width: 40,
-                                    height: 40,
-                                    borderRadius: 6,
-                                    background: '#f0e6df',
-                                  }}
-                                />
-                              )}
+                              <img
+                                src={p.imageUrl || '/placeholder-product.svg'}
+                                alt=""
+                                width={40}
+                                height={40}
+                                onError={(e) => {
+                                  e.currentTarget.onerror = null;
+                                  e.currentTarget.src = '/placeholder-product.svg';
+                                }}
+                                style={{ objectFit: 'cover', borderRadius: 6 }}
+                              />
                               <div style={{ minWidth: 0, flex: 1 }}>
                                 <div
                                   style={{

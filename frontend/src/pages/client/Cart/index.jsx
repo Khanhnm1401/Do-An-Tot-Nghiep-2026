@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCartStore } from '../../../stores/cartStore';
 import { formatCurrency } from '../../../utils/formatCurrency';
 import { useAuthStore } from '../../../stores/authStore';
+import { mainProductImage, onMediaError } from '../../../utils/mediaUrl';
 
 export default function CartPage() {
   const items = useCartStore((s) => s.items);
@@ -23,10 +24,11 @@ export default function CartPage() {
       render: (p) => (
         <Space>
           <img
-            src={p.images?.[0]?.imageUrl}
+            src={mainProductImage(p)}
             alt=""
             width={56}
             height={56}
+            onError={onMediaError}
             style={{ objectFit: 'cover', borderRadius: 8 }}
           />
           <Link to={`/product/${p.slug}`}>{p.name}</Link>

@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { adminProductApi } from '../../../api/product.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
+import { mainProductImage, onMediaError } from '../../../utils/mediaUrl';
 
 export default function ProductList() {
   const qc = useQueryClient();
@@ -73,18 +74,12 @@ export default function ProductList() {
       width: 72,
       render: (_, row) => (
         <img
-          src={
-            row.images?.[0]?.imageUrl ||
-            'https://placehold.co/48x48/E8C7B8/8B6358?text=GS'
-          }
+          src={mainProductImage(row)}
           alt=""
           width={48}
           height={48}
           style={{ objectFit: 'cover', borderRadius: 8 }}
-          onError={(e) => {
-            e.currentTarget.src =
-              'https://placehold.co/48x48/E8C7B8/8B6358?text=GS';
-          }}
+          onError={onMediaError}
         />
       ),
     },
