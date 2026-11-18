@@ -12,6 +12,7 @@ export const adminProductApi = {
   create: (payload) => axiosClient.post('/admin/products', payload),
   update: (id, payload) => axiosClient.put(`/admin/products/${id}`, payload),
   remove: (id) => axiosClient.delete(`/admin/products/${id}`),
+  restore: (id) => axiosClient.post(`/admin/products/${id}/restore`),
   toggleActive: (id) => axiosClient.patch(`/admin/products/${id}/toggle-active`),
   toggleFeatured: (id) => axiosClient.patch(`/admin/products/${id}/toggle-featured`),
 };

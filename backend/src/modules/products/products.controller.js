@@ -27,18 +27,23 @@ export const getById = asyncHandler(async (req, res) => {
 });
 
 export const create = asyncHandler(async (req, res) => {
-  const data = await service.create(req.body);
+  const data = await service.create(req.body, req.user?.id);
   res.status(201).json({ success: true, data });
 });
 
 export const update = asyncHandler(async (req, res) => {
-  const data = await service.update(Number(req.params.id), req.body);
+  const data = await service.update(Number(req.params.id), req.body, req.user?.id);
   res.json({ success: true, data });
 });
 
 export const remove = asyncHandler(async (req, res) => {
   await service.softDelete(Number(req.params.id));
   res.json({ success: true, message: 'Đã xóa sản phẩm' });
+});
+
+export const restore = asyncHandler(async (req, res) => {
+  const data = await service.restore(Number(req.params.id));
+  res.json({ success: true, data, message: 'Đã khôi phục sản phẩm' });
 });
 
 export const toggleActive = asyncHandler(async (req, res) => {

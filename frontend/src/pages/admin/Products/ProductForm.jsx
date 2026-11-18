@@ -139,8 +139,12 @@ export default function ProductForm() {
         <Form.Item name="costPrice" label="Giá vốn">
           <InputNumber style={{ width: '100%' }} min={0} />
         </Form.Item>
-        <Form.Item name="stockQuantity" label="Tồn kho">
-          <InputNumber style={{ width: '100%' }} min={0} />
+        <Form.Item
+          name="stockQuantity"
+          label="Tồn kho"
+          extra="Đổi tồn sẽ ghi lịch sử điều chỉnh kho (Stock movements)."
+        >
+          <InputNumber style={{ width: '100%' }} min={0} precision={0} />
         </Form.Item>
 
         <Form.Item label="Ảnh sản phẩm (upload hoặc dán URL)">

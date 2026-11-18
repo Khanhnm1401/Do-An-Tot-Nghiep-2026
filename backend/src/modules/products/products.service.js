@@ -142,11 +142,15 @@ const normalizeImageUrls = (data) => {
 
 export const adminList = async (query) => {
   const { page, limit, skip } = getPagination(query);
-  const where = { isDeleted: false };
+  const deletedOnly =
+    query.deleted === '1' ||
+    query.deleted === 'true' ||
+    query.status === 'deleted';
+  const where = { isDeleted: deletedOnly };
   if (query.q) where.nameUnaccent = { contains: removeAccents(query.q) };
   if (query.category) where.categoryId = Number(query.category);
-  if (query.status === 'active') where.isActive = true;
-  if (query.status === 'inactive') where.isActive = false;
+  if (!deletedOnly && query.status === 'active') where.isActive = true;
+  if (!deletedOnly && query.status === 'inactive') where.isActive = false;
 
   const [total, items] = await Promise.all([
     prisma.product.count({ where }),
@@ -174,8 +178,35 @@ export const getById = async (id) => {
   return toNumber(product);
 };
 
-export const create = async (data) => {
-  const slugBase = data.slug || slugify(data.name);
+const assertCategoryExists = async (categoryId) => {
+  const cat = await prisma.category.findUnique({
+    where: { id: Number(categoryId) },
+  });
+  if (!cat) throw new ApiError(400, 'Danh mục không tồn tại');
+  return cat;
+};
+
+export const create = async (data, adminId = null) => {
+  const name = String(data.name || '').trim();
+  if (!name) throw new ApiError(400, 'Tên sản phẩm là bắt buộc');
+
+  const categoryId = Number(data.categoryId);
+  if (!Number.isFinite(categoryId) || categoryId <= 0) {
+    throw new ApiError(400, 'Danh mục là bắt buộc');
+  }
+  await assertCategoryExists(categoryId);
+
+  const price = Number(data.price);
+  if (!Number.isFinite(price) || price < 0) {
+    throw new ApiError(400, 'Giá bán không hợp lệ');
+  }
+
+  const stockQuantity = Number(data.stockQuantity || 0);
+  if (!Number.isFinite(stockQuantity) || stockQuantity < 0 || !Number.isInteger(stockQuantity)) {
+    throw new ApiError(400, 'Tồn kho không hợp lệ');
+  }
+
+  const slugBase = data.slug || slugify(name);
   let slug = slugBase;
   let i = 1;
   while (await prisma.product.findUnique({ where: { slug } })) {
@@ -184,100 +215,171 @@ export const create = async (data) => {
 
   const sku = data.sku || `SKU${Date.now()}`;
   const imageUrls = normalizeImageUrls(data);
-  const product = await prisma.product.create({
-    data: {
-      sku,
-      name: data.name,
-      slug,
-      nameUnaccent: removeAccents(data.name),
-      categoryId: Number(data.categoryId),
-      brandId: data.brandId ? Number(data.brandId) : null,
-      originalPrice: Number(data.originalPrice ?? data.price),
-      price: Number(data.price),
-      costPrice: Number(data.costPrice || 0),
-      stockQuantity: Number(data.stockQuantity || 0),
-      lowStockThreshold: Number(data.lowStockThreshold || 10),
-      description: data.description || null,
-      ingredients: data.ingredients || null,
-      uses: data.uses || null,
-      skinType: data.skinType || null,
-      howToUse: data.howToUse || null,
-      isActive: data.isActive ?? true,
-      isFeatured: data.isFeatured ?? false,
-      images: imageUrls.length
-        ? {
-            create: imageUrls.map((imageUrl, idx) => ({
-              imageUrl,
-              isMain: idx === 0,
-              sortOrder: idx,
-            })),
-          }
-        : undefined,
-    },
-    include: productInclude,
+
+  const product = await prisma.$transaction(async (tx) => {
+    const created = await tx.product.create({
+      data: {
+        sku,
+        name,
+        slug,
+        nameUnaccent: removeAccents(name),
+        categoryId,
+        brandId: data.brandId ? Number(data.brandId) : null,
+        originalPrice: Number(
+          data.originalPrice != null && data.originalPrice !== ''
+            ? data.originalPrice
+            : price,
+        ),
+        price,
+        costPrice: Number(data.costPrice || 0),
+        stockQuantity,
+        lowStockThreshold: Number(data.lowStockThreshold || 10),
+        description: data.description || null,
+        ingredients: data.ingredients || null,
+        uses: data.uses || null,
+        skinType: data.skinType || null,
+        howToUse: data.howToUse || null,
+        isActive: data.isActive ?? true,
+        isFeatured: data.isFeatured ?? false,
+        images: imageUrls.length
+          ? {
+              create: imageUrls.map((imageUrl, idx) => ({
+                imageUrl,
+                isMain: idx === 0,
+                sortOrder: idx,
+              })),
+            }
+          : undefined,
+      },
+      include: productInclude,
+    });
+
+    if (stockQuantity > 0) {
+      await tx.stockMovement.create({
+        data: {
+          productId: created.id,
+          type: 'adjust',
+          quantityChange: stockQuantity,
+          stockAfter: stockQuantity,
+          refType: 'product_create',
+          refId: created.id,
+          createdBy: adminId ? Number(adminId) : null,
+          note: 'Tồn đầu khi tạo sản phẩm',
+        },
+      });
+    }
+
+    return created;
   });
 
   return toNumber(product);
 };
 
-export const update = async (id, data) => {
+export const update = async (id, data, adminId = null) => {
   const existing = await prisma.product.findFirst({
     where: { id, isDeleted: false },
   });
   if (!existing) throw new ApiError(404, 'Không tìm thấy sản phẩm');
 
-  const name = data.name ?? existing.name;
-  const product = await prisma.product.update({
-    where: { id },
-    data: {
-      name,
-      nameUnaccent: removeAccents(name),
-      slug: data.slug || existing.slug,
-      categoryId: data.categoryId ? Number(data.categoryId) : existing.categoryId,
-      brandId:
-        data.brandId === undefined
-          ? existing.brandId
-          : data.brandId
-            ? Number(data.brandId)
-            : null,
-      originalPrice:
-        data.originalPrice !== undefined
-          ? Number(data.originalPrice)
-          : existing.originalPrice,
-      price: data.price !== undefined ? Number(data.price) : existing.price,
-      costPrice:
-        data.costPrice !== undefined ? Number(data.costPrice) : existing.costPrice,
-      stockQuantity:
-        data.stockQuantity !== undefined
-          ? Number(data.stockQuantity)
-          : existing.stockQuantity,
-      lowStockThreshold:
-        data.lowStockThreshold !== undefined
-          ? Number(data.lowStockThreshold)
-          : existing.lowStockThreshold,
-      description: data.description ?? existing.description,
-      ingredients: data.ingredients ?? existing.ingredients,
-      uses: data.uses ?? existing.uses,
-      skinType: data.skinType ?? existing.skinType,
-      howToUse: data.howToUse ?? existing.howToUse,
-      isActive: data.isActive ?? existing.isActive,
-      isFeatured: data.isFeatured ?? existing.isFeatured,
-    },
-    include: productInclude,
-  });
-
-  const imageUrls = normalizeImageUrls(data);
-  if (imageUrls.length) {
-    await prisma.productImage.deleteMany({ where: { productId: id } });
-    await prisma.productImage.createMany({
-      data: imageUrls.map((imageUrl, idx) => ({
-        productId: id,
-        imageUrl,
-        isMain: idx === 0,
-        sortOrder: idx,
-      })),
-    });
+  if (data.name !== undefined) {
+    const n = String(data.name || '').trim();
+    if (n.length < 2) throw new ApiError(400, 'Tên sản phẩm tối thiểu 2 ký tự');
   }
+  if (data.categoryId !== undefined) {
+    await assertCategoryExists(data.categoryId);
+  }
+  if (data.price !== undefined) {
+    const price = Number(data.price);
+    if (!Number.isFinite(price) || price < 0) {
+      throw new ApiError(400, 'Giá bán không hợp lệ');
+    }
+  }
+
+  const nextStock =
+    data.stockQuantity !== undefined
+      ? Number(data.stockQuantity)
+      : existing.stockQuantity;
+  if (
+    data.stockQuantity !== undefined &&
+    (!Number.isFinite(nextStock) || nextStock < 0 || !Number.isInteger(nextStock))
+  ) {
+    throw new ApiError(400, 'Tồn kho không hợp lệ');
+  }
+
+  const stockChanged =
+    data.stockQuantity !== undefined && nextStock !== existing.stockQuantity;
+
+  await prisma.$transaction(async (tx) => {
+    const name = data.name !== undefined ? String(data.name).trim() : existing.name;
+    await tx.product.update({
+      where: { id },
+      data: {
+        name,
+        nameUnaccent: removeAccents(name),
+        slug: data.slug || existing.slug,
+        categoryId:
+          data.categoryId !== undefined
+            ? Number(data.categoryId)
+            : existing.categoryId,
+        brandId:
+          data.brandId === undefined
+            ? existing.brandId
+            : data.brandId
+              ? Number(data.brandId)
+              : null,
+        originalPrice:
+          data.originalPrice !== undefined
+            ? Number(data.originalPrice)
+            : existing.originalPrice,
+        price: data.price !== undefined ? Number(data.price) : existing.price,
+        costPrice:
+          data.costPrice !== undefined ? Number(data.costPrice) : existing.costPrice,
+        stockQuantity: nextStock,
+        lowStockThreshold:
+          data.lowStockThreshold !== undefined
+            ? Number(data.lowStockThreshold)
+            : existing.lowStockThreshold,
+        description: data.description ?? existing.description,
+        ingredients: data.ingredients ?? existing.ingredients,
+        uses: data.uses ?? existing.uses,
+        skinType: data.skinType ?? existing.skinType,
+        howToUse: data.howToUse ?? existing.howToUse,
+        isActive: data.isActive ?? existing.isActive,
+        isFeatured: data.isFeatured ?? existing.isFeatured,
+      },
+    });
+
+    if (stockChanged) {
+      const diff = nextStock - existing.stockQuantity;
+      await tx.stockMovement.create({
+        data: {
+          productId: id,
+          type: 'adjust',
+          quantityChange: diff,
+          stockAfter: nextStock,
+          refType: 'product_update',
+          refId: id,
+          createdBy: adminId ? Number(adminId) : null,
+          note:
+            (data.stockNote && String(data.stockNote).trim()) ||
+            'Điều chỉnh tồn khi cập nhật sản phẩm',
+        },
+      });
+    }
+
+    const imageUrls = normalizeImageUrls(data);
+    if (imageUrls.length) {
+      await tx.productImage.deleteMany({ where: { productId: id } });
+      await tx.productImage.createMany({
+        data: imageUrls.map((imageUrl, idx) => ({
+          productId: id,
+          imageUrl,
+          isMain: idx === 0,
+          sortOrder: idx,
+        })),
+      });
+    }
+  });
 
   return getById(id);
 };
@@ -291,6 +393,20 @@ export const softDelete = async (id) => {
     where: { id },
     data: { isDeleted: true, isActive: false },
   });
+};
+
+export const restore = async (id) => {
+  const existing = await prisma.product.findFirst({
+    where: { id, isDeleted: true },
+  });
+  if (!existing) throw new ApiError(404, 'Không tìm thấy sản phẩm đã xóa');
+
+  const restored = await prisma.product.update({
+    where: { id },
+    data: { isDeleted: false, isActive: true },
+    include: productInclude,
+  });
+  return toNumber(restored);
 };
 
 export const toggleActive = async (id) => {

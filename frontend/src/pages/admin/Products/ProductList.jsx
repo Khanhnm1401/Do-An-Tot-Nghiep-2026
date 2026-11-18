@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Alert,
   Button,
+  Segmented,
   Space,
   Switch,
   Table,
@@ -20,12 +21,16 @@ export default function ProductList() {
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
+  const [view, setView] = useState('active'); // active | deleted
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
-    queryKey: ['admin-products', page, pageSize],
+    queryKey: ['admin-products', page, pageSize, view],
     queryFn: async () => {
-      const res = await adminProductApi.list({ page, limit: pageSize });
-      // axiosClient đã unwrap → { success, data: { items, meta } }
+      const res = await adminProductApi.list({
+        page,
+        limit: pageSize,
+        ...(view === 'deleted' ? { deleted: '1' } : {}),
+      });
       const payload = res?.data ?? res;
       const items = Array.isArray(payload?.items)
         ? payload.items
@@ -63,12 +68,21 @@ export default function ProductList() {
     mutationFn: (id) => adminProductApi.remove(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin-products'] });
-      message.success('Đã xóa sản phẩm');
+      message.success('Đã chuyển vào mục đã xóa');
     },
     onError: (e) => message.error(e.message),
   });
 
-  const columns = [
+  const restore = useMutation({
+    mutationFn: (id) => adminProductApi.restore(id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['admin-products'] });
+      message.success('Đã khôi phục sản phẩm');
+    },
+    onError: (e) => message.error(e.message),
+  });
+
+  const activeColumns = [
     {
       title: 'Ảnh',
       width: 72,
@@ -126,13 +140,14 @@ export default function ProductList() {
     },
     {
       title: '',
-      width: 120,
+      width: 160,
       render: (_, row) => (
         <Space>
           <Link to={`/admin/products/${row.id}`}>Sửa</Link>
           <Link to={`/admin/ai-marketing?productId=${row.id}`}>AI</Link>
           <Popconfirm
             title="Xóa sản phẩm?"
+            description="SP sẽ vào mục Đã xóa, có thể khôi phục sau."
             onConfirm={() => remove.mutate(row.id)}
           >
             <Button type="link" danger>
@@ -144,6 +159,46 @@ export default function ProductList() {
     },
   ];
 
+  const deletedColumns = [
+    {
+      title: 'Ảnh',
+      width: 72,
+      render: (_, row) => (
+        <img
+          src={mainProductImage(row)}
+          alt=""
+          width={48}
+          height={48}
+          style={{ objectFit: 'cover', borderRadius: 8 }}
+          onError={onMediaError}
+        />
+      ),
+    },
+    { title: 'Tên', dataIndex: 'name' },
+    { title: 'SKU', dataIndex: 'sku', width: 120 },
+    {
+      title: 'Giá',
+      dataIndex: 'price',
+      width: 120,
+      render: (v) => formatCurrency(v),
+    },
+    { title: 'Tồn', dataIndex: 'stockQuantity', width: 80 },
+    {
+      title: '',
+      width: 140,
+      render: (_, row) => (
+        <Popconfirm
+          title="Khôi phục sản phẩm này?"
+          onConfirm={() => restore.mutate(row.id)}
+        >
+          <Button type="primary" size="small" loading={restore.isPending}>
+            Khôi phục
+          </Button>
+        </Popconfirm>
+      ),
+    },
+  ];
+
   const items = data?.items || [];
   const total = data?.meta?.total ?? items.length;
 
@@ -151,6 +206,7 @@ export default function ProductList() {
     <div>
       <Space
         style={{ width: '100%', justifyContent: 'space-between', marginBottom: 16 }}
+        wrap
       >
         <div>
           <Typography.Title level={3} style={{ margin: 0 }}>
@@ -158,17 +214,30 @@ export default function ProductList() {
           </Typography.Title>
           {!isLoading && !isError && (
             <Typography.Text type="secondary">
-              Tổng {total} sản phẩm
+              {view === 'deleted' ? `Đã xóa: ${total}` : `Tổng ${total} sản phẩm`}
             </Typography.Text>
           )}
         </div>
-        <Space>
+        <Space wrap>
+          <Segmented
+            value={view}
+            onChange={(v) => {
+              setView(v);
+              setPage(1);
+            }}
+            options={[
+              { label: 'Đang bán', value: 'active' },
+              { label: 'Đã xóa', value: 'deleted' },
+            ]}
+          />
           <Button onClick={() => refetch()} loading={isFetching}>
             Tải lại
           </Button>
-          <Link to="/admin/products/new">
-            <Button type="primary">Thêm sản phẩm</Button>
-          </Link>
+          {view === 'active' && (
+            <Link to="/admin/products/new">
+              <Button type="primary">Thêm sản phẩm</Button>
+            </Link>
+          )}
         </Space>
       </Space>
 
@@ -190,7 +259,7 @@ export default function ProductList() {
       <Table
         rowKey="id"
         loading={isLoading || isFetching}
-        columns={columns}
+        columns={view === 'deleted' ? deletedColumns : activeColumns}
         dataSource={items}
         pagination={{
           current: page,
@@ -208,7 +277,9 @@ export default function ProductList() {
             ? 'Lỗi tải dữ liệu'
             : isLoading
               ? 'Đang tải…'
-              : 'Chưa có sản phẩm',
+              : view === 'deleted'
+                ? 'Không có sản phẩm đã xóa'
+                : 'Chưa có sản phẩm',
         }}
       />
     </div>
