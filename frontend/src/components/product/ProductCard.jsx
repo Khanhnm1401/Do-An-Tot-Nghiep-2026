@@ -1,10 +1,11 @@
-import { Typography, Button, Rate, message } from 'antd';
+import { Typography, Button, message } from 'antd';
 import { Link } from 'react-router-dom';
 import { ShoppingCartOutlined } from '@ant-design/icons';
 import { formatCurrency } from '../../utils/formatCurrency';
 import { useCartStore } from '../../stores/cartStore';
 import { colors } from '../../theme/tokens';
 import { mainProductImage, onMediaError } from '../../utils/mediaUrl';
+import StarRating from './StarRating';
 
 const { Text, Paragraph } = Typography;
 
@@ -40,16 +41,19 @@ export default function ProductCard({ product }) {
       </div>
       <div className="ant-card-body">
         {product.brand?.name && (
-          <Text
+          <Link
+            to={`/brand/${product.brand.id}`}
             style={{
               fontSize: 11,
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
               color: colors.textMuted,
+              display: 'inline-block',
+              marginBottom: 2,
             }}
           >
             {product.brand.name}
-          </Text>
+          </Link>
         )}
         <Link to={`/product/${product.slug}`}>
           <Paragraph
@@ -66,12 +70,7 @@ export default function ProductCard({ product }) {
           </Paragraph>
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-          <Rate
-            disabled
-            allowHalf
-            value={Number(product.ratingAvg) || 0}
-            style={{ fontSize: 12, color: colors.star }}
-          />
+          <StarRating value={Number(product.ratingAvg) || 0} style={{ fontSize: 12 }} />
           <Text type="secondary" style={{ fontSize: 12 }}>
             ({product.reviewCount || 0})
           </Text>

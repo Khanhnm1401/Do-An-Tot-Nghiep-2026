@@ -11,6 +11,8 @@ import VerifyEmailPage from '../pages/client/VerifyEmail';
 import PolicyPage from '../pages/client/Policies';
 import SearchPage from '../pages/client/Search';
 import CategoryPage from '../pages/client/Category';
+import BrandsPage from '../pages/client/Brands';
+import BrandDetailPage from '../pages/client/Brands/BrandDetail';
 import ProductDetailPage from '../pages/client/ProductDetail';
 import CartPage from '../pages/client/Cart';
 import CheckoutPage from '../pages/client/Checkout';
@@ -24,7 +26,7 @@ import AdminDashboard from '../pages/admin/Dashboard';
 import ProductList from '../pages/admin/Products/ProductList';
 import ProductForm from '../pages/admin/Products/ProductForm';
 import CategoriesPage from '../pages/admin/Categories';
-import BrandsPage from '../pages/admin/Brands';
+import AdminBrandsPage from '../pages/admin/Brands';
 import OrderList from '../pages/admin/Orders/OrderList';
 import AdminOrderDetail from '../pages/admin/Orders/OrderDetail';
 import InventoryPage from '../pages/admin/Stock/Inventory';
@@ -54,6 +56,8 @@ export const router = createBrowserRouter([
       { path: 'policies/:slug', element: <PolicyPage /> },
       { path: 'search', element: <SearchPage /> },
       { path: 'category/:slug', element: <CategoryPage /> },
+      { path: 'brands', element: <BrandsPage /> },
+      { path: 'brand/:id', element: <BrandDetailPage /> },
       { path: 'product/:slug', element: <ProductDetailPage /> },
       { path: 'cart', element: <CartPage /> },
       {
@@ -127,7 +131,7 @@ export const router = createBrowserRouter([
       { path: 'products/new', element: <ProductForm /> },
       { path: 'products/:id', element: <ProductForm /> },
       { path: 'categories', element: <CategoriesPage /> },
-      { path: 'brands', element: <BrandsPage /> },
+      { path: 'brands', element: <AdminBrandsPage /> },
       { path: 'orders', element: <OrderList /> },
       { path: 'orders/:id', element: <AdminOrderDetail /> },
       { path: 'stock/inventory', element: <InventoryPage /> },

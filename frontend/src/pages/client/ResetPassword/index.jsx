@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { authApi } from '../../../api/auth.api';
 import { colors } from '../../../theme/tokens';
+import { passwordRules } from '../../../constants/password';
 
 export default function ResetPasswordPage() {
   const [params] = useSearchParams();
@@ -58,7 +59,7 @@ export default function ResetPasswordPage() {
           <Form.Item
             name="password"
             label="Mật khẩu mới"
-            rules={[{ required: true, min: 6, message: 'Tối thiểu 6 ký tự' }]}
+            rules={passwordRules}
           >
             <Input.Password />
           </Form.Item>

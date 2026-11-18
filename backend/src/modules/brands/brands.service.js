@@ -1,7 +1,44 @@
 import { prisma } from '../../config/prisma.js';
 import { ApiError } from '../../utils/ApiError.js';
 
-export const list = async () => prisma.brand.findMany({ orderBy: { name: 'asc' } });
+export const list = async () => {
+  const brands = await prisma.brand.findMany({
+    orderBy: { name: 'asc' },
+    include: {
+      _count: {
+        select: {
+          products: { where: { isDeleted: false, isActive: true } },
+        },
+      },
+    },
+  });
+  return brands.map((b) => ({
+    id: b.id,
+    name: b.name,
+    logoUrl: b.logoUrl,
+    productCount: b._count.products,
+  }));
+};
+
+export const getById = async (id) => {
+  const brand = await prisma.brand.findUnique({
+    where: { id: Number(id) },
+    include: {
+      _count: {
+        select: {
+          products: { where: { isDeleted: false, isActive: true } },
+        },
+      },
+    },
+  });
+  if (!brand) throw new ApiError(404, 'Không tìm thấy thương hiệu');
+  return {
+    id: brand.id,
+    name: brand.name,
+    logoUrl: brand.logoUrl,
+    productCount: brand._count.products,
+  };
+};
 
 export const create = async ({ name, logoUrl }) => {
   const exists = await prisma.brand.findUnique({ where: { name } });

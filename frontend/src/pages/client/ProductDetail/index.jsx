@@ -28,6 +28,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { productApi } from '../../../api/product.api';
+import StarRating from '../../../components/product/StarRating';
 import {
   PRODUCT_PLACEHOLDER,
   mainProductImage,
@@ -268,7 +269,8 @@ export default function ProductDetailPage() {
         <Col xs={24} lg={9}>
           <div style={{ ...box, marginBottom: 12 }}>
             {product.brand?.name && (
-              <Text
+              <Link
+                to={`/brand/${product.brand.id}`}
                 style={{
                   color: colors.dustyDeep,
                   fontWeight: 600,
@@ -278,7 +280,7 @@ export default function ProductDetailPage() {
                 }}
               >
                 {product.brand.name}
-              </Text>
+              </Link>
             )}
             <Title level={3} style={{ marginTop: 6, marginBottom: 10, color: colors.text }}>
               {product.name}
@@ -286,11 +288,9 @@ export default function ProductDetailPage() {
 
             <Space wrap size="middle" style={{ marginBottom: 12 }}>
               <Space size={4}>
-                <Rate
-                  disabled
-                  allowHalf
+                <StarRating
                   value={Number(product.ratingAvg) || 0}
-                  style={{ fontSize: 14, color: colors.star }}
+                  style={{ fontSize: 14 }}
                 />
                 <Text style={{ color: colors.earth, fontWeight: 600 }}>
                   {Number(product.ratingAvg || 0).toFixed(1)}
@@ -492,11 +492,9 @@ export default function ProductDetailPage() {
                 <div style={{ fontSize: 40, fontWeight: 700, color: colors.earth, lineHeight: 1 }}>
                   {Number(product.ratingAvg || 0).toFixed(1)}
                 </div>
-                <Rate
-                  disabled
-                  allowHalf
+                <StarRating
                   value={Number(product.ratingAvg) || 0}
-                  style={{ color: colors.star, fontSize: 16 }}
+                  style={{ fontSize: 16 }}
                 />
                 <div>
                   <Text type="secondary">{product.reviewCount || 0} lượt đánh giá</Text>
@@ -598,7 +596,11 @@ export default function ProductDetailPage() {
                       >
                         Đã mua hàng
                       </Tag>
-                      <Rate disabled value={item.rating} style={{ fontSize: 13, color: colors.star }} />
+                      <StarRating
+                        value={item.rating}
+                        allowHalf={false}
+                        style={{ fontSize: 13 }}
+                      />
                     </Space>
                     <div>
                       <Text type="secondary" style={{ fontSize: 12 }}>

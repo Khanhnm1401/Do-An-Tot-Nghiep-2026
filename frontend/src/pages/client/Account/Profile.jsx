@@ -11,6 +11,7 @@ import {
 } from 'antd';
 import { authApi } from '../../../api/auth.api';
 import { useAuthStore } from '../../../stores/authStore';
+import { passwordRules } from '../../../constants/password';
 
 export default function ProfilePage() {
   const user = useAuthStore((s) => s.user);
@@ -164,10 +165,7 @@ export default function ProfilePage() {
         <Form.Item
           name="newPassword"
           label="Mật khẩu mới"
-          rules={[
-            { required: true, message: 'Nhập mật khẩu mới' },
-            { min: 6, message: 'Tối thiểu 6 ký tự' },
-          ]}
+          rules={passwordRules}
         >
           <Input.Password autoComplete="new-password" />
         </Form.Item>

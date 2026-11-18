@@ -5,6 +5,7 @@ import { requireRole } from '../../middlewares/requireRole.js';
 
 const router = Router();
 router.get('/', controller.list);
+router.get('/:id', controller.getById);
 export default router;
 
 export const adminBrandRouter = Router();

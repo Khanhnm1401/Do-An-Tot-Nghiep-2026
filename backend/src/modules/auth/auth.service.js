@@ -10,6 +10,10 @@ import {
   sendMail,
   verifyEmailHtml,
 } from '../../services/mail.service.js';
+import {
+  PASSWORD_MIN_LENGTH,
+  passwordTooShortMessage,
+} from '../../constants/password.js';
 
 const googleClient = env.googleClientId
   ? new OAuth2Client(env.googleClientId)
@@ -259,8 +263,8 @@ export const me = async (userId) => {
 
 /** Đổi MK khi đã đăng nhập. Account Google-only (chưa có MK) chỉ cần newPassword. */
 export const changePassword = async (userId, { currentPassword, newPassword }) => {
-  if (!newPassword || newPassword.length < 6) {
-    throw new ApiError(400, 'Mật khẩu mới tối thiểu 6 ký tự');
+  if (!newPassword || newPassword.length < PASSWORD_MIN_LENGTH) {
+    throw new ApiError(400, passwordTooShortMessage);
   }
 
   const user = await prisma.user.findUnique({ where: { id: userId } });
@@ -350,7 +354,9 @@ export const updateProfile = async (userId, { fullName, phone }) => {
 
 export const resetPassword = async ({ token, password }) => {
   if (!token || !password) throw new ApiError(400, 'Thiếu token hoặc mật khẩu mới');
-  if (password.length < 6) throw new ApiError(400, 'Mật khẩu tối thiểu 6 ký tự');
+  if (password.length < PASSWORD_MIN_LENGTH) {
+    throw new ApiError(400, passwordTooShortMessage);
+  }
 
   const tokenHash = hashToken(token);
   const row = await prisma.passwordResetToken.findFirst({

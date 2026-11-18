@@ -2,6 +2,7 @@ import axiosClient from './axiosClient';
 
 export const brandApi = {
   list: () => axiosClient.get('/brands'),
+  getById: (id) => axiosClient.get(`/brands/${id}`),
 };
 
 export const adminBrandApi = {

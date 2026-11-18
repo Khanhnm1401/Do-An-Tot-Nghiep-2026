@@ -41,6 +41,7 @@ const { useBreakpoint } = Grid;
 function buildNavItems(categories = []) {
   return [
     { key: 'all', label: 'Tất cả sản phẩm' },
+    { key: 'brands', label: 'Thương hiệu' },
     ...categories.map((c) => {
       const kids = (c.children || []).filter(Boolean);
       if (kids.length) {
@@ -160,6 +161,7 @@ export default function Header() {
   const goCategory = ({ key }) => {
     if (!key) return;
     if (key === 'all') navigate('/search');
+    else if (key === 'brands') navigate('/brands');
     else navigate(`/category/${key}`);
     setDrawerOpen(false);
   };

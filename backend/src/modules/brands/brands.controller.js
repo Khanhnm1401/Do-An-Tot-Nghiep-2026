@@ -5,6 +5,10 @@ export const list = asyncHandler(async (_req, res) => {
   res.json({ success: true, data: await service.list() });
 });
 
+export const getById = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: await service.getById(req.params.id) });
+});
+
 export const create = asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, data: await service.create(req.body) });
 });

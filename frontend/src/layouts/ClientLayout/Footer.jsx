@@ -1,5 +1,7 @@
 import { Col, Row, Typography } from 'antd';
+import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
+import axiosClient from '../../api/axiosClient';
 import { colors } from '../../theme/tokens';
 import { useAuthStore } from '../../stores/authStore';
 
@@ -15,9 +17,24 @@ const FOOTER_CATS = [
   { to: '/category/makeup', label: 'Makeup' },
 ];
 
+const DEMO_HOTLINE = '1900 1234';
+const DEMO_EMAIL = 'hello@glowskin.vn';
+
 export default function Footer() {
   const user = useAuthStore((s) => s.user);
   const isAdmin = user?.role === 'admin';
+
+  const { data: settings } = useQuery({
+    queryKey: ['settings-public'],
+    queryFn: async () => (await axiosClient.get('/settings/public')).data,
+    staleTime: 60_000,
+  });
+
+  const store = settings?.store_info || {};
+  const hotline = store.hotline || DEMO_HOTLINE;
+  const email = store.email || DEMO_EMAIL;
+  const isDemoContact =
+    hotline === DEMO_HOTLINE || email === DEMO_EMAIL || store.demoContact === true;
 
   return (
     <footer
@@ -37,15 +54,27 @@ export default function Footer() {
             <div style={{ lineHeight: 2, fontSize: 13, opacity: 0.9 }}>
               <div>
                 Hotline:{' '}
-                <a href="tel:19001234" className="gs-footer-link">
-                  <strong>1900 1234</strong>
+                <a href={`tel:${String(hotline).replace(/\s/g, '')}`} className="gs-footer-link">
+                  <strong>{hotline}</strong>
                 </a>
+                {isDemoContact && (
+                  <Text style={{ color: '#F3E9E2', opacity: 0.65, fontSize: 11 }}>
+                    {' '}
+                    (demo)
+                  </Text>
+                )}
               </div>
               <div>
                 Email:{' '}
-                <a href="mailto:hello@glowskin.vn" className="gs-footer-link">
-                  hello@glowskin.vn
+                <a href={`mailto:${email}`} className="gs-footer-link">
+                  {email}
                 </a>
+                {isDemoContact && (
+                  <Text style={{ color: '#F3E9E2', opacity: 0.65, fontSize: 11 }}>
+                    {' '}
+                    (demo)
+                  </Text>
+                )}
               </div>
               <div>Giao hàng toàn quốc · COD / VietQR</div>
               <Link to="/policies/doi-tra" className="gs-footer-link" style={{ display: 'block' }}>
@@ -66,6 +95,9 @@ export default function Footer() {
               </Link>
               <Link to="/search" className="gs-footer-link" style={{ display: 'block' }}>
                 Tất cả sản phẩm
+              </Link>
+              <Link to="/brands" className="gs-footer-link" style={{ display: 'block' }}>
+                Thương hiệu
               </Link>
               {user ? (
                 <>
@@ -119,8 +151,21 @@ export default function Footer() {
             <Text style={{ color: '#F3E9E2', opacity: 0.9, fontSize: 13 }}>
               Mỹ phẩm & chăm sóc da chọn lọc. Tone be hồng – dịu nhẹ cho làn da bạn.
             </Text>
+            {isDemoContact && (
+              <Text
+                style={{
+                  display: 'block',
+                  marginTop: 8,
+                  color: '#F3E9E2',
+                  opacity: 0.7,
+                  fontSize: 11,
+                }}
+              >
+                Hotline/email trên là số demo đồ án — đổi trong Admin → Cài đặt → store_info.
+              </Text>
+            )}
             <a
-              href="tel:19001234"
+              href={`tel:${String(hotline).replace(/\s/g, '')}`}
               style={{
                 marginTop: 16,
                 display: 'inline-block',
@@ -132,7 +177,7 @@ export default function Footer() {
                 fontSize: 13,
               }}
             >
-              CSKH 1900 1234
+              CSKH {hotline}
             </a>
           </Col>
         </Row>

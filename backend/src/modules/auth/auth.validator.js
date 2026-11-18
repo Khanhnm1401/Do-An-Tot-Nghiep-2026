@@ -1,11 +1,12 @@
 import { z } from 'zod';
+import { PASSWORD_MIN_LENGTH, passwordTooShortMessage } from '../../constants/password.js';
 
 export const registerSchema = z.object({
   body: z.object({
     fullName: z.string().min(2, 'Họ tên tối thiểu 2 ký tự'),
     email: z.string().email('Email không hợp lệ'),
     phone: z.string().min(9, 'Số điện thoại không hợp lệ').optional(),
-    password: z.string().min(6, 'Mật khẩu tối thiểu 6 ký tự'),
+    password: z.string().min(PASSWORD_MIN_LENGTH, passwordTooShortMessage),
   }),
 });
 
@@ -31,7 +32,7 @@ export const forgotPasswordSchema = z.object({
 export const resetPasswordSchema = z.object({
   body: z.object({
     token: z.string().min(20, 'Token không hợp lệ'),
-    password: z.string().min(6, 'Mật khẩu tối thiểu 6 ký tự'),
+    password: z.string().min(PASSWORD_MIN_LENGTH, passwordTooShortMessage),
   }),
 });
 
@@ -50,7 +51,7 @@ export const resendVerificationSchema = z.object({
 export const changePasswordSchema = z.object({
   body: z.object({
     currentPassword: z.string().optional(),
-    newPassword: z.string().min(6, 'Mật khẩu mới tối thiểu 6 ký tự'),
+    newPassword: z.string().min(PASSWORD_MIN_LENGTH, passwordTooShortMessage),
   }),
 });
 

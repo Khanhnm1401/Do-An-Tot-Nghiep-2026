@@ -1,6 +1,7 @@
 import { Button, Card, Form, Input, Typography, message } from 'antd';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../../stores/authStore';
+import { passwordRules } from '../../../constants/password';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ export default function RegisterPage() {
           <Form.Item name="phone" label="Số điện thoại">
             <Input />
           </Form.Item>
-          <Form.Item name="password" label="Mật khẩu" rules={[{ required: true, min: 6 }]}>
+          <Form.Item name="password" label="Mật khẩu" rules={passwordRules}>
             <Input.Password />
           </Form.Item>
           <Button type="primary" htmlType="submit" block loading={loading}>

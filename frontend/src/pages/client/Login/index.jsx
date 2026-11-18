@@ -4,6 +4,7 @@ import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
 import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuthStore } from '../../../stores/authStore';
 import { colors } from '../../../theme/tokens';
+import { passwordRules } from '../../../constants/password';
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
@@ -105,7 +106,8 @@ function AuthForm() {
         type="info"
         showIcon
         style={{ marginBottom: 16 }}
-        message="Demo email: admin@shop.com / admin123 · customer@shop.com / 123456"
+        message="Demo: admin@shop.com / admin123 · customer@shop.com / 123456"
+        description="Tài khoản demo cũ vẫn đăng nhập được. Mật khẩu mới (đăng ký/đổi) tối thiểu 8 ký tự."
       />
       <Form layout="vertical" onFinish={onLogin}>
         <Form.Item name="email" label="Email" rules={[{ required: true, type: 'email' }]}>
@@ -141,7 +143,7 @@ function AuthForm() {
         <Form.Item name="phone" label="Số điện thoại">
           <Input placeholder="09xxxxxxx" />
         </Form.Item>
-        <Form.Item name="password" label="Mật khẩu" rules={[{ required: true, min: 6 }]}>
+        <Form.Item name="password" label="Mật khẩu" rules={passwordRules}>
           <Input.Password />
         </Form.Item>
         <Button type="primary" htmlType="submit" block loading={loading}>

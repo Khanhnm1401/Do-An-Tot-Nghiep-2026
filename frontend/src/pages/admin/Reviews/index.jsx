@@ -1,6 +1,5 @@
 import {
   Input,
-  Rate,
   Select,
   Space,
   Switch,
@@ -13,6 +12,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { adminReviewApi } from '../../../api/admin/review.api';
 import { adminProductApi } from '../../../api/product.api';
+import StarRating from '../../../components/product/StarRating';
 import dayjs from 'dayjs';
 
 export default function AdminReviewsPage() {
@@ -107,7 +107,9 @@ export default function AdminReviewsPage() {
             title: 'Sao',
             dataIndex: 'rating',
             width: 140,
-            render: (v) => <Rate disabled value={v} style={{ fontSize: 14 }} />,
+            render: (v) => (
+              <StarRating value={v} allowHalf={false} style={{ fontSize: 14 }} />
+            ),
           },
           {
             title: 'Nội dung',

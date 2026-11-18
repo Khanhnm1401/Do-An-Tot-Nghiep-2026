@@ -121,6 +121,7 @@ export default function SearchPage({ categorySlug }) {
       <Link to="/search" className={!categorySlug ? 'active' : undefined}>
         Tất cả sản phẩm
       </Link>
+      <Link to="/brands">Thương hiệu</Link>
       {(sidebarCats || []).map((c) => (
         <Link
           key={c.id || c.slug}

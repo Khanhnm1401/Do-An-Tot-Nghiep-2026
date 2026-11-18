@@ -60,6 +60,8 @@ async function main() {
       hotline: '1900 1234',
       address: '123 Nguyễn Huệ, Quận 1, TP.HCM',
       email: 'hello@glowskin.vn',
+      /** Đánh dấu contact demo — footer hiện nhãn (demo) */
+      demoContact: true,
     },
     bank_info: {
       bank_id: 'MB',
