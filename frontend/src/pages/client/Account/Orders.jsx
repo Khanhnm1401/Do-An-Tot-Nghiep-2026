@@ -77,9 +77,11 @@ export default function OrdersPage() {
         items={[
           { key: 'all', label: 'Tất cả' },
           { key: 'pending', label: 'Chờ xác nhận' },
+          { key: 'confirmed', label: 'Đã xác nhận' },
           { key: 'shipping', label: 'Đang giao' },
           { key: 'completed', label: 'Hoàn thành' },
           { key: 'cancelled', label: 'Đã huỷ' },
+          { key: 'returned', label: 'Hoàn hàng' },
         ]}
       />
       <Table

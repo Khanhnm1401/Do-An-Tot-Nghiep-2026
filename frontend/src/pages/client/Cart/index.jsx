@@ -46,7 +46,13 @@ export default function CartPage() {
           min={1}
           max={row.product.stockQuantity}
           value={row.quantity}
-          onChange={(v) => updateQty(row.product.id, v)}
+          onChange={async (v) => {
+            try {
+              await updateQty(row.product.id, v);
+            } catch (e) {
+              message.error(e.message || 'Không cập nhật được số lượng');
+            }
+          }}
         />
       ),
     },
@@ -57,12 +63,28 @@ export default function CartPage() {
     {
       title: '',
       render: (_, row) => (
-        <Button danger type="link" onClick={() => removeItem(row.product.id)}>
+        <Button
+          danger
+          type="link"
+          onClick={async () => {
+            try {
+              await removeItem(row.product.id);
+            } catch (e) {
+              message.error(e.message || 'Không xóa được');
+            }
+          }}
+        >
           Xóa
         </Button>
       ),
     },
   ];
+
+  const overStock = items.some(
+    (i) =>
+      Number.isFinite(Number(i.product.stockQuantity)) &&
+      i.quantity > Number(i.product.stockQuantity),
+  );
 
   if (!items.length) {
     return (
@@ -75,6 +97,16 @@ export default function CartPage() {
   return (
     <div>
       <Typography.Title level={3}>Giỏ hàng</Typography.Title>
+      {overStock && (
+        <Typography.Paragraph type="danger">
+          Một số sản phẩm vượt tồn kho — hãy giảm số lượng trước khi thanh toán.
+        </Typography.Paragraph>
+      )}
+      {user?.role === 'admin' && (
+        <Typography.Paragraph type="warning">
+          Bạn đang đăng nhập admin. Nên dùng tài khoản khách để demo đặt hàng.
+        </Typography.Paragraph>
+      )}
       <Table
         rowKey={(r) => r.product.id}
         columns={columns}
@@ -88,12 +120,16 @@ export default function CartPage() {
           type="primary"
           size="large"
           block
+          disabled={overStock}
           style={{ maxWidth: 320, marginLeft: 'auto' }}
           onClick={() => {
             if (!user) {
               message.info('Vui lòng đăng nhập để thanh toán');
               navigate('/login', { state: { from: '/checkout' } });
               return;
+            }
+            if (user.role === 'admin') {
+              message.warning('Admin không nên đặt hàng trên storefront — dùng customer@shop.com');
             }
             navigate('/checkout');
           }}

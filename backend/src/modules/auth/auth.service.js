@@ -329,6 +329,25 @@ export const forgotPassword = async ({ email }) => {
   return generic;
 };
 
+export const updateProfile = async (userId, { fullName, phone }) => {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) throw new ApiError(404, 'Không tìm thấy người dùng');
+
+  const nextPhone =
+    phone === undefined || phone === null || phone === ''
+      ? null
+      : String(phone).trim();
+
+  const updated = await prisma.user.update({
+    where: { id: userId },
+    data: {
+      fullName: String(fullName).trim(),
+      phone: nextPhone,
+    },
+  });
+  return publicUser(updated);
+};
+
 export const resetPassword = async ({ token, password }) => {
   if (!token || !password) throw new ApiError(400, 'Thiếu token hoặc mật khẩu mới');
   if (password.length < 6) throw new ApiError(400, 'Mật khẩu tối thiểu 6 ký tự');

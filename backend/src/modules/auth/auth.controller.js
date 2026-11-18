@@ -45,3 +45,8 @@ export const changePassword = asyncHandler(async (req, res) => {
   const data = await authService.changePassword(req.user.id, req.body);
   res.json({ success: true, data });
 });
+
+export const updateProfile = asyncHandler(async (req, res) => {
+  const data = await authService.updateProfile(req.user.id, req.body);
+  res.json({ success: true, data });
+});

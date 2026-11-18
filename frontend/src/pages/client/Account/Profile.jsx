@@ -3,7 +3,6 @@ import {
   Alert,
   Button,
   Card,
-  Descriptions,
   Divider,
   Form,
   Input,
@@ -18,8 +17,10 @@ export default function ProfilePage() {
   const setSession = useAuthStore((s) => s.setSession);
   const token = useAuthStore((s) => s.token);
   const [hasPassword, setHasPassword] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const [form] = Form.useForm();
+  const [loadingProfile, setLoadingProfile] = useState(false);
+  const [loadingPassword, setLoadingPassword] = useState(false);
+  const [profileForm] = Form.useForm();
+  const [passwordForm] = Form.useForm();
 
   useEffect(() => {
     let cancelled = false;
@@ -29,17 +30,42 @@ export default function ProfilePage() {
         if (cancelled) return;
         setHasPassword(Boolean(res.data.hasPassword));
         if (res.data && token) setSession(res.data, token);
+        profileForm.setFieldsValue({
+          fullName: res.data.fullName,
+          phone: res.data.phone || '',
+          email: res.data.email,
+        });
       } catch {
-        /* giữ state hiện tại */
+        profileForm.setFieldsValue({
+          fullName: user?.fullName,
+          phone: user?.phone || '',
+          email: user?.email,
+        });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [setSession, token]);
+  }, [setSession, token, profileForm, user?.fullName, user?.phone, user?.email]);
+
+  const onUpdateProfile = async (values) => {
+    setLoadingProfile(true);
+    try {
+      const res = await authApi.updateProfile({
+        fullName: values.fullName,
+        phone: values.phone || '',
+      });
+      if (token) setSession({ ...user, ...res.data }, token);
+      message.success('Đã cập nhật hồ sơ');
+    } catch (e) {
+      message.error(e.message || 'Cập nhật thất bại');
+    } finally {
+      setLoadingProfile(false);
+    }
+  };
 
   const onChangePassword = async (values) => {
-    setLoading(true);
+    setLoadingPassword(true);
     try {
       const res = await authApi.changePassword({
         currentPassword: values.currentPassword,
@@ -47,27 +73,66 @@ export default function ProfilePage() {
       });
       message.success(res.data?.message || 'Đã đổi mật khẩu');
       setHasPassword(true);
-      form.resetFields();
+      passwordForm.resetFields();
     } catch (e) {
       message.error(e.message || 'Đổi mật khẩu thất bại');
     } finally {
-      setLoading(false);
+      setLoadingPassword(false);
     }
   };
 
   return (
     <Card>
       <Typography.Title level={3}>Tài khoản</Typography.Title>
-      <Descriptions bordered column={1} style={{ marginBottom: 24 }}>
-        <Descriptions.Item label="Họ tên">{user?.fullName}</Descriptions.Item>
-        <Descriptions.Item label="Email">{user?.email}</Descriptions.Item>
-        <Descriptions.Item label="SĐT">{user?.phone || '—'}</Descriptions.Item>
-        <Descriptions.Item label="Vai trò">{user?.role}</Descriptions.Item>
-        <Descriptions.Item label="Đăng nhập">
-          {hasPassword ? 'Email/mật khẩu' : 'Google (chưa đặt mật khẩu)'}
-          {user?.emailVerified === false ? ' · Email chưa xác minh' : ''}
-        </Descriptions.Item>
-      </Descriptions>
+
+      <Typography.Title level={4} style={{ marginTop: 0 }}>
+        Thông tin cá nhân
+      </Typography.Title>
+      <Form
+        form={profileForm}
+        layout="vertical"
+        onFinish={onUpdateProfile}
+        style={{ maxWidth: 420, marginBottom: 8 }}
+        initialValues={{
+          fullName: user?.fullName,
+          phone: user?.phone || '',
+          email: user?.email,
+        }}
+      >
+        <Form.Item
+          name="fullName"
+          label="Họ tên"
+          rules={[{ required: true, message: 'Nhập họ tên' }, { min: 2 }]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item name="email" label="Email">
+          <Input disabled />
+        </Form.Item>
+        <Form.Item
+          name="phone"
+          label="Số điện thoại"
+          rules={[
+            {
+              validator(_, value) {
+                if (!value || String(value).trim() === '') return Promise.resolve();
+                if (String(value).trim().length < 9) {
+                  return Promise.reject(new Error('Số điện thoại không hợp lệ'));
+                }
+                return Promise.resolve();
+              },
+            },
+          ]}
+        >
+          <Input placeholder="090..." />
+        </Form.Item>
+        <Form.Item label="Vai trò">
+          <Input value={user?.role === 'admin' ? 'Quản trị viên' : 'Khách hàng'} disabled />
+        </Form.Item>
+        <Button type="primary" htmlType="submit" loading={loadingProfile}>
+          Lưu thông tin
+        </Button>
+      </Form>
 
       <Divider />
       <Typography.Title level={4} style={{ marginTop: 0 }}>
@@ -82,7 +147,7 @@ export default function ProfilePage() {
         />
       )}
       <Form
-        form={form}
+        form={passwordForm}
         layout="vertical"
         onFinish={onChangePassword}
         style={{ maxWidth: 420 }}
@@ -124,7 +189,7 @@ export default function ProfilePage() {
         >
           <Input.Password autoComplete="new-password" />
         </Form.Item>
-        <Button type="primary" htmlType="submit" loading={loading}>
+        <Button type="primary" htmlType="submit" loading={loadingPassword}>
           {hasPassword ? 'Đổi mật khẩu' : 'Đặt mật khẩu'}
         </Button>
       </Form>

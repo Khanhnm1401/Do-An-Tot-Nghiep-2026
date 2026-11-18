@@ -7,7 +7,7 @@ import {
   ORDER_STATUS_COLOR,
   ORDER_STATUS_LABEL,
   PAYMENT_METHOD_LABEL,
-  PAYMENT_STATUS_LABEL,
+  displayPaymentStatus,
 } from '../../../constants/orderStatus';
 
 export default function OrderSuccessPage() {
@@ -54,8 +54,16 @@ export default function OrderSuccessPage() {
         <Space wrap style={{ marginBottom: 16 }}>
           <Tag color={ORDER_STATUS_COLOR[order.status]}>{ORDER_STATUS_LABEL[order.status]}</Tag>
           <Tag>{PAYMENT_METHOD_LABEL[order.paymentMethod]}</Tag>
-          <Tag color={order.paymentStatus === 'paid' ? 'green' : 'orange'}>
-            {PAYMENT_STATUS_LABEL[order.paymentStatus]}
+          <Tag
+            color={
+              order.paymentStatus === 'paid'
+                ? 'green'
+                : order.status === 'cancelled'
+                  ? 'default'
+                  : 'orange'
+            }
+          >
+            {displayPaymentStatus(order)}
           </Tag>
         </Space>
         <Typography.Paragraph>

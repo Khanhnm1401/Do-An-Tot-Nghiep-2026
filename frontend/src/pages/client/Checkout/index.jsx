@@ -19,6 +19,7 @@ import { addressApi } from '../../../api/address.api';
 import { orderApi } from '../../../api/order.api';
 import { voucherApi } from '../../../api/voucher.api';
 import { useCartStore } from '../../../stores/cartStore';
+import { useAuthStore } from '../../../stores/authStore';
 import { formatCurrency } from '../../../utils/formatCurrency';
 import axiosClient from '../../../api/axiosClient';
 
@@ -94,6 +95,8 @@ export default function CheckoutPage() {
     onError: (e) => message.error(e.message),
   });
 
+  const user = useAuthStore((s) => s.user);
+
   if (!items.length) {
     return (
       <Alert
@@ -111,6 +114,17 @@ export default function CheckoutPage() {
 
   return (
     <Row gutter={[24, 24]}>
+      <Col span={24}>
+        {user?.role === 'admin' && (
+          <Alert
+            type="warning"
+            showIcon
+            style={{ marginBottom: 8 }}
+            message="Đang checkout bằng tài khoản Admin"
+            description="Luồng đặt hàng dành cho khách. Demo khách nên đăng xuất và dùng customer@shop.com / 123456."
+          />
+        )}
+      </Col>
       <Col xs={24} md={14}>
         <Card title="Thông tin nhận hàng">
           {addresses.length > 0 && (

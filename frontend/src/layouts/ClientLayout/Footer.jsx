@@ -1,17 +1,168 @@
-import { Layout, Typography } from 'antd';
+import { Col, Row, Typography } from 'antd';
+import { Link } from 'react-router-dom';
+import { colors } from '../../theme/tokens';
+import { useAuthStore } from '../../stores/authStore';
 
-const { Footer: AntFooter } = Layout;
+const { Title, Text } = Typography;
+
+const FOOTER_CATS = [
+  { to: '/category/sua-rua-mat', label: 'Sữa rửa mặt' },
+  { to: '/category/serum', label: 'Serum' },
+  { to: '/category/kem-chong-nang', label: 'Kem chống nắng' },
+  { to: '/category/duong-am', label: 'Dưỡng ẩm' },
+  { to: '/category/cham-soc-toc', label: 'Chăm sóc tóc' },
+  { to: '/category/body-bath', label: 'Body / Bath' },
+  { to: '/category/makeup', label: 'Makeup' },
+];
 
 export default function Footer() {
+  const user = useAuthStore((s) => s.user);
+  const isAdmin = user?.role === 'admin';
+
   return (
-    <AntFooter style={{ textAlign: 'center', background: '#1f2a24', color: '#d7e3db' }}>
-      <Typography.Title level={4} style={{ color: '#fff', marginBottom: 8 }}>
-        GlowSkin Beauty
-      </Typography.Title>
-      <div>Hotline: 1900 1234 · hello@glowskin.vn</div>
-      <div style={{ marginTop: 8, opacity: 0.7 }}>
-        © {new Date().getFullYear()} Đồ án tốt nghiệp – Website TMĐT + AI Marketing
+    <footer
+      style={{
+        background: colors.footer,
+        color: '#F3E9E2',
+        marginTop: 48,
+        padding: '40px 0 24px',
+      }}
+    >
+      <div className="gs-container">
+        <Row gutter={[32, 28]}>
+          <Col xs={24} sm={12} md={6}>
+            <Title level={5} style={{ color: '#fff', marginBottom: 12 }}>
+              Hỗ trợ khách hàng
+            </Title>
+            <div style={{ lineHeight: 2, fontSize: 13, opacity: 0.9 }}>
+              <div>
+                Hotline:{' '}
+                <a href="tel:19001234" className="gs-footer-link">
+                  <strong>1900 1234</strong>
+                </a>
+              </div>
+              <div>
+                Email:{' '}
+                <a href="mailto:hello@glowskin.vn" className="gs-footer-link">
+                  hello@glowskin.vn
+                </a>
+              </div>
+              <div>Giao hàng toàn quốc · COD / VietQR</div>
+              <Link to="/policies/doi-tra" className="gs-footer-link" style={{ display: 'block' }}>
+                Đổi trả trong 7 ngày
+              </Link>
+              <Link to="/policies/van-chuyen" className="gs-footer-link" style={{ display: 'block' }}>
+                Chính sách vận chuyển
+              </Link>
+            </div>
+          </Col>
+          <Col xs={24} sm={12} md={6}>
+            <Title level={5} style={{ color: '#fff', marginBottom: 12 }}>
+              Về GlowSkin
+            </Title>
+            <div style={{ lineHeight: 2, fontSize: 13, opacity: 0.9 }}>
+              <Link to="/" className="gs-footer-link" style={{ display: 'block' }}>
+                Trang chủ
+              </Link>
+              <Link to="/search" className="gs-footer-link" style={{ display: 'block' }}>
+                Tất cả sản phẩm
+              </Link>
+              {user ? (
+                <>
+                  {isAdmin ? (
+                    <Link to="/admin" className="gs-footer-link" style={{ display: 'block' }}>
+                      Trang quản trị
+                    </Link>
+                  ) : (
+                    <>
+                      <Link to="/account/orders" className="gs-footer-link" style={{ display: 'block' }}>
+                        Đơn hàng của tôi
+                      </Link>
+                      <Link to="/account/profile" className="gs-footer-link" style={{ display: 'block' }}>
+                        Tài khoản
+                      </Link>
+                    </>
+                  )}
+                </>
+              ) : (
+                <Link to="/login" className="gs-footer-link" style={{ display: 'block' }}>
+                  Đăng nhập
+                </Link>
+              )}
+              <Link to="/policies/dieu-khoan" className="gs-footer-link" style={{ display: 'block' }}>
+                Điều khoản sử dụng
+              </Link>
+              <Link to="/policies/bao-mat" className="gs-footer-link" style={{ display: 'block' }}>
+                Chính sách bảo mật
+              </Link>
+              <Link to="/policies/doi-tra" className="gs-footer-link" style={{ display: 'block' }}>
+                Đổi trả
+              </Link>
+            </div>
+          </Col>
+          <Col xs={24} sm={12} md={6}>
+            <Title level={5} style={{ color: '#fff', marginBottom: 12 }}>
+              Danh mục
+            </Title>
+            <div style={{ lineHeight: 2, fontSize: 13, opacity: 0.9 }}>
+              {FOOTER_CATS.map((c) => (
+                <Link key={c.to} to={c.to} className="gs-footer-link" style={{ display: 'block' }}>
+                  {c.label}
+                </Link>
+              ))}
+            </div>
+          </Col>
+          <Col xs={24} sm={12} md={6}>
+            <Title level={5} style={{ color: '#fff', marginBottom: 12 }}>
+              Kết nối
+            </Title>
+            <Text style={{ color: '#F3E9E2', opacity: 0.9, fontSize: 13 }}>
+              Mỹ phẩm & chăm sóc da chọn lọc. Tone be hồng – dịu nhẹ cho làn da bạn.
+            </Text>
+            <a
+              href="tel:19001234"
+              style={{
+                marginTop: 16,
+                display: 'inline-block',
+                background: colors.blush,
+                color: colors.text,
+                padding: '8px 14px',
+                borderRadius: 8,
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+            >
+              CSKH 1900 1234
+            </a>
+          </Col>
+        </Row>
+
+        <div
+          style={{
+            marginTop: 28,
+            paddingTop: 16,
+            borderTop: '1px solid rgba(255,255,255,0.15)',
+            textAlign: 'center',
+            fontSize: 12,
+            opacity: 0.75,
+          }}
+        >
+          © {new Date().getFullYear()} GlowSkin Beauty · Đồ án tốt nghiệp – Website TMĐT + AI
+          Marketing
+          <div style={{ marginTop: 6 }}>
+            Product sample data ©{' '}
+            <a
+              href="https://huggingface.co/datasets/thebeautyapi/beautyproducts"
+              target="_blank"
+              rel="noreferrer"
+              className="gs-footer-link"
+            >
+              thebeautyapi/beautyproducts
+            </a>{' '}
+            (CC BY-NC 4.0)
+          </div>
+        </div>
       </div>
-    </AntFooter>
+    </footer>
   );
 }

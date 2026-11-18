@@ -11,4 +11,5 @@ export const authApi = {
     axiosClient.post('/auth/resend-verification', payload),
   changePassword: (payload) => axiosClient.post('/auth/change-password', payload),
   me: () => axiosClient.get('/auth/me'),
+  updateProfile: (payload) => axiosClient.put('/auth/me', payload),
 };

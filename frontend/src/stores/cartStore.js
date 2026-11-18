@@ -13,6 +13,22 @@ const loadLocal = () => {
 
 const saveLocal = (items) => localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
 
+const stockOf = (product) => {
+  const n = Number(product?.stockQuantity);
+  return Number.isFinite(n) ? n : null;
+};
+
+const assertGuestStock = (product, nextQty) => {
+  const stock = stockOf(product);
+  if (stock == null) return;
+  if (stock <= 0) {
+    throw new Error(`“${product.name}” đã hết hàng`);
+  }
+  if (nextQty > stock) {
+    throw new Error(`Chỉ còn ${stock} sản phẩm “${product.name}” trong kho`);
+  }
+};
+
 export const useCartStore = create((set, get) => ({
   items: loadLocal(),
 
@@ -31,32 +47,56 @@ export const useCartStore = create((set, get) => ({
   },
 
   addItem: async (product, quantity = 1) => {
+    const qty = Math.max(1, Number(quantity) || 1);
     const token = localStorage.getItem('token');
     if (token) {
-      const res = await cartApi.add({ productId: product.id, quantity });
+      const res = await cartApi.add({ productId: product.id, quantity: qty });
       set({ items: res.data });
       return;
     }
 
     const items = [...get().items];
     const idx = items.findIndex((i) => i.product.id === product.id);
-    if (idx >= 0) items[idx] = { ...items[idx], quantity: items[idx].quantity + quantity };
-    else items.push({ id: product.id, quantity, product });
+    const currentQty = idx >= 0 ? items[idx].quantity : 0;
+    const nextQty = currentQty + qty;
+    assertGuestStock(product, nextQty);
+
+    if (idx >= 0) {
+      items[idx] = {
+        ...items[idx],
+        quantity: nextQty,
+        product: { ...items[idx].product, ...product },
+      };
+    } else {
+      items.push({ id: product.id, quantity: nextQty, product });
+    }
     saveLocal(items);
     set({ items });
   },
 
   updateQty: async (productId, quantity) => {
+    const qty = Number(quantity);
     const token = localStorage.getItem('token');
     if (token) {
-      const res = await cartApi.update(productId, quantity);
+      const res = await cartApi.update(productId, qty);
       set({ items: res.data });
       return;
     }
-    let items = get().items.map((i) =>
-      i.product.id === productId ? { ...i, quantity } : i,
+
+    if (!Number.isFinite(qty) || qty <= 0) {
+      const items = get().items.filter((i) => i.product.id !== productId);
+      saveLocal(items);
+      set({ items });
+      return;
+    }
+
+    const current = get().items.find((i) => i.product.id === productId);
+    if (!current) return;
+    assertGuestStock(current.product, qty);
+
+    const items = get().items.map((i) =>
+      i.product.id === productId ? { ...i, quantity: qty } : i,
     );
-    items = items.filter((i) => i.quantity > 0);
     saveLocal(items);
     set({ items });
   },

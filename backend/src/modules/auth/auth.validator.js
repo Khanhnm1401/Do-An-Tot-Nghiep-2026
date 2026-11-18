@@ -53,3 +53,15 @@ export const changePasswordSchema = z.object({
     newPassword: z.string().min(6, 'Mật khẩu mới tối thiểu 6 ký tự'),
   }),
 });
+
+export const updateProfileSchema = z.object({
+  body: z.object({
+    fullName: z.string().min(2, 'Họ tên tối thiểu 2 ký tự'),
+    phone: z
+      .union([
+        z.literal(''),
+        z.string().trim().min(9, 'Số điện thoại không hợp lệ').max(15),
+      ])
+      .optional(),
+  }),
+});

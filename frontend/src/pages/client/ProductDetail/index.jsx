@@ -133,13 +133,21 @@ export default function ProductDetailPage() {
       : 0;
 
   const handleAddCart = async () => {
-    await addItem(product, qty);
-    message.success('Đã thêm vào giỏ hàng');
+    try {
+      await addItem(product, qty);
+      message.success('Đã thêm vào giỏ hàng');
+    } catch (e) {
+      message.error(e.message || 'Không thêm được vào giỏ');
+    }
   };
 
   const handleBuyNow = async () => {
-    await addItem(product, qty);
-    navigate('/checkout');
+    try {
+      await addItem(product, qty);
+      navigate('/checkout');
+    } catch (e) {
+      message.error(e.message || 'Không thêm được vào giỏ');
+    }
   };
 
   let reviewHint = null;

@@ -14,6 +14,7 @@ import {
   registerSchema,
   resendVerificationSchema,
   resetPasswordSchema,
+  updateProfileSchema,
   verifyEmailSchema,
 } from './auth.validator.js';
 
@@ -37,6 +38,12 @@ router.post(
   controller.resendVerification,
 );
 router.get('/me', authenticate, controller.me);
+router.put(
+  '/me',
+  authenticate,
+  validate(updateProfileSchema),
+  controller.updateProfile,
+);
 router.post(
   '/change-password',
   authenticate,
