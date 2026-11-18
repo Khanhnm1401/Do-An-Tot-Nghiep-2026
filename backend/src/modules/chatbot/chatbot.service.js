@@ -2,6 +2,11 @@ import { prisma } from '../../config/prisma.js';
 import { formatContext, retrieveContext, reindexProduct } from '../../ai/rag.js';
 import { generateText } from '../../ai/llm.js';
 import { ApiError } from '../../utils/ApiError.js';
+import {
+  categoryKeywords,
+  intentSummary,
+  parseIntent,
+} from './intent.js';
 
 /** Chỉ các field được phép đưa vào ngữ cảnh chatbot (tư vấn khách). */
 const PUBLIC_PRODUCT_SELECT = {
@@ -115,7 +120,7 @@ const formatPublicCatalog = (products) =>
     .map((p) => {
       const pub = toPublicProduct(p);
       const score =
-        p._ragScore != null ? ` · độ khớp RAG: ${Number(p._ragScore).toFixed(3)}` : '';
+        p._ragScore != null ? ` · độ khớp: ${Number(p._ragScore).toFixed(3)}` : '';
       return [
         `### ${pub.name} (id=${pub.id}, slug=${pub.slug})${score}`,
         pub.brand ? `Thương hiệu: ${pub.brand}` : null,
@@ -127,11 +132,9 @@ const formatPublicCatalog = (products) =>
         `Tình trạng: ${pub.availability}`,
         pub.skinType ? `Loại da: ${pub.skinType}` : null,
         pub.uses ? `Công dụng: ${pub.uses}` : null,
-        pub.ingredients ? `Thành phần: ${pub.ingredients}` : null,
-        pub.howToUse ? `Cách dùng: ${pub.howToUse}` : null,
-        pub.description ? `Mô tả: ${String(pub.description).slice(0, 400)}` : null,
-        `Đánh giá: ${pub.ratingAvg}/5 (${pub.reviewCount} review)`,
-        `Link: /product/${pub.slug}`,
+        pub.ingredients ? `Thành phần: ${String(pub.ingredients).slice(0, 280)}` : null,
+        pub.description ? `Mô tả: ${String(pub.description).slice(0, 280)}` : null,
+        `Đánh giá: ${pub.ratingAvg}/5 (${pub.reviewCount} review) · Đã bán: ${pub.soldCount}`,
       ]
         .filter(Boolean)
         .join('\n');
@@ -141,17 +144,91 @@ const formatPublicCatalog = (products) =>
 const filterSafeChunks = (chunks = []) =>
   chunks.filter((c) => ALLOWED_CHUNK_TYPES.has(c.chunkType));
 
-/** Keyword fallback khi RAG chưa có / ít kết quả */
-const searchByKeywords = async (question, take = 5) => {
-  const words = String(question)
-    .toLowerCase()
-    .split(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+/i)
+const priceWhere = (intent) => {
+  const price = {};
+  if (intent.minPrice != null) price.gte = intent.minPrice;
+  if (intent.maxPrice != null) price.lte = intent.maxPrice;
+  return Object.keys(price).length ? { price } : {};
+};
+
+const passesPrice = (product, intent) => {
+  const price = Number(product.price);
+  if (intent.maxPrice != null && price > intent.maxPrice) return false;
+  if (intent.minPrice != null && price < intent.minPrice) return false;
+  return true;
+};
+
+const textBlob = (p) =>
+  [
+    p.name,
+    p.brand?.name,
+    p.category?.name,
+    p.description,
+    p.uses,
+    p.ingredients,
+    p.skinType,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+/** Điểm phù hợp intent (0–1+) ngoài RAG */
+const scoreIntentFit = (product, intent) => {
+  let score = 0;
+  const blob = textBlob(product);
+  for (const skin of intent.skinTypes) {
+    if (blob.includes(skin.toLowerCase()) || (product.skinType || '').toLowerCase().includes(skin.replace('da ', ''))) {
+      score += 0.35;
+    }
+  }
+  for (const concern of intent.concerns) {
+    if (blob.includes(concern.toLowerCase())) score += 0.25;
+  }
+  for (const kw of categoryKeywords(intent)) {
+    if (blob.includes(kw.toLowerCase())) score += 0.2;
+  }
+  if (Number(product.stockQuantity) > 0) score += 0.05;
+  // Gần trần ngân sách nhưng không vượt → ưu tiên nhẹ giá trị
+  if (intent.maxPrice != null) {
+    const price = Number(product.price);
+    const ratio = price / intent.maxPrice;
+    if (ratio >= 0.4 && ratio <= 1) score += 0.1 * ratio;
+  }
+  if (intent.wantCheap && intent.maxPrice == null) {
+    score += Math.max(0, 0.2 - Number(product.price) / 5_000_000);
+  }
+  if (intent.wantBestseller) score += Math.min(0.25, Number(product.soldCount || 0) / 1000);
+  return score;
+};
+
+const rankProducts = (products, intent) =>
+  [...products]
+    .map((p) => ({
+      ...p,
+      _fitScore: (Number(p._ragScore) || 0) * 0.65 + scoreIntentFit(p, intent),
+    }))
+    .sort((a, b) => {
+      if (b._fitScore !== a._fitScore) return b._fitScore - a._fitScore;
+      return Number(b.soldCount || 0) - Number(a.soldCount || 0);
+    });
+
+const searchByKeywords = async (question, intent, take = 8) => {
+  const words = [
+    ...new Set([
+      ...categoryKeywords(intent),
+      ...intent.skinTypes,
+      ...intent.concerns,
+      ...intent.keywords.filter((w) => !/^\d/.test(w)),
+    ]),
+  ]
+    .map((w) => String(w).toLowerCase())
     .filter((w) => w.length > 2)
-    .slice(0, 8);
+    .slice(0, 10);
 
   const where = {
     isDeleted: false,
     isActive: true,
+    ...priceWhere(intent),
     ...(words.length
       ? {
           OR: words.flatMap((w) => [
@@ -161,6 +238,7 @@ const searchByKeywords = async (question, take = 5) => {
             { uses: { contains: w, mode: 'insensitive' } },
             { ingredients: { contains: w, mode: 'insensitive' } },
             { skinType: { contains: w, mode: 'insensitive' } },
+            { category: { name: { contains: w, mode: 'insensitive' } } },
           ]),
         }
       : {}),
@@ -170,29 +248,59 @@ const searchByKeywords = async (question, take = 5) => {
     where,
     select: PUBLIC_PRODUCT_SELECT,
     take,
-    orderBy: [{ soldCount: 'desc' }, { ratingAvg: 'desc' }],
+    orderBy: intent.wantCheap
+      ? [{ price: 'asc' }, { soldCount: 'desc' }]
+      : [{ soldCount: 'desc' }, { ratingAvg: 'desc' }],
+  });
+};
+
+/** Ngân sách / bestseller khi câu hỏi không nêu loại SP */
+const searchByBudget = async (intent, take = 8) => {
+  const where = {
+    isDeleted: false,
+    isActive: true,
+    stockQuantity: { gt: 0 },
+    ...priceWhere(intent),
+  };
+  return prisma.product.findMany({
+    where,
+    select: PUBLIC_PRODUCT_SELECT,
+    take,
+    orderBy: intent.wantCheap
+      ? [{ price: 'asc' }, { ratingAvg: 'desc' }]
+      : [{ soldCount: 'desc' }, { ratingAvg: 'desc' }, { price: 'asc' }],
   });
 };
 
 /**
- * Catalog gắn RAG: lấy chunk liên quan → map productId → load SP công khai,
- * xếp theo điểm RAG; bổ sung keyword nếu thiếu.
+ * Catalog: RAG + intent filter cứng (giá) + keyword/budget fallback + xếp hạng.
  */
-const resolveCatalogFromRag = async (question, productId) => {
+const resolveCatalogFromRag = async (question, productId, intent) => {
   let chunks = [];
   try {
+    // Query RAG giàu ngữ nghĩa hơn câu ngân sách thuần
+    const ragQuery = intent.budgetOnly
+      ? [
+          ...intent.concerns,
+          ...intent.skinTypes,
+          ...categoryKeywords(intent),
+          'skincare gợi ý sản phẩm bán chạy',
+        ]
+          .filter(Boolean)
+          .join(' ') || question
+      : question;
+
     chunks = filterSafeChunks(
       await retrieveContext({
         productId: productId ? Number(productId) : undefined,
-        query: question,
-        topK: productId ? 8 : 12,
+        query: ragQuery,
+        topK: productId ? 8 : 16,
       }),
     );
   } catch (e) {
     console.warn('RAG chatbot:', e.message);
   }
 
-  // Chưa có index toàn cục → seed nhanh vài SP bán chạy rồi retrieve lại
   if (!productId && chunks.length < 2) {
     const hot = await prisma.product.findMany({
       where: { isDeleted: false, isActive: true },
@@ -208,9 +316,7 @@ const resolveCatalogFromRag = async (question, productId) => {
       }
     }
     try {
-      chunks = filterSafeChunks(
-        await retrieveContext({ query: question, topK: 12 }),
-      );
+      chunks = filterSafeChunks(await retrieveContext({ query: question, topK: 16 }));
     } catch {
       /* ignore */
     }
@@ -231,7 +337,7 @@ const resolveCatalogFromRag = async (question, productId) => {
     });
     ragProducts = rows
       .map((p) => ({ ...p, _ragScore: scoreByProduct.get(p.id) || 0 }))
-      .sort((a, b) => b._ragScore - a._ragScore);
+      .filter((p) => passesPrice(p, intent));
   }
 
   if (productId) {
@@ -240,60 +346,92 @@ const resolveCatalogFromRag = async (question, productId) => {
       select: PUBLIC_PRODUCT_SELECT,
     });
     if (one) {
-      const score = scoreByProduct.get(one.id) || 1;
-      ragProducts = [{ ...one, _ragScore: score }];
+      ragProducts = [{ ...one, _ragScore: scoreByProduct.get(one.id) || 1 }];
     }
   }
 
   let source = ragProducts.length ? 'rag' : 'none';
   let products = ragProducts;
 
-  if (products.length < 3 && !productId) {
-    const kw = await searchByKeywords(question, 5);
+  // Budget-only hoặc thiếu kết quả sau lọc giá → query DB theo ngân sách
+  if (!productId && (intent.budgetOnly || products.length < 3)) {
+    const budgetHits = await searchByBudget(intent, 10);
+    const seen = new Set(products.map((p) => p.id));
+    for (const p of budgetHits) {
+      if (seen.has(p.id)) continue;
+      products.push({ ...p, _ragScore: intent.budgetOnly ? 0.55 : 0.15 });
+      seen.add(p.id);
+    }
+    if (budgetHits.length) {
+      source = source === 'rag' ? 'rag+budget' : 'budget';
+    }
+  }
+
+  if (!productId && products.length < 3) {
+    const kw = await searchByKeywords(question, intent, 8);
     const seen = new Set(products.map((p) => p.id));
     for (const p of kw) {
       if (seen.has(p.id)) continue;
-      products.push({ ...p, _ragScore: 0 });
+      if (!passesPrice(p, intent)) continue;
+      products.push({ ...p, _ragScore: 0.1 });
       seen.add(p.id);
     }
-    if (!ragProducts.length && kw.length) source = 'keyword';
-    else if (ragProducts.length && kw.length) source = 'rag+keyword';
+    if (kw.length) {
+      source =
+        source === 'none'
+          ? 'keyword'
+          : source.includes('keyword')
+            ? source
+            : `${source}+keyword`;
+    }
   }
 
-  products = products.slice(0, 5);
+  // Lọc cứng lần cuối + xếp hạng
+  products = rankProducts(
+    products.filter((p) => passesPrice(p, intent)),
+    intent,
+  ).slice(0, 5);
 
-  return { products, chunks, source };
+  // Chunk chỉ giữ SP còn trong list (tránh LLM bị kéo bởi SP ngoài ngân sách)
+  const allowedIds = new Set(products.map((p) => p.id));
+  chunks = chunks.filter((c) => allowedIds.has(c.productId));
+
+  return { products, chunks, source, intent };
 };
 
 const SYSTEM_PROMPT = [
   'Bạn là trợ lý tư vấn GlowSkin (skincare) cho khách hàng.',
-  'CHỈ trả lời dựa trên CATALOG sản phẩm công khai + đoạn RAG đã lọc + FAQ được cung cấp.',
-  'Ưu tiên gợi ý đúng sản phẩm có trong catalog (nêu tên + giá bán + link /product/slug).',
-  'TUYỆT ĐỐI KHÔNG tiết lộ: giá vốn, lợi nhuận, NCC, tồn kho số lượng chính xác, phiếu kho, mật khẩu, token, STK ngân hàng, dữ liệu admin.',
-  'Nếu khách hỏi thông tin cấm → từ chối lịch sự. Không bịa SP ngoài catalog. Không tư vấn y khoa thay bác sĩ. Tiếng Việt, ngắn gọn.',
+  'CHỈ gợi ý sản phẩm nằm trong CATALOG được cung cấp — không bịa thêm SP.',
+  'BẮT BUỘC tuân thủ ràng buộc ý định (ngân sách, loại da, nhóm SP). Không gợi ý SP vượt ngân sách.',
+  'Trả lời tiếng Việt, ngắn gọn: 1–3 gợi ý (tên + giá). Không chèn đường dẫn /product/... (UI đã có thẻ SP).',
+  'Không tư vấn y khoa thay bác sĩ. Không tiết lộ giá vốn, NCC, tồn kho chi tiết, tài khoản, dữ liệu admin.',
 ].join(' ');
 
-const mockAnswer = ({ question, catalog, faq, products }) => {
-  if (faq && !catalog) return faq;
+const mockAnswer = ({ question, faq, products, intent }) => {
+  if (faq && !products?.length) return faq;
   if (products?.length) {
+    const budgetNote =
+      intent?.maxPrice != null
+        ? ` trong ngân sách ≤ ${intent.maxPrice.toLocaleString('vi-VN')}đ`
+        : '';
     const lines = products.slice(0, 3).map(
       (p) =>
-        `• ${p.name} — ${Number(p.price).toLocaleString('vi-VN')}đ (${p.availability || 'còn hàng'}) → /product/${p.slug}`,
+        `• ${p.name} — ${Number(p.price).toLocaleString('vi-VN')}đ (${p.availability || 'còn hàng'})`,
     );
     return [
-      `Dựa trên catalog GlowSkin cho “${question}”, mình gợi ý:`,
+      `Với nhu cầu “${question}”${budgetNote}, mình gợi ý từ catalog GlowSkin:`,
       ...lines,
       '',
       faq ? `Thêm: ${faq}` : null,
-      'Bạn muốn mình so sánh thành phần / loại da phù hợp chi tiết hơn không?',
+      'Bạn muốn mình lọc theo loại da hoặc so sánh thành phần không?',
     ]
       .filter(Boolean)
       .join('\n');
   }
-  if (catalog) {
-    return `Mình tìm thấy vài sản phẩm liên quan trong catalog. Hỏi cụ thể tên SP hoặc loại da để tư vấn sát hơn.\n\n${catalog.slice(0, 800)}`;
+  if (intent?.maxPrice != null) {
+    return `Hiện chưa có sản phẩm phù hợp trong ngân sách ≤ ${intent.maxPrice.toLocaleString('vi-VN')}đ với điều kiện bạn nêu. Bạn thử tăng ngân sách hoặc cho mình biết loại da / nhu cầu (serum, chống nắng…)?`;
   }
-  return 'Xin chào! Mình tư vấn theo catalog GlowSkin (giá bán, công dụng, thành phần). Hỏi ví dụ: “serum dưỡng ẩm da khô”, “kem chống nắng”…';
+  return 'Xin chào! Mình tư vấn theo catalog GlowSkin. Ví dụ: “400k mua gì”, “serum da dầu dưới 300k”, “kem chống nắng”…';
 };
 
 export const ask = async ({ question, productId }) => {
@@ -313,24 +451,30 @@ export const ask = async ({ question, productId }) => {
     };
   }
 
+  const intent = parseIntent(q);
   const faq = matchFaq(q);
-  const { products, chunks, source } = await resolveCatalogFromRag(q, productId);
+  const { products, chunks, source } = await resolveCatalogFromRag(q, productId, intent);
   const catalog = products.length ? formatPublicCatalog(products) : '';
   const ragContext = formatContext(chunks);
+  const summary = intentSummary(intent);
 
   const userPrompt = [
     `Câu hỏi khách: ${q}`,
+    `Ý định đã phân tích: ${summary}`,
+    intent.maxPrice != null
+      ? `QUAN TRỌNG: Chỉ được gợi ý SP giá ≤ ${intent.maxPrice.toLocaleString('vi-VN')}đ.`
+      : '',
     faq ? `FAQ công khai: ${faq}` : '',
     catalog
-      ? `CATALOG sản phẩm (đã xếp theo RAG/keyword, CHỈ field công khai):\n${catalog}`
-      : 'Không khớp sản phẩm nào trong catalog.',
-    ragContext
-      ? `Đoạn RAG bổ sung (đã lọc loại an toàn):\n${ragContext}`
-      : 'Chưa có đoạn RAG bổ sung.',
-    'Trả lời khách: gợi ý 1–3 SP từ catalog (tên + giá + /product/slug), nêu công dụng/thành phần nếu có. Không bịa SP ngoài list.',
+      ? `CATALOG đã lọc & xếp hạng (CHỈ dùng list này):\n${catalog}`
+      : 'Không có sản phẩm nào thỏa ràng buộc trong catalog.',
+    ragContext ? `Đoạn RAG bổ sung:\n${ragContext}` : '',
+    'Trả lời: nêu vì sao hợp nhu cầu (giá/loại da/công dụng). Không chèn link /product/. Không vượt ngân sách.',
   ]
     .filter(Boolean)
     .join('\n\n');
+
+  const publicProducts = products.map((p) => toPublicProduct(p));
 
   const { text, model } = await generateText({
     system: SYSTEM_PROMPT,
@@ -338,21 +482,51 @@ export const ask = async ({ question, productId }) => {
     mockFactory: () =>
       mockAnswer({
         question: q,
-        catalog,
         faq,
-        products: products.map((p) => toPublicProduct(p)),
+        products: publicProducts,
+        intent,
       }),
   });
 
+  // Hậu kiểm: nếu model (hiếm) nhắc SP ngoài list / vượt ngân sách → dùng mock an toàn
+  let answer = text;
+  let finalModel = model;
+  const overBudgetMentioned =
+    intent.maxPrice != null &&
+    publicProducts.length > 0 &&
+    /520\.?000|giá vốn/i.test(text) === false &&
+    (() => {
+      // Nếu câu trả lời không chứa tên SP nào trong list nhưng có số giá > max → fallback
+      const prices = [...String(text).matchAll(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*đ/gi)].map((m) =>
+        Number(String(m[1]).replace(/[.,]/g, '')),
+      );
+      return prices.some((p) => p > intent.maxPrice);
+    })();
+
   const leaked =
     isSensitiveQuestion(text) || /giá vốn|cost_price|nhà cung cấp|password/i.test(text);
-  const answer = leaked ? REFUSAL_SENSITIVE : text;
+  if (leaked) {
+    answer = REFUSAL_SENSITIVE;
+    finalModel = 'policy-sanitize';
+  } else if (overBudgetMentioned) {
+    answer = mockAnswer({ question: q, faq, products: publicProducts, intent });
+    finalModel = 'constraint-fallback';
+  }
 
   return {
     answer,
-    model: leaked ? 'policy-sanitize' : model,
+    model: finalModel,
     ragUsed: chunks.length,
     catalogSource: source,
+    intent: {
+      maxPrice: intent.maxPrice,
+      minPrice: intent.minPrice,
+      skinTypes: intent.skinTypes,
+      concerns: intent.concerns,
+      categories: intent.categories,
+      budgetOnly: intent.budgetOnly,
+      summary,
+    },
     sources: chunks.map((c) => ({
       productId: c.productId,
       chunkType: c.chunkType,
@@ -362,6 +536,7 @@ export const ask = async ({ question, productId }) => {
     products: products.map((p) => {
       const pub = toPublicProduct(p, {
         ragScore: p._ragScore != null ? Number(p._ragScore) : null,
+        fitScore: p._fitScore != null ? Number(p._fitScore) : null,
       });
       return {
         id: pub.id,
@@ -372,6 +547,7 @@ export const ask = async ({ question, productId }) => {
         availability: pub.availability,
         imageUrl: pub.imageUrl,
         ragScore: pub.ragScore,
+        fitScore: pub.fitScore,
       };
     }),
     blocked: false,

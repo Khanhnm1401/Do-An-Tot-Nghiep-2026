@@ -1,0 +1,195 @@
+/**
+ * Trích xuất ý định tư vấn từ câu hỏi khách (rule-based, tiếng Việt).
+ * Dùng để lọc DB cứng (giá / loại da / danh mục) trước khi RAG + LLM.
+ */
+
+const CATEGORY_HINTS = [
+  {
+    key: 'sunscreen',
+    labels: ['kem chống nắng', 'chong nang', 'chống nắng', 'spf', 'sunscreen', 'uv'],
+    keywords: ['chống nắng', 'spf', 'uv', 'sunscreen'],
+  },
+  {
+    key: 'serum',
+    labels: ['serum', 'tinh chất'],
+    keywords: ['serum', 'tinh chất'],
+  },
+  {
+    key: 'cleanser',
+    labels: ['sữa rửa mặt', 'sua rua mat', 'rửa mặt', 'cleanser', 'làm sạch'],
+    keywords: ['rửa mặt', 'cleanser', 'làm sạch'],
+  },
+  {
+    key: 'moisturizer',
+    labels: ['kem dưỡng', 'dưỡng ẩm', 'moisturizer', 'kem duong'],
+    keywords: ['dưỡng ẩm', 'kem dưỡng', 'moisturizer'],
+  },
+  {
+    key: 'toner',
+    labels: ['toner', 'nước cân bằng', 'toner'],
+    keywords: ['toner', 'cân bằng'],
+  },
+  {
+    key: 'mask',
+    labels: ['mặt nạ', 'mat na', 'mask'],
+    keywords: ['mặt nạ', 'mask'],
+  },
+  {
+    key: 'exfoliant',
+    labels: ['tẩy da chết', 'aha', 'bha', 'exfoliant', 'peel'],
+    keywords: ['tẩy da chết', 'aha', 'bha', 'peel'],
+  },
+];
+
+const SKIN_HINTS = [
+  { key: 'da dầu', patterns: [/da\s*dầu/, /da\s*dau/, /oily/i] },
+  { key: 'da khô', patterns: [/da\s*khô/, /da\s*kho/, /dry\s*skin/i] },
+  { key: 'da hỗn hợp', patterns: [/da\s*hỗn\s*hợp/, /da\s*hon\s*hop/, /combination/i] },
+  { key: 'da nhạy cảm', patterns: [/nhạy\s*cảm/, /nhay\s*cam/, /sensitive/i] },
+  { key: 'da mụn', patterns: [/da\s*mụn/, /da\s*mun/, /acne/i] },
+];
+
+const CONCERN_HINTS = [
+  { key: 'mụn', patterns: [/mụn/, /mun\b/, /thâm\s*mụn/, /acne/i] },
+  { key: 'dưỡng ẩm', patterns: [/dưỡng\s*ẩm/, /duong\s*am/, /cấp\s*ẩm/, /hydrate/i] },
+  { key: 'sáng da', patterns: [/sáng\s*da/, /sang\s*da/, /dưỡng\s*trắng/, /brighten/i] },
+  { key: 'chống lão hóa', patterns: [/lão\s*hóa/, /lao\s*hoa/, /anti[-\s]?aging/i, /retinol/i] },
+  { key: 'se khít lỗ chân lông', patterns: [/lỗ\s*chân\s*lông/, /lo\s*chan\s*long/, /pore/i] },
+];
+
+/** Parse số tiền kiểu 400k, 1.2tr, 500.000, dưới 400 nghìn */
+export const parseMoneyAmount = (raw) => {
+  const s = String(raw || '')
+    .toLowerCase()
+    .replace(/,/g, '.')
+    .trim();
+  const m = s.match(
+    /(\d+(?:\.\d+)?)\s*(k|nghìn|ngàn|ngan|đồng|dong|vnd|tr|triệu|trieu)?/i,
+  );
+  if (!m) return null;
+  let n = Number(m[1]);
+  if (!Number.isFinite(n)) return null;
+  const unit = (m[2] || '').toLowerCase();
+  if (unit === 'k' || unit === 'nghìn' || unit === 'ngàn' || unit === 'ngan') n *= 1000;
+  else if (unit === 'tr' || unit === 'triệu' || unit === 'trieu') n *= 1_000_000;
+  else if (!unit) {
+    // "400" trong ngữ cảnh ngân sách thường là 400k; "400000" giữ nguyên
+    if (n > 0 && n < 1000) n *= 1000;
+  }
+  return Math.round(n);
+};
+
+export const parseIntent = (question = '') => {
+  const q = String(question).toLowerCase().normalize('NFC');
+  const intent = {
+    raw: question,
+    maxPrice: null,
+    minPrice: null,
+    skinTypes: [],
+    concerns: [],
+    categories: [],
+    keywords: [],
+    budgetOnly: false,
+    wantCheap: false,
+    wantBestseller: false,
+  };
+
+  // Khoảng giá: 200-300k / từ 200k đến 400k
+  const range =
+    q.match(
+      /(?:từ|tu)?\s*(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)\s*(?:-|–|đến|toi|tới|den)\s*(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)/i,
+    ) ||
+    q.match(
+      /(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)\s*(?:-|–)\s*(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)/i,
+    );
+  if (range) {
+    intent.minPrice = parseMoneyAmount(range[1]);
+    intent.maxPrice = parseMoneyAmount(range[2]);
+  } else {
+    const under = q.match(
+      /(?:dưới|duoi|<=|≤|tối\s*đa|toi\s*da|max|ngân\s*sách|ngan\s*sach|trong\s*khoảng|khoảng|khoang|tầm|tam|khoảng\s*dưới)?\s*(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu|đồng|vnd)?)/i,
+    );
+    const budgetAsk = /(?:mua|gợi\s*ý|goi\s*y|tư\s*vấn|tu\s*van|nên|nen|được\s*gì|duoc\s*gi|món\s*gì|mon\s*gi|sp\s*gì|sản\s*phẩm).{0,20}(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)/i.exec(
+      q,
+    );
+    const moneyFirst = /^(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)\b/.exec(q);
+    const picked = under || budgetAsk || moneyFirst;
+    if (picked) {
+      const amount = parseMoneyAmount(picked[1] || picked[0]);
+      if (amount) {
+        const isMin =
+          /(?:trên|tren|từ|tu|>=|≥|tối\s*thiểu|toi\s*thieu)/i.test(q) &&
+          !/(?:dưới|duoi|tối\s*đa|ngân\s*sách)/i.test(q);
+        if (isMin) intent.minPrice = amount;
+        else intent.maxPrice = amount;
+      }
+    }
+  }
+
+  if (intent.minPrice != null && intent.maxPrice != null && intent.minPrice > intent.maxPrice) {
+    [intent.minPrice, intent.maxPrice] = [intent.maxPrice, intent.minPrice];
+  }
+
+  for (const s of SKIN_HINTS) {
+    if (s.patterns.some((re) => re.test(q))) intent.skinTypes.push(s.key);
+  }
+  for (const c of CONCERN_HINTS) {
+    if (c.patterns.some((re) => re.test(q))) intent.concerns.push(c.key);
+  }
+  for (const cat of CATEGORY_HINTS) {
+    if (cat.labels.some((l) => q.includes(l))) intent.categories.push(cat.key);
+  }
+
+  intent.wantCheap = /rẻ|re\b|tiết\s*kiệm|tiet\s*kiem|giá\s*tốt|gia\s*tot/.test(q);
+  intent.wantBestseller = /bán\s*chạy|ban\s*chay|best\s*seller|hot|phổ\s*biến/.test(q);
+
+  intent.keywords = q
+    .split(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+/i)
+    .filter((w) => w.length > 2)
+    .filter(
+      (w) =>
+        !['mua', 'mon', 'món', 'gi', 'gì', 'nao', 'nào', 'cho', 'voi', 'với', 'cua', 'của'].includes(
+          w,
+        ),
+    )
+    .slice(0, 10);
+
+  const hasProductSignal =
+    intent.categories.length > 0 ||
+    intent.skinTypes.length > 0 ||
+    intent.concerns.length > 0 ||
+    intent.keywords.some((w) =>
+      ['serum', 'toner', 'kem', 'sua', 'sữa', 'mask', 'chong', 'chống', 'duong', 'dưỡng'].includes(
+        w,
+      ),
+    );
+  intent.budgetOnly = Boolean(
+    (intent.maxPrice || intent.minPrice) && !hasProductSignal,
+  );
+
+  return intent;
+};
+
+export const intentSummary = (intent) => {
+  const parts = [];
+  if (intent.maxPrice != null) {
+    parts.push(`ngân sách ≤ ${intent.maxPrice.toLocaleString('vi-VN')}đ`);
+  }
+  if (intent.minPrice != null) {
+    parts.push(`giá ≥ ${intent.minPrice.toLocaleString('vi-VN')}đ`);
+  }
+  if (intent.skinTypes.length) parts.push(`loại da: ${intent.skinTypes.join(', ')}`);
+  if (intent.concerns.length) parts.push(`quan tâm: ${intent.concerns.join(', ')}`);
+  if (intent.categories.length) parts.push(`nhóm: ${intent.categories.join(', ')}`);
+  return parts.join(' · ') || 'không ràng buộc rõ';
+};
+
+export const categoryKeywords = (intent) => {
+  const keys = new Set();
+  for (const c of CATEGORY_HINTS) {
+    if (intent.categories.includes(c.key)) c.keywords.forEach((k) => keys.add(k));
+  }
+  intent.concerns.forEach((k) => keys.add(k));
+  intent.skinTypes.forEach((k) => keys.add(k));
+  return [...keys];
+};
