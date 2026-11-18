@@ -17,6 +17,7 @@
     "pgvector:check": "node scripts/check-pgvector.mjs",
     "pgvector:test": "node scripts/test-pgvector.mjs",
     "images:localize": "node scripts/localize-product-images.mjs",
+    "images:localize-banners": "node scripts/localize-banner-images.mjs",
     "chatbot:test": "node scripts/test-chatbot-rag.mjs",
     "chatbot:eval": "node scripts/eval-chatbot-20.mjs"
   },

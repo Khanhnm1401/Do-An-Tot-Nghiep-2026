@@ -1,14 +1,44 @@
-import { Rate, Space, Switch, Table, Tag, Typography, message } from 'antd';
+import {
+  Input,
+  Rate,
+  Select,
+  Space,
+  Switch,
+  Table,
+  Tag,
+  Typography,
+  message,
+} from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import { adminReviewApi } from '../../../api/admin/review.api';
+import { adminProductApi } from '../../../api/product.api';
 import dayjs from 'dayjs';
 
 export default function AdminReviewsPage() {
   const qc = useQueryClient();
+  const [q, setQ] = useState('');
+  const [productId, setProductId] = useState();
+  const [rating, setRating] = useState();
+  const [hidden, setHidden] = useState();
+
+  const { data: products } = useQuery({
+    queryKey: ['admin-products-options'],
+    queryFn: async () => (await adminProductApi.list({ limit: 200 })).data.items,
+  });
 
   const { data, isLoading } = useQuery({
-    queryKey: ['admin-reviews'],
-    queryFn: async () => (await adminReviewApi.list({ limit: 100 })).data,
+    queryKey: ['admin-reviews', q, productId, rating, hidden],
+    queryFn: async () =>
+      (
+        await adminReviewApi.list({
+          limit: 100,
+          q: q || undefined,
+          productId: productId || undefined,
+          rating: rating || undefined,
+          hidden: hidden === undefined ? undefined : String(hidden),
+        })
+      ).data,
   });
 
   const toggle = useMutation({
@@ -23,6 +53,43 @@ export default function AdminReviewsPage() {
   return (
     <div>
       <Typography.Title level={3}>Đánh giá sản phẩm</Typography.Title>
+      <Space style={{ marginBottom: 16 }} wrap>
+        <Input.Search
+          placeholder="Từ khóa (nội dung / tên SP)"
+          allowClear
+          onSearch={setQ}
+          style={{ width: 260 }}
+        />
+        <Select
+          allowClear
+          showSearch
+          optionFilterProp="label"
+          placeholder="Sản phẩm"
+          style={{ width: 260 }}
+          value={productId}
+          onChange={setProductId}
+          options={(products || []).map((p) => ({ value: p.id, label: p.name }))}
+        />
+        <Select
+          allowClear
+          placeholder="Số sao"
+          style={{ width: 120 }}
+          value={rating}
+          onChange={setRating}
+          options={[5, 4, 3, 2, 1].map((n) => ({ value: n, label: `${n} sao` }))}
+        />
+        <Select
+          allowClear
+          placeholder="Hiển thị"
+          style={{ width: 140 }}
+          value={hidden}
+          onChange={setHidden}
+          options={[
+            { value: false, label: 'Đang hiện' },
+            { value: true, label: 'Đã ẩn' },
+          ]}
+        />
+      </Space>
       <Table
         rowKey="id"
         loading={isLoading}
@@ -64,13 +131,11 @@ export default function AdminReviewsPage() {
             title: 'Ẩn vi phạm',
             width: 110,
             render: (_, row) => (
-              <Space>
-                <Switch
-                  checked={!row.isHidden}
-                  loading={toggle.isPending}
-                  onChange={() => toggle.mutate(row.id)}
-                />
-              </Space>
+              <Switch
+                checked={!row.isHidden}
+                loading={toggle.isPending}
+                onChange={() => toggle.mutate(row.id)}
+              />
             ),
           },
         ]}

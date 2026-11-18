@@ -1,9 +1,21 @@
-import { Button, Col, Empty, Input, List, Row, Space, Typography, message } from 'antd';
-import { SendOutlined } from '@ant-design/icons';
+import {
+  Alert,
+  Button,
+  Col,
+  Empty,
+  Input,
+  List,
+  Row,
+  Space,
+  Tag,
+  Typography,
+  message,
+} from 'antd';
+import { SendOutlined, ReloadOutlined } from '@ant-design/icons';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { adminChatApi } from '../../../api/chat.api';
-import { getSocket } from '../../../lib/socket';
+import { getSocket, getSocketStatus } from '../../../lib/socket';
 import { colors } from '../../../theme/tokens';
 
 export default function AdminChatPage() {
@@ -11,7 +23,11 @@ export default function AdminChatPage() {
   const [activeId, setActiveId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState('');
+  const [sending, setSending] = useState(false);
+  const [socketInfo, setSocketInfo] = useState(() => getSocketStatus());
   const bottomRef = useRef(null);
+
+  const refreshSocketInfo = () => setSocketInfo(getSocketStatus());
 
   const { data: conversations = [], isLoading } = useQuery({
     queryKey: ['admin-chat-conversations'],
@@ -21,9 +37,10 @@ export default function AdminChatPage() {
 
   useEffect(() => {
     const s = getSocket();
+    refreshSocketInfo();
     if (!s) return undefined;
-    s.emit('chat:join', {});
 
+    const bump = () => refreshSocketInfo();
     const onUpdated = () => {
       qc.invalidateQueries({ queryKey: ['admin-chat-conversations'] });
     };
@@ -36,9 +53,16 @@ export default function AdminChatPage() {
       }
       onUpdated();
     };
+
+    s.on('connect', bump);
+    s.on('disconnect', bump);
+    s.on('connect_error', bump);
     s.on('chat:conversation-updated', onUpdated);
     s.on('chat:message', onMessage);
     return () => {
+      s.off('connect', bump);
+      s.off('disconnect', bump);
+      s.off('connect_error', bump);
       s.off('chat:conversation-updated', onUpdated);
       s.off('chat:message', onMessage);
     };
@@ -51,7 +75,7 @@ export default function AdminChatPage() {
   const selectConv = async (id) => {
     setActiveId(id);
     const s = getSocket();
-    s?.emit('chat:join', { conversationId: id });
+    if (s?.connected) s.emit('chat:join', { conversationId: id });
     try {
       const res = await adminChatApi.messages(id);
       setMessages(res.data.messages || []);
@@ -60,25 +84,120 @@ export default function AdminChatPage() {
     }
   };
 
-  const send = () => {
+  const sendViaRest = async (content) => {
+    const res = await adminChatApi.send({ conversationId: activeId, content });
+    const msg = res.data;
+    if (msg) {
+      setMessages((prev) => {
+        if (prev.some((m) => m.id === msg.id)) return prev;
+        return [...prev, msg];
+      });
+    }
+    setText('');
+    qc.invalidateQueries({ queryKey: ['admin-chat-conversations'] });
+    message.success('Đã gửi qua REST (socket chưa sẵn sàng)');
+  };
+
+  const send = async () => {
     const content = text.trim();
-    if (!content || !activeId) return;
+    if (!content || !activeId || sending) return;
+    setSending(true);
+    try {
+      const s = getSocket();
+      refreshSocketInfo();
+
+      if (!s) {
+        await sendViaRest(content);
+        return;
+      }
+
+      if (!s.connected) {
+        s.connect();
+        await new Promise((r) => setTimeout(r, 400));
+      }
+
+      if (!s.connected) {
+        await sendViaRest(content);
+        return;
+      }
+
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          reject(new Error('Socket timeout — thử REST'));
+        }, 4000);
+        s.emit('chat:send', { conversationId: activeId, content }, (ack) => {
+          clearTimeout(timer);
+          if (!ack?.ok) {
+            reject(new Error(ack?.message || 'Socket từ chối gửi'));
+            return;
+          }
+          setText('');
+          resolve();
+        });
+      });
+    } catch (e) {
+      try {
+        await sendViaRest(text.trim());
+      } catch (restErr) {
+        message.error(
+          `${e.message || 'Gửi thất bại'} · REST: ${restErr.message || 'lỗi'} · ${getSocketStatus().detail}`,
+        );
+      }
+    } finally {
+      setSending(false);
+      refreshSocketInfo();
+    }
+  };
+
+  const reconnect = () => {
     const s = getSocket();
-    s?.emit(
-      'chat:send',
-      { conversationId: activeId, content },
-      (ack) => {
-        if (!ack?.ok) message.error(ack?.message || 'Gửi thất bại');
-        else setText('');
-      },
-    );
+    if (!s) {
+      message.error('Chưa có token — đăng nhập lại admin');
+      refreshSocketInfo();
+      return;
+    }
+    s.disconnect();
+    s.connect();
+    message.info('Đang kết nối lại socket…');
+    setTimeout(refreshSocketInfo, 500);
   };
 
   const active = conversations.find((c) => c.id === activeId);
+  const statusColor =
+    socketInfo.state === 'connected'
+      ? 'green'
+      : socketInfo.state === 'no_token'
+        ? 'red'
+        : 'orange';
 
   return (
     <div>
-      <Typography.Title level={3}>Chat khách hàng (Realtime)</Typography.Title>
+      <Space style={{ width: '100%', justifyContent: 'space-between', marginBottom: 8 }} wrap>
+        <Typography.Title level={3} style={{ margin: 0 }}>
+          Chat khách hàng (Realtime)
+        </Typography.Title>
+        <Space wrap>
+          <Tag color={statusColor}>{socketInfo.detail}</Tag>
+          <Button size="small" icon={<ReloadOutlined />} onClick={reconnect}>
+            Kết nối lại
+          </Button>
+        </Space>
+      </Space>
+
+      {socketInfo.state !== 'connected' && (
+        <Alert
+          type={socketInfo.state === 'no_token' ? 'error' : 'warning'}
+          showIcon
+          style={{ marginBottom: 12 }}
+          message={
+            socketInfo.state === 'no_token'
+              ? 'Không có token — không gửi được realtime'
+              : 'Socket chưa sẵn sàng — gửi tin sẽ tự fallback REST'
+          }
+          description={socketInfo.detail}
+        />
+      )}
+
       <Row gutter={16} style={{ minHeight: 520 }}>
         <Col xs={24} md={8}>
           <div
@@ -171,8 +290,14 @@ export default function AdminChatPage() {
                     onChange={(e) => setText(e.target.value)}
                     onPressEnter={send}
                     placeholder="Trả lời khách..."
+                    disabled={sending}
                   />
-                  <Button type="primary" icon={<SendOutlined />} onClick={send}>
+                  <Button
+                    type="primary"
+                    icon={<SendOutlined />}
+                    onClick={send}
+                    loading={sending}
+                  >
                     Gửi
                   </Button>
                 </Space.Compact>

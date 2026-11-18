@@ -17,6 +17,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { bannerApi } from '../../../api/admin/banner.api';
 import { uploadApi } from '../../../api/admin/upload.api';
+import { onMediaError, resolveMediaUrl } from '../../../utils/mediaUrl';
 
 export default function BannersPage() {
   const [open, setOpen] = useState(false);
@@ -88,8 +89,9 @@ export default function BannersPage() {
             width: 160,
             render: (url) => (
               <img
-                src={url}
+                src={resolveMediaUrl(url)}
                 alt=""
+                onError={onMediaError}
                 style={{ width: 140, height: 56, objectFit: 'cover', borderRadius: 8 }}
               />
             ),

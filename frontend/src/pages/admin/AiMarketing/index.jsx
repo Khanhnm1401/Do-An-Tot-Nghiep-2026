@@ -398,14 +398,19 @@ export default function AiMarketingPage() {
           <Select
             showSearch
             optionFilterProp="label"
-            placeholder="Chọn sản phẩm"
+            placeholder="Chọn sản phẩm để bắt đầu"
             style={{ width: 360 }}
             options={productOptions}
             value={productId}
             onChange={onSelectProduct}
             allowClear
           />
-          <Button disabled={!productId} loading={reindex.isPending} onClick={() => reindex.mutate()}>
+          <Button
+            disabled={!productId}
+            loading={reindex.isPending}
+            onClick={() => reindex.mutate()}
+            title={!productId ? 'Chọn sản phẩm trước' : undefined}
+          >
             Đồng bộ RAG (reindex)
           </Button>
           <Button
@@ -413,11 +418,21 @@ export default function AiMarketingPage() {
             disabled={!productId}
             loading={analyze.isPending}
             onClick={() => analyze.mutate()}
+            title={!productId ? 'Chọn sản phẩm trước' : undefined}
           >
             AI phân tích sản phẩm
           </Button>
           {modeTag}
         </Space>
+        {!productId && (
+          <Alert
+            type="info"
+            showIcon
+            style={{ marginTop: 16 }}
+            message="Chọn sản phẩm ở ô bên trên để bật các nút RAG / phân tích / gợi ý voucher"
+            description="Trang không bị lỗi — các nút xám là vì chưa chọn SP. Có thể mở từ Sửa sản phẩm → AI Marketing."
+          />
+        )}
       </Card>
 
       <Tabs
@@ -794,7 +809,11 @@ export default function AiMarketingPage() {
                         cover={
                           <img
                             alt={b.title}
-                            src={b.imageUrl}
+                            src={b.imageUrl || '/placeholder-product.svg'}
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = '/placeholder-product.svg';
+                            }}
                             style={{ height: 140, objectFit: 'cover' }}
                           />
                         }

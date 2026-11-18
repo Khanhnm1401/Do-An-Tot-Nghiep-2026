@@ -1,18 +1,41 @@
-import { Input, Space, Switch, Table, Tag, Typography, message } from 'antd';
+import {
+  Button,
+  Drawer,
+  Input,
+  Space,
+  Switch,
+  Table,
+  Tag,
+  Typography,
+  message,
+} from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { customerApi } from '../../../api/admin/customer.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
+import {
+  ORDER_STATUS_COLOR,
+  ORDER_STATUS_LABEL,
+  displayPaymentStatus,
+} from '../../../constants/orderStatus';
 import dayjs from 'dayjs';
 
 export default function CustomersPage() {
   const [q, setQ] = useState('');
+  const [selected, setSelected] = useState(null);
   const qc = useQueryClient();
 
   const { data, isLoading } = useQuery({
     queryKey: ['admin-customers', q],
     queryFn: async () =>
       (await customerApi.list({ q: q || undefined, limit: 50 })).data,
+  });
+
+  const { data: orders = [], isLoading: loadingOrders } = useQuery({
+    queryKey: ['admin-customer-orders', selected?.id],
+    queryFn: async () => (await customerApi.orders(selected.id)).data,
+    enabled: Boolean(selected?.id),
   });
 
   const toggle = useMutation({
@@ -64,18 +87,78 @@ export default function CustomersPage() {
               v ? <Tag color="green">Hoạt động</Tag> : <Tag color="red">Đã khóa</Tag>,
           },
           {
-            title: 'Khóa',
-            width: 90,
+            title: '',
+            width: 200,
             render: (_, row) => (
-              <Switch
-                checked={row.isActive}
-                loading={toggle.isPending}
-                onChange={() => toggle.mutate(row.id)}
-              />
+              <Space>
+                <Button size="small" onClick={() => setSelected(row)}>
+                  Xem đơn
+                </Button>
+                <Switch
+                  checked={row.isActive}
+                  loading={toggle.isPending}
+                  onChange={() => toggle.mutate(row.id)}
+                />
+              </Space>
             ),
           },
         ]}
       />
+
+      <Drawer
+        title={
+          selected
+            ? `Đơn của ${selected.fullName || selected.email}`
+            : 'Đơn hàng khách'
+        }
+        width={720}
+        open={Boolean(selected)}
+        onClose={() => setSelected(null)}
+        destroyOnClose
+      >
+        <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>
+          {selected?.email}
+          {selected?.phone ? ` · ${selected.phone}` : ''}
+        </Typography.Paragraph>
+        <Table
+          rowKey="id"
+          size="small"
+          loading={loadingOrders}
+          dataSource={orders}
+          locale={{ emptyText: 'Khách chưa có đơn' }}
+          pagination={{ pageSize: 10 }}
+          columns={[
+            {
+              title: 'Mã',
+              dataIndex: 'code',
+              render: (code, row) => (
+                <Link to={`/admin/orders/${row.id}`}>{code}</Link>
+              ),
+            },
+            {
+              title: 'Trạng thái',
+              dataIndex: 'status',
+              render: (v) => (
+                <Tag color={ORDER_STATUS_COLOR[v]}>{ORDER_STATUS_LABEL[v]}</Tag>
+              ),
+            },
+            {
+              title: 'Thanh toán',
+              render: (_, row) => displayPaymentStatus(row),
+            },
+            {
+              title: 'Tổng',
+              dataIndex: 'total',
+              render: (v) => formatCurrency(Number(v)),
+            },
+            {
+              title: 'Ngày',
+              dataIndex: 'createdAt',
+              render: (v) => dayjs(v).format('DD/MM/YYYY HH:mm'),
+            },
+          ]}
+        />
+      </Drawer>
     </div>
   );
 }
