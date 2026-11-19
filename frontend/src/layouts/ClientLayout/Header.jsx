@@ -23,7 +23,6 @@ import {
   DownOutlined,
   HistoryOutlined,
   ShopOutlined,
-  WalletOutlined,
   UnorderedListOutlined,
 } from '@ant-design/icons';
 import { Link, useNavigate } from 'react-router-dom';
@@ -320,9 +319,6 @@ export default function Header() {
                       </button>
                       <button type="button" role="menuitem" onClick={() => goAccount('/account/purchases')}>
                         <HistoryOutlined /> Lịch sử mua hàng
-                      </button>
-                      <button type="button" role="menuitem" onClick={() => goAccount('/account/purchases')}>
-                        <WalletOutlined /> Số tiền & sản phẩm đã mua
                       </button>
                       <button type="button" role="menuitem" onClick={() => goAccount('/account/profile')}>
                         <UserOutlined /> Hồ sơ tài khoản

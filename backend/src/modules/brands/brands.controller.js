@@ -1,6 +1,12 @@
 import * as service from './brands.service.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 
+/** Public storefront — ẩn brand không còn SP đang bán */
+export const listPublic = asyncHandler(async (_req, res) => {
+  res.json({ success: true, data: await service.list({ onlyWithProducts: true }) });
+});
+
+/** Admin — giữ đủ brand kể cả 0 SP */
 export const list = asyncHandler(async (_req, res) => {
   res.json({ success: true, data: await service.list() });
 });

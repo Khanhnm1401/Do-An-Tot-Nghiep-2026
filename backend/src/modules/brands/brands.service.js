@@ -1,7 +1,7 @@
 import { prisma } from '../../config/prisma.js';
 import { ApiError } from '../../utils/ApiError.js';
 
-export const list = async () => {
+export const list = async ({ onlyWithProducts = false } = {}) => {
   const brands = await prisma.brand.findMany({
     orderBy: { name: 'asc' },
     include: {
@@ -12,12 +12,16 @@ export const list = async () => {
       },
     },
   });
-  return brands.map((b) => ({
+  const mapped = brands.map((b) => ({
     id: b.id,
     name: b.name,
     logoUrl: b.logoUrl,
     productCount: b._count.products,
   }));
+  if (onlyWithProducts) {
+    return mapped.filter((b) => b.productCount > 0);
+  }
+  return mapped;
 };
 
 export const getById = async (id) => {

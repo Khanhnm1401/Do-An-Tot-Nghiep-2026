@@ -71,7 +71,14 @@ const orderInclude = {
   user: { select: { id: true, fullName: true, email: true, phone: true } },
 };
 
-export const createOrder = async (userId, payload) => {
+export const createOrder = async (userId, payload, user = null) => {
+  if (user?.role === 'admin') {
+    throw new ApiError(
+      403,
+      'Tài khoản quản trị không được đặt hàng trên storefront. Dùng tài khoản khách để demo.',
+    );
+  }
+
   const cartItems = await prisma.cartItem.findMany({
     where: { userId },
     include: {
@@ -336,18 +343,31 @@ export const confirmPayment = async (adminId, id, note) => {
     throw new ApiError(400, 'Đơn đã được thanh toán');
   }
 
+  const shouldConfirm = order.status === 'pending';
+  const nextStatus = shouldConfirm ? 'confirmed' : order.status;
+
   const updated = await prisma.$transaction(async (tx) => {
     const result = await tx.order.update({
       where: { id },
-      data: { paymentStatus: 'paid', paidAt: new Date() },
+      data: {
+        paymentStatus: 'paid',
+        paidAt: new Date(),
+        ...(shouldConfirm
+          ? { status: 'confirmed', confirmedAt: new Date() }
+          : {}),
+      },
       include: orderInclude,
     });
     await addHistory(tx, {
       orderId: id,
       fromStatus: order.status,
-      toStatus: order.status,
+      toStatus: nextStatus,
       changedBy: adminId || null,
-      note: note || 'Admin xác nhận đã nhận tiền chuyển khoản',
+      note:
+        note ||
+        (shouldConfirm
+          ? 'Xác nhận đã nhận tiền CK → đơn chuyển sang Đã xác nhận'
+          : 'Admin xác nhận đã nhận tiền chuyển khoản'),
     });
     return result;
   });

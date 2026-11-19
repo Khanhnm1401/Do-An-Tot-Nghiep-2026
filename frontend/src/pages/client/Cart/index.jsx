@@ -104,7 +104,8 @@ export default function CartPage() {
       )}
       {user?.role === 'admin' && (
         <Typography.Paragraph type="warning">
-          Bạn đang đăng nhập admin. Nên dùng tài khoản khách để demo đặt hàng.
+          Tài khoản quản trị không được đặt hàng trên storefront. Đăng xuất và dùng customer@shop.com /
+          123456 để demo khách.
         </Typography.Paragraph>
       )}
       <Table
@@ -120,7 +121,7 @@ export default function CartPage() {
           type="primary"
           size="large"
           block
-          disabled={overStock}
+          disabled={overStock || user?.role === 'admin'}
           style={{ maxWidth: 320, marginLeft: 'auto' }}
           onClick={() => {
             if (!user) {
@@ -129,7 +130,8 @@ export default function CartPage() {
               return;
             }
             if (user.role === 'admin') {
-              message.warning('Admin không nên đặt hàng trên storefront — dùng customer@shop.com');
+              message.error('Admin không được đặt hàng trên storefront');
+              return;
             }
             navigate('/checkout');
           }}

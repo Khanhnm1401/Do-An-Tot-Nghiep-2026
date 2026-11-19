@@ -2,7 +2,7 @@ import * as service from './orders.service.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 
 export const create = asyncHandler(async (req, res) => {
-  const data = await service.createOrder(req.user.id, req.body);
+  const data = await service.createOrder(req.user.id, req.body, req.user);
   res.status(201).json({ success: true, data });
 });
 
