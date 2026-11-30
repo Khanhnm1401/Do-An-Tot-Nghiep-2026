@@ -1,0 +1,1986 @@
+pages: 74\n\n===== PAGE 1 =====\n 
+ 
+ 
+  
+  
+  
+  
+      
+ 
+ 
+ 
+HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG  
+KHOA CÔNG NGHỆ THÔNG TIN 
+--------------------------------------         
+ 
+ 
+ 
+ 
+ 
+ 
+ĐỒ ÁN 
+TỐT NGHIỆP ĐẠI HỌC 
+ 
+ĐỀ TÀI:  
+ỨNG DỤNG AI XÂY DỰNG KẾ HOẠCH MARKETING  
+CHO DOANH NGHIỆP 
+ 
+Giảng viên hướng dẫn: TS. Nguyễn Quang Hưng 
+Sinh viên thực hiện: Nguyễn Văn Hùng – B21DCCN417 
+Hoàng Xuân Đức – B21DCCN033 
+Phạm Thành Thái – B21DCCN662 
+Khóa: 2021 - 2026 
+Hệ: Đại học chính quy 
+   
+ 
+ 
+ 
+ 
+Hà Nội – 2025\n\n===== PAGE 2 =====\nĐồ án tốt nghiệp Đại học Lời cảm ơn 
+Nguyễn Văn Hùng – B21DCCN417  i 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+LỜI CẢM ƠN 
+Đầu tiên, chúng em xin gửi lời cảm ơn đến các thầy, cô trong Học viện Công nghệ 
+Bưu chính Viễn thông nói chung và các thầy , cô trong khoa Công nghệ thông tin nói 
+riêng. Cảm ơn các thầy , cô đã dạy cho  chúng em rất nhiều kiến thức và kinh nghiệm 
+trong suốt những năm đại học, giúp chúng em có được cơ sở lý thuyết vững vàng và tạo 
+một môi trường học tập chuyên nghiệp để chúng em có thể phát triển bản thân và vững 
+bước trên con đường phát triển sự nghiệp.  
+Chúng em xin gửi lời cảm ơn chân thành đến thầy Nguyễn Quang Hưng đã tận 
+tình hướng dẫn, dẫn dắt cũng như tạo điều kiện giúp em hoàn thành đồ án này,  chúng 
+em xin chúc thầy và gia đình thật nhiều sức khỏe và thành công. Cuối cùng, chúng em 
+xin chân thành cảm ơn gia đình và bạn bè, đã luôn tạo điều kiện, quan tâm, giúp đỡ, 
+động viên chúng em trong suốt quá trình học tập và hoàn thành khóa luận tốt nghiệp.  
+  \n\n===== PAGE 3 =====\nĐồ án tốt nghiệp Đại học Lời cam đoan 
+Nguyễn Văn Hùng – B21DCCN417  ii 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+LỜI CAM ĐOAN 
+Chúng em xin cam đoan những khảo sát, nghiên cứu là do nhóm chúng em thực 
+hiên và tìm hiểu dưới sự hướng dẫn của TS. Nguyễn Quang Hưng. Tất cả bài báo, tài 
+liêu, công cụ, mã nguồn của các tác giả khác được sử dụng trong đồ án đều được trích 
+dẫn tường minh về nguồn và nhóm tác giả trong phần danh sách tài liệu tham khảo. 
+ 
+        Hà Nội,... ngày... tháng 12 năm 2025 
+ 
+Sinh viên thực hiện                  Sinh viên thực hiện   Sinh viên thực hiện 
+ 
+ 
+ 
+Nguyễn Văn Hùng                   Phạm Thành Thái   Hoàng Xuân Đức  \n\n===== PAGE 4 =====\nĐồ án tốt nghiệp Đại học Nhận xét đồ án tốt nghiệp của giảng viên phản biện 
+Nguyễn Văn Hùng – B21DCCN417  iii 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+NHẬN XÉT ĐỒ ÁN TỐT NGHIỆP CỦA GIẢNG VIÊN PHẢN BIỆN 
+ 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+Điểm: .................................. (bằng chữ………………………………………………) 
+Đồng ý/ Không đồng ý cho sinh viên bảo vệ trước hội đồng chấm tốt nghiệp. 
+          Hà Nội,...ngày... tháng.12 năm 2025 
+CÁN BỘ, GIẢNG VIÊN PHẢN BIỆN 
+(ký, họ tên)  \n\n===== PAGE 5 =====\nĐồ án tốt nghiệp Đại học Nhận xét đồ án tốt nghiệp của giảng viên hướng dẫn 
+Nguyễn Văn Hùng – B21DCCN417  iv 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+NHẬN XÉT ĐỒ ÁN TỐT NGHIỆP CỦA GIẢNG VIÊN HƯỚNG DẪN 
+ 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+………………………………………………………………………………………… 
+Điểm: .................................. (bằng chữ………………………………………………) 
+Đồng ý/ Không đồng ý cho sinh viên bảo vệ trước hội đồng chấm tốt nghiệp. 
+          Hà Nội,...ngày... tháng 12 năm 2025 
+CÁN BỘ, GIẢNG VIÊN HƯỚNG DẪN 
+(ký, họ tên)  \n\n===== PAGE 6 =====\nĐồ án tốt nghiệp Đại học Mục lục 
+Nguyễn Văn Hùng – B21DCCN417  v 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+MỤC LỤC 
+ 
+LỜI CẢM ƠN .................................................................................................................. i 
+LỜI CAM ĐOAN ........................................................................................................... ii 
+NHẬN XÉT ĐỒ ÁN TỐT NGHIỆP CỦA GIẢNG VIÊN PHẢN BIỆN .................... iii 
+NHẬN XÉT ĐỒ ÁN TỐT NGHIỆP CỦA GIẢNG VIÊN HƯỚNG DẪN ................. iv 
+MỤC LỤC ....................................................................................................................... v 
+DANH MỤC THUẬT NGỮ VÀ VIẾT TẮT ............................................................. viii 
+DANH MỤC HÌNH ẢNH ............................................................................................... x 
+DANH MỤC BẢNG BIỂU .......................................................................................... xii 
+LỜI MỞ ĐẦU ................................................................................................................. 1 
+Chương 1: TỔNG QUAN VỀ ĐỀ TÀI ........................................................................... 2 
+1.1. Thực trạng hoạt động marketing của BEPSACHVIET ........................................ 2 
+1.1. Thực trạng hoạt động marketing của doanh nghiệp BEPSACHVIET ................. 2 
+1.1.1. Các kênh marketing hiện tại .......................................................................... 2 
+1.1.2. Giao diện và chức năng tổng quan của website ............................................ 3 
+1.2. Các hạn chế trong hoạt động marketing hiện tại .................................................. 3 
+1.3. Đặt vấn đề nghiên cứu .......................................................................................... 4 
+1.4. Vai trò của trí tuệ nhân tạo trong giải quyết bài toán marketing .......................... 4 
+1.5. Định hướng giải quyết bài toán trong đề tài ......................................................... 4 
+1.6. Mục tiêu và phạm vi của đề tài ............................................................................. 5 
+1.6.1. Mục tiêu nghiên cứu ...................................................................................... 5 
+1.6.2. Phạm vi nghiên cứu ....................................................................................... 5 
+1.7. Kết luận chương ................................................................................................... 5 
+Chương 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ ..................................................... 6 
+2.1. Java Spring Boot ................................................................................................... 6 
+2.1.1. Cơ chế bảo mật với Spring Security và JWT ................................................ 6 
+2.1.2. Spring Data JPA trong xử lý dữ liệu và ánh xạ ORM ................................... 7 
+2.2. Kiến Trúc Microservices Đa Ngôn Ngữ & AI ..................................................... 8 
+2.2.1. Mô hình Python Microservice kết hợp Spring Boot ..................................... 9 \n\n===== PAGE 7 =====\nĐồ án tốt nghiệp Đại học Mục lục 
+Nguyễn Văn Hùng – B21DCCN417  vi 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+2.2.2. Triển khai kỹ thuật Retrieval-Augmented Generation (RAG) .................... 10 
+2.2.3. Structured Data với Pydantic & FastAPI .................................................... 13 
+2.2.4. Cơ chế Vòng lặp phản hồi trong Marketing AI ........................................... 13 
+2.3. Chiến Lược Quản Lý & Lưu Trữ Dữ Liệu ......................................................... 14 
+2.3.1. MySQL ........................................................................................................ 14 
+2.3.2. Amazon S3 .................................................................................................. 15 
+2.4. Kiến Trúc Frontend ............................................................................................ 16 
+2.4.1. Modern Build Tool: Vite & Native ES Modules ........................................ 16 
+2.4.2. Component-Based Architecture & Responsive Design .............................. 17 
+2.4.3. SEO & Bảo Mật Nội Dung .......................................................................... 17 
+2.5. Công Nghệ Giao Tiếp & Thông Báo .................................................................. 18 
+2.5.1. Giao Thức WebSocket và Cơ Chế Bắt Tay (Handshake) ........................... 18 
+2.5.2. Giao Thức STOMP (Simple Text Oriented Messaging Protocol) .............. 19 
+2.5.3. Thư Viện SockJS: Cơ Chế Fallback ............................................................ 19 
+2.5.4. Công Nghệ: JavaMailSender & Thymeleaf Template ................................ 20 
+2.5.5. Tối Ưu Hiệu Năng Với Cơ Chế Bất Đồng Bộ ............................................ 21 
+2.6. Tích Hợp Thanh Toán Điện Tử: Cổng Thanh Toán MoMo [17] ....................... 21 
+2.6.1. Mô Hình Hoạt Động Của Cổng MoMo ....................................................... 22 
+2.6.2. Luồng Xử Lý IPN ........................................................................................ 23 
+2.7. Kết luận chương ................................................................................................. 23 
+Chương 3: PHÂN TÍCH YÊU CẦU VÀ THIẾT KẾ HỆ THỐNG .............................. 24 
+3.1. Phân tích bài toán marketing .............................................................................. 24 
+3.2. Các tác nhân (Actors) và chức năng tổng quát trong bài toán marketing .......... 24 
+3.2.1. Xác định các tác nhân trong bài toán marketing ......................................... 24 
+3.2.2. Chức năng tổng quát trong bài toán marketing ........................................... 25 
+3.3. Đặc tả yêu cầu chức năng ................................................................................... 26 
+3.3.1. Kịch bản tổng quát – Quản lý người dùng .................................................. 26 
+3.3.2. Kịch bản tổng quát – Quản lý danh mục ..................................................... 26 
+3.3.3. Kịch bản tổng quát – Quản lý sản phẩm ..................................................... 27 
+3.3.4. Kịch bản tổng quát – Quản lý giỏ hàng, thanh toán và đơn hàng ............... 27 
+3.3.5. Kịch bản tổng quát – Quản lý bài viết ......................................................... 27 \n\n===== PAGE 8 =====\nĐồ án tốt nghiệp Đại học Mục lục 
+Nguyễn Văn Hùng – B21DCCN417  vii 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+3.3.6. Kịch bản tổng quát – Chăm sóc khách hàng ............................................... 27 
+3.3.7. Kịch bản tổng quát – Dashboard ................................................................. 27 
+3.3.8. Tạo kế hoạch Marketing bằng AI ................................................................ 27 
+3.3.9. Tạo bài đăng quảng cáo bằng AI ................................................................. 28 
+3.3.10. Đăng bài quảng cáo tự động theo nội dung đã tạo .................................... 29 
+3.3.11. Quản lý danh sách kế hoạch & bài đăng ................................................... 30 
+3.4. Thiết kế hệ thống ................................................................................................ 31 
+3.4.1. Sơ đồ Use Case tổng thể .............................................................................. 31 
+3.4.2. Biểu đồ Use Case chi tiết............................................................................. 34 
+3.4.3. Sơ đồ tuần tự (Sequence Diagram).............................................................. 38 
+3.4.4. Thiết kế cơ sở dữ liệu .................................................................................. 43 
+3.5. Kết luận chương 3 .............................................................................................. 45 
+Chương 4: CÀI ĐẶT VÀ TRIỂN KHAI ...................................................................... 47 
+4.1. Môi trường phát triển và công cụ sử dụng ......................................................... 47 
+4.2. Cài đặt hệ thống .................................................................................................. 47 
+4.2.1. Cài đặt Backend ........................................................................................... 47 
+4.2.2. Cài đặt Frontend .......................................................................................... 48 
+4.2.3. Cài đặt dịch vụ AI (AI Service) ................................................................... 48 
+4.3. Giao diện người dùng demo ............................................................................... 48 
+4.3.1. Giao diện người dùng (User) ....................................................................... 48 
+4.3.2. Giao diện quản trị (Admin) ......................................................................... 52 
+4.4. Triển khai và kiểm thử hệ thống ......................................................................... 56 
+4.5. Kết luận chương 4 .............................................................................................. 57 
+KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN .................................................................... 58 
+TÀI LIỆU THAM KHẢO ............................................................................................. 60 
+ 
+ 
+  \n\n===== PAGE 9 =====\nĐồ án tốt nghiệp Đại học Danh mục thuật ngữ viết tắt 
+Nguyễn Văn Hùng – B21DCCN417  viii 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+DANH MỤC THUẬT NGỮ VÀ VIẾT TẮT 
+ 
+Từ viết tắt Từ đầy đủ 
+SME Small and Medium-sized Enterprises 
+RAG  Retrieval-Augmented Generation 
+ACID Atomicity, Consistency, Isolation, Durability 
+AIO AIO – All-In-One Payment Solution 
+ATVSTP An toàn vệ sinh thực phẩm 
+BI Business Intelligence 
+COD Cash On Delivery 
+CTR Click-Through Rate 
+DX Developer Experience 
+FAISS  Facebook AI Similarity Search 
+HMR Hot Module Replacement 
+HMAC Hash-based Message Authentication Code (HMAC-SHA256) 
+IPN Instant Payment Notification 
+JWT JSON Web Token 
+LLM Large Language Model 
+ORM Object-Relational Mapping 
+S3 Simple Storage Service 
+SEO Search Engine Optimization 
+SPA Single Page Application 
+STOMP Simple Text Oriented Messaging Protocol 
+UUID Universally Unique Identifier 
+WTP Willingness To Pay 
+XSS Cross-Site Scripting 
+AI Artificial Intelligence 
+API Application Programming Interface \n\n===== PAGE 10 =====\nĐồ án tốt nghiệp Đại học Danh mục thuật ngữ viết tắt 
+Nguyễn Văn Hùng – B21DCCN417  ix 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+REST Representational State Transfer 
+HTTP Hypertext Transfer Protocol 
+DB Database 
+MVC Model–View–Controller 
+  \n\n===== PAGE 11 =====\nĐồ án tốt nghiệp Đại học Danh mục hình ảnh 
+Nguyễn Văn Hùng – B21DCCN417  x 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+DANH MỤC HÌNH ẢNH 
+Hình 1.1: Giao diện website bepsachviet.com ................................................................ 2 
+Hình 2.1: Kiến trúc Spring Boot theo mô hình Controller–Service–Repository ............ 6 
+Hình 2.2: Cơ chế bảo mật JWT ....................................................................................... 6 
+Hình 2.3: Kiến trúc Microservice giữa Backend và AI Service ...................................... 9 
+Hình 2.4: Mô hình RAG trong hệ thống........................................................................ 10 
+Hình 2.5: Dữ liệu thu thập cho huấn luyện AI .............................................................. 12 
+Hình 2.6: Hệ quản trị MySQL ....................................................................................... 14 
+Hình 2.7: Công cụ Vite và thư viện React ..................................................................... 16 
+Hình 2.8: Luồng giao tiếp thời gian thực bằng WebSocket .......................................... 18 
+Hình 2.9: Quy trình thanh toán MoMo theo mô hình Redirect và IPN ......................... 22 
+Hình 3.1: Sơ đồ usecase tổng thể .................................................................................. 31 
+Hình 3.2: Sơ đồ usecase đăng nhập và phân quyền ...................................................... 34 
+Hình 3.3: Sơ đồ usecase quản lý sản phẩm và danh mục .............................................. 34 
+Hình 3.4: Sơ đồ usecase mua hàng và thanh toán ......................................................... 35 
+Hình 3.5: Sơ đồ usecase quản lý đơn hàng .................................................................... 35 
+Hình 3.6: Sơ đồ usecase quản lý marketing AI ............................................................. 36 
+Hình 3.7: Sơ đồ usecase chat và hỗ trợ khách hàng ...................................................... 36 
+Hình 3.8: Sơ đồ usecase quản lý người dùng ................................................................ 37 
+Hình 3.9: Sơ đồ usecase quản lý bài viết ....................................................................... 37 
+Hình 3.10: Sơ đồ tuần tự đăng nhập hệ thống ............................................................... 38 
+Hình 3.12:. Sơ đồ tuần tự quản lý người dùng .............................................................. 39 
+Hình 3.13: Sơ đồ tuần tự quản lý sản phẩm .................................................................. 39 
+Hình 3.14: Sơ đồ tuần tự quản lý đơn hàng ................................................................... 40 
+Hình 3.15: Sơ đồ tuần tự quản lý bài viết ...................................................................... 41 
+Hình 3.16: Sơ đồ tuần tự quản lý kế hoạch marketing .................................................. 41 
+Hình 3.17: Sơ đồ tuần tự chăm sóc khách hàng ............................................................ 42 
+Hình 3.18: Sơ đồ tuần tự mua hàng và thanh toán ........................................................ 43 
+Hình 3.19: Sơ đồ cơ sở dữ liệu hệ thống ....................................................................... 45 
+Hình 4.1: Giao diện trang chủ hệ thống ........................................................................ 49 
+Hình 4.2: Giao diện danh sách sản phẩm ...................................................................... 49 
+Hình 4.3: Giao diện chi tiết sản phẩm ........................................................................... 49 
+Hình 4.4: Giao diện giỏ hàng ........................................................................................ 50 \n\n===== PAGE 12 =====\nĐồ án tốt nghiệp Đại học Danh mục hình ảnh 
+Nguyễn Văn Hùng – B21DCCN417  xi 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Hình 4.5: Giao diện thanh toán ...................................................................................... 50 
+Hình 4.6: Giao diện theo dõi đơn hàng ......................................................................... 51 
+Hình 4.7: Giao diện chat hỗ trợ khách hàng .................................................................. 51 
+Hình 4.8: Giao diện Dashboard ..................................................................................... 52 
+Hình 4.9: Giao diện quản lý bài viết.............................................................................. 52 
+Hình 4.10: Giao diện quản lý danh mục ........................................................................ 53 
+Hình 4.11: Giao diện quản lý sản phẩm ........................................................................ 53 
+Hình 4.12: Giao diện quản lý đơn hàng......................................................................... 54 
+Hình 4.13: Giao diện quản lý người dùng ..................................................................... 54 
+Hình 4.14: Giao diện quản lý Marketing AI ................................................................. 55 
+Hình 4.15: Giao diện quản lý bài viết marketing AI ..................................................... 55 
+Hình 4.16: Bài đăng sử dụng content AI ....................................................................... 56 
+Hình 4.17: Giao diện hỗ trợ khách hàng ....................................................................... 56 
+  \n\n===== PAGE 13 =====\nĐồ án tốt nghiệp Đại học Danh mục bảng biểu 
+Nguyễn Văn Hùng – B21DCCN417  xii 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+DANH MỤC BẢNG BIỂU 
+Bảng 2.1: So sánh giữa hai giao thức Websocket và SockJS ........................................ 19 
+Bảng 3.1: Kịch bản tạo kế hoạch Marketing bằng AI ................................................... 28 
+Bảng 3.2: Kịch bản tạo bài đăng quảng cáo bằng AI .................................................... 29 
+Bảng 3.3: Kịch bản đăng bài quảng cáo tự động ........................................................... 30 
+Bảng 3.4: Kịch bản quản lý danh sách kế hoạch & bài đăng ........................................ 31 
+Bảng 4.1: Môi trường và công cụ phát triển hệ thống ................................................... 47 \n\n===== PAGE 14 =====\nĐồ án tốt nghiệp Đại học Lời mở đầu 
+Nguyễn Văn Hùng – B21DCCN417  1 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+LỜI MỞ ĐẦU 
+Trong bối cảnh chuyển đổi số đang diễn ra mạnh mẽ tại Việt Nam, thương mại 
+điện tử đã và đang trở thành một trong những động lực quan trọng thúc đẩy sự phát 
+triển của nền kinh tế. Đặc biệt, đối với lĩnh vực kinh doanh thực phẩm – nhóm hàng 
+hóa thiết yếu gắn liền trực tiếp với sức khỏe người tiêu dùng – yêu cầu về tính minh 
+bạch, tốc độ phục vụ và khả năng tương tác ngày càng được đặt lên hàng đầu. 
+Song song với sự phát triển của thương mại điện tử, trí tuệ nhân tạo Artificial 
+Intelligence (AI) đang dần được ứng dụng sâu rộng trong nhiều lĩnh vực, trong đó có 
+marketing và chăm sóc khách hàng. Các công nghệ AI hiện đại không chỉ hỗ trợ tự 
+động hóa quy trình mà còn giúp doanh nghiệp khai thác hiệu quả dữ liệu, từ đó đưa ra 
+các quyết định kinh doanh chính xác và kịp thời hơn. 
+Xuất phát từ thực tiễn đó, nhóm thực hiện đồ án lựa chọn nghiên cứu và xây 
+dựng một hệ thống thương mại điện tử thực nghiệm kết hợp ứng dụng AI trong việc hỗ 
+trợ xây dựng kế hoạch marketing cho doanh nghiệp. Hệ thống được triển khai với định 
+hướng giải quyết các bài toán thực tế trong vận hành, giao tiếp khách hàng và tiếp thị, 
+thông qua đề tài: 
+“Ứng dụng AI xây dựng kế hoạch marketing cho doanh nghiệp”, với sản phẩm minh 
+họa là nền tảng thương mại điện tử Bếp Sạch Việt. 
+Nội dung đồ án được tổ chức thành 4 chương, cụ thể như sau: 
+Chương 1: Tổng quan về đề tài 
+Chương 2: Cơ sở lý thuyết và công nghệ 
+Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Chương 4: Cài đặt và triển khai 
+  \n\n===== PAGE 15 =====\nĐồ án tốt nghiệp Đại học Chương 1: Tổng quan về đề tài 
+Nguyễn Văn Hùng – B21DCCN417  2 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+CHƯƠNG 1: TỔNG QUAN VỀ ĐỀ TÀI 
+Trong bối cảnh chuyển đổi số đang diễn ra mạnh mẽ, marketing không còn chỉ là 
+hoạt động quảng bá đơn thuần mà đã trở thành một yếu tố mang tính chiến lược, quyết 
+định trực tiếp đến khả năng cạnh tranh và phát triển bền vững của doanh nghiệp. Đối 
+với các doanh nghiệp vừa và nhỏ (SME), marketing đóng vai trò đặc biệt quan trọng do 
+hạn chế về nguồn lực, nhân sự và ngân sách. 
+Chương 1 tập trung khảo sát thực trạng hoạt động marketing của doanh nghiệp 
+minh họa BEPSACHVIET, từ đó chỉ ra các hạn chế trong cách tiếp cận marketing hiện 
+tại. Trên cơ sở phân tích đó, chương đặt ra bài toán nghiên cứu và đề xuất hướng giải 
+quyết bằng việc ứng dụng trí tuệ nhân tạo (AI), làm nền tảng cho các chương tiếp theo 
+đi sâu vào cơ sở lý thuyết, thiết kế và triển khai hệ thống. 
+1.1. Thực trạng hoạt động marketing của BEPSACHVIET 
+ 
+Hình 1.1: Giao diện website bepsachviet.com 
+1.1. Thực trạng hoạt động marketing của doanh nghiệp BEPSACHVIET 
+BEPSACHVIET là doanh nghiệp hoạt động trong lĩnh vực cung cấp và phân 
+phối nông sản sạch, đặc sản vùng miền, hướng tới nhóm khách hàng quan tâm đến 
+chất lượng sản phẩm, an toàn thực phẩm và giá trị truyền thống của ẩm thực Việt 
+Nam. Trong thời gian qua, doanh nghiệp đã từng bước xây dựng hình ảnh thương hiệu 
+thông qua chất lượng sản phẩm, nguồn gốc xuất xứ rõ ràng và dịch vụ chăm sóc khách 
+hàng. 
+1.1.1. Các kênh marketing hiện tại 
+Hoạt động marketing của BEPSACHVIET hiện nay chủ yếu được triển khai thông qua 
+các kênh số như: 
+• Website thương mại điện tử của doanh nghiệp 
+• Các nền tảng mạng xã hội 
+\n\n===== PAGE 16 =====\nĐồ án tốt nghiệp Đại học Chương 1: Tổng quan về đề tài 
+Nguyễn Văn Hùng – B21DCCN417  3 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+• Hoạt động chăm sóc khách hàng sau bán hàng 
+Nội dung marketing tập trung vào giới thiệu sản phẩm, quảng bá các combo đặc sản, 
+thông tin ưu đãi và cung cấp thông tin liên hệ cho khách hàng. Các hoạt động này giúp 
+doanh nghiệp duy trì sự hiện diện trực tuyến và tiếp cận khách hàng tiềm năng. 
+1.1.2. Giao diện và chức năng tổng quan của website 
+Website BEPSACHVIET được thiết kế theo mô hình website thương mại điện tử 
+truyền thống, bao gồm: 
+• Khu vực đầu trang hiển thị logo, thông tin liên hệ, thanh tìm kiếm và giỏ hàng; 
+• Thanh điều hướng với các mục chính như Trang chủ, Sản phẩm, Tin tức, Giới 
+thiệu, Tuyển đại lý và Liên hệ; 
+• Khu vực nội dung trung tâm trình bày banner quảng bá, danh mục sản phẩm, các 
+chứng nhận chất lượng và danh sách sản phẩm theo nhóm; 
+• Khu vực chân trang cung cấp thông tin liên hệ chi tiết và kết nối mạng xã hội. 
+Về phần chức năng, website hiện tại chỉ có các chức năng cơ bản sau: 
+• Hiển thị danh sách sản phẩm 
+• Tìm kiếm, xem chi tiết từng sản phẩm 
+• Phân loại sản phẩm theo danh mục 
+• Đọc tin tức, khuyến mãi 
+• Xem thông tin liên hệ 
+• Đăng ký trở thành đại lý 
+• Đặt hàng nhưng chưa có thông báo trả về đã thành công chưa 
+Tuy nhiên, các chức năng này chủ yếu phục vụ mục tiêu hiển thị và bán hàng, chưa hỗ 
+trợ trực tiếp cho việc xây dựng và quản lý kế hoạch marketing một cách có hệ thống. 
+1.2. Các hạn chế trong hoạt động marketing hiện tại 
+Từ việc khảo sát thực trạng, có thể nhận thấy một số hạn chế cốt lõi trong hoạt động 
+marketing của BEPSACHVIET: 
+• Thứ nhất, hoạt động marketing hiện tại chủ yếu dựa trên kinh nghiệm cá nhân và 
+cảm tính của người quản lý, thiếu sự hỗ trợ từ các công cụ phân tích dữ liệu. 
+Doanh nghiệp chưa khai thác hiệu quả các dữ liệu sẵn có như hành vi mua sắm, 
+lịch sử đơn hàng hay mức độ tương tác của khách hàng. 
+• Thứ hai, nội dung marketing còn mang tính đại trà, chưa được cá nhân hóa theo 
+từng nhóm khách hàng. Điều này làm giảm hiệu quả truyền thông và tỷ lệ chuyển 
+đổi trong bối cảnh hành vi tiêu dùng ngày càng đa dạng. 
+• Thứ ba, quá trình lập kế hoạch marketing chưa có tính liên tục và dài hạn. Các 
+hoạt động marketing thường mang tính ngắn hạn, phản ứng theo tình huống, gây 
+khó khăn trong việc đo lường hiệu quả và điều chỉnh chiến lược kịp thời. \n\n===== PAGE 17 =====\nĐồ án tốt nghiệp Đại học Chương 1: Tổng quan về đề tài 
+Nguyễn Văn Hùng – B21DCCN417  4 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Những hạn chế trên cho thấy doanh nghiệp đang thiếu một công cụ hỗ trợ marketing 
+mang tính hệ thống, có khả năng phân tích dữ liệu và hỗ trợ ra quyết định. 
+1.3. Đặt vấn đề nghiên cứu 
+Từ các phân tích về thực trạng và hạn chế, có thể đặt ra bài toán nghiên cứu như 
+sau: Làm thế nào để hỗ trợ doanh nghiệp vừa và nhỏ xây dựng kế hoạch marketing một 
+cách khoa học, hiệu quả và phù hợp với nguồn lực hiện có? 
+Trong bối cảnh dữ liệu khách hàng ngày càng nhiều và yêu cầu cá nhân hóa ngày 
+càng cao, việc tiếp tục triển khai marketing theo phương pháp thủ công không còn đáp 
+ứng được yêu cầu thực tiễn. Doanh nghiệp cần một giải pháp có khả năng: 
+• Khai thác và phân tích dữ liệu marketing 
+• Hỗ trợ xây dựng kế hoạch marketing có định hướng 
+• Giảm sự phụ thuộc vào kinh nghiệm cá nhân 
+1.4. Vai trò của trí tuệ nhân tạo trong giải quyết bài toán marketing 
+Trí tuệ nhân tạo (AI) mở ra khả năng giải quyết hiệu quả bài toán marketing thông 
+qua việc tự động hóa và hỗ trợ ra quyết định. AI có thể đóng vai trò như một trợ lý 
+marketing thông minh, hỗ trợ doanh nghiệp trong các khâu: 
+• Phân tích dữ liệu khách hàng và hành vi tiêu dùng 
+• Dự đoán xu hướng và nhu cầu thị trường 
+• Hỗ trợ xây dựng và cá nhân hóa nội dung marketing 
+Việc ứng dụng AI giúp doanh nghiệp chuyển từ marketing cảm tính sang marketing 
+dựa trên dữ liệu, phù hợp với xu hướng chuyển đổi số hiện nay. Theo Davenport và cộng 
+sự [1], trí tuệ nhân tạo đang từng bước thay đổi cách doanh nghiệp xây dựng và triển 
+khai chiến lược marketing, trong đó AI không chỉ hỗ trợ tự động hóa mà còn tham gia 
+vào quá trình phân tích dữ liệu và ra quyết định marketing. 
+1.5. Định hướng giải quyết bài toán trong đề tài 
+Xuất phát từ bài toán nghiên cứu đã đặt ra, đề tài lựa chọn hướng tiếp cận ứng dụng AI 
+vào quy trình xây dựng kế hoạch marketing cho doanh nghiệp. Thay vì chỉ tập trung vào 
+việc xây dựng một website bán hàng, hệ thống được định hướng như một nền tảng hỗ 
+trợ marketing thông minh, trong đó AI tham gia trực tiếp vào quá trình: 
+• Đề xuất kế hoạch marketing theo thời gian 
+• Sinh nội dung marketing dựa trên dữ liệu thực tế của doanh nghiệp 
+• Hỗ trợ đánh giá và cải tiến chiến lược marketing 
+Nền tảng thương mại điện tử BEPSACHVIET được sử dụng như một môi trường minh 
+họa để đánh giá tính khả thi và hiệu quả của giải pháp đề xuất. \n\n===== PAGE 18 =====\nĐồ án tốt nghiệp Đại học Chương 1: Tổng quan về đề tài 
+Nguyễn Văn Hùng – B21DCCN417  5 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+1.6. Mục tiêu và phạm vi của đề tài 
+1.6.1. Mục tiêu nghiên cứu 
+Mục tiêu tổng quát của đề tài là xây dựng một hệ thống ứng dụng AI hỗ trợ doanh nghiệp 
+vừa và nhỏ trong việc xây dựng kế hoạch marketing một cách khoa học và hiệu quả. 
+Các mục tiêu cụ thể bao gồm: 
+• Phân tích bài toán marketing trong doanh nghiệp 
+• Đề xuất mô hình ứng dụng AI trong xây dựng kế hoạch marketing 
+• Thiết kế và triển khai hệ thống minh họa 
+• Đánh giá khả năng ứng dụng của giải pháp trong thực tế 
+1.6.2. Phạm vi nghiên cứu 
+Đề tài tập trung vào việc ứng dụng AI trong hỗ trợ xây dựng kế hoạch và nội dung 
+marketing, không đi sâu vào nghiên cứu các thuật toán AI nền tảng mà khai thác các mô 
+hình và công nghệ hiện có nhằm minh họa khả năng ứng dụng trong doanh nghiệp. 
+1.7. Kết luận chương 
+Chương 1 đã khảo sát thực trạng hoạt động marketing của doanh nghiệp 
+BEPSACHVIET, từ đó chỉ ra những hạn chế trong cách tiếp cận marketing truyền 
+thống của các doanh nghiệp vừa và nhỏ. Trên cơ sở đó, chương đã đặt ra bài toán 
+nghiên cứu về việc ứng dụng trí tuệ nhân tạo nhằm hỗ trợ doanh nghiệp xây dựng kế 
+hoạch marketing một cách có hệ thống và hiệu quả hơn. 
+Những nội dung trình bày trong chương này là nền tảng cho các chương tiếp 
+theo, trong đó Chương 2 sẽ tập trung làm rõ cơ sở lý thuyết và công nghệ được lựa 
+chọn để hiện thực hóa giải pháp ứng dụng AI trong marketing doanh nghiệp.  \n\n===== PAGE 19 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  6 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ 
+Chương 2 tập trung trình bày các cơ sở lý thuyết và công nghệ được sử dụng trong 
+đồ án. Chương này cung cấp nền tảng kiến thức cần thiết làm cơ sở cho việc phân tích 
+yêu cầu và thiết kế hệ thống ở các chương sau. 
+2.1. Java Spring Boot 
+ 
+Hình 2.1: Kiến trúc Spring Boot theo mô hình Controller–Service–Repository 
+Spring Boot [2] là một framework phát triển ứng dụng Java được thiết kế nhằm 
+đơn giản hóa quá trình xây dựng các hệ thống backend hiện đại. Khác với mô hình cấu 
+hình phức tạp của Spring truyền thống, Spring Boot cho phép khởi tạo nhanh ứng dụng 
+với cấu hình mặc định, giúp lập trình viên tập trung vào việc phát triển logic nghiệp vụ. 
+Trong đồ án này, Spring Boot được lựa chọn làm nền tảng backend cho hệ thống 
+Bếp Sạch Việt nhờ các ưu điểm như khả năng mở rộng tốt, hệ sinh thái thư viện phong 
+phú và khả năng tích hợp linh hoạt với các dịch vụ bên ngoài như cổng thanh toán, hệ 
+thống AI và dịch vụ lưu trữ đám mây. 
+2.1.1. Cơ chế bảo mật với Spring Security và JWT 
+ 
+Hình 2.2: Cơ chế bảo mật JWT 
+\n\n===== PAGE 20 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  7 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Bảo mật là yếu tố sống còn đối với bất kỳ hệ thống nào có tích hợp thanh toán điện 
+tử. Spring Security hoạt động dựa trên mô hình Servlet Filter Chain  [3], một kiến trúc 
+lớp (layered architecture) cho phép kiểm soát luồng dữ liệu ngay từ khi yêu cầu HTTP 
+chạm tới máy chủ.    
+Khác với các cơ chế bảo mật truyền thống thường được nhúng trực tiếp vào 
+Business Logic, Spring Security tách biệt hoàn toàn logic bảo mật ra khỏi logic nghiệp 
+vụ thông qua chuỗi các bộ lọc (Filters).  
+Trong hệ thống Bếp Sạch Việt, Spring Security được cấu hình theo mô hình 
+Stateless Authentication sử dụng JSON Web Token (JWT) [4]. Luồng xác thực JWT 
+như sau: 
+• Người dùng đăng nhập tại /api/v1.0/login, Spring Security xác thực và tạo 
+access token cùng refresh token. 
+• Access token (ngắn hạn) được lưu trong bộ nhớ trình duyệt, refresh token (dài 
+hạn) được lưu trong cookie HttpOnly, Secure, SameSite. 
+• Mỗi request tới tài nguyên bảo vệ, client gửi access token qua header 
+Authorization. 
+• JwtAuthFilter xác thực token, tạo Authentication và lưu vào SecurityContext để 
+phục vụ phân quyền. 
+• Khi access token hết hạn, client gọi endpoint /refresh, backend dùng refresh 
+token để cấp access token mới. 
+• Mô hình hybrid này tăng bảo mật: giảm rủi ro XSS với access token và bảo vệ 
+refresh token khỏi XSS/CSRF. 
+Trong phạm vi đồ án, cơ chế xác thực JWT được áp dụng để đảm bảo an toàn cho 
+các chức năng nghiệp vụ quan trọng như quản lý người dùng, đơn hàng và kế hoạch 
+marketing, đồng thời đáp ứng yêu cầu mở rộng hệ thống trong tương lai. 
+2.1.2. Spring Data JPA trong xử lý dữ liệu và ánh xạ ORM 
+Trong hệ thống, Spring Data JPA được sử dụng làm tầng truy cập dữ liệu (Data 
+Access Layer) để xử lý các thao tác với cơ sở dữ liệu quan hệ MySQL. Công nghệ này 
+dựa trên chuẩn Java Persistence API (JPA), cung cấp cơ chế ánh xạ đối tượng – quan hệ 
+(Object–Relational Mapping – ORM), cho phép ánh xạ các lớp Java (Entity) với các 
+bảng trong cơ sở dữ liệu [5]. 
+Thông qua ORM, lập trình viên có thể thao tác với dữ liệu dưới dạng đối tượng 
+Java, thay vì phải viết và quản lý các câu lệnh SQL thủ công. Điều này giúp rút ngắn 
+thời gian phát triển, đồng thời giảm độ phức tạp trong việc xử lý dữ liệu. 
+ 
+ 
+ \n\n===== PAGE 21 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  8 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Lợi ích của việc áp dụng Spring Data JPA 
+- Giảm lỗi cú pháp SQL: Các thao tác CRUD (Create, Read, Update, Delete) được 
+trừu tượng hóa thông qua các interface Repository, hạn chế tối đa việc viết SQL 
+trực tiếp, từ đó giảm nguy cơ sai cú pháp hoặc lỗi logic trong truy vấn. 
+- Tăng tính bảo trì và mở rộng mã nguồn:  Cấu trúc code tuân theo mô hình phân 
+tầng rõ ràng (Controller – Service – Repository). Khi thay đổi logic nghiệp vụ hoặc 
+cấu trúc dữ liệu, lập trình viên có thể chỉnh sửa ở mức Entity hoặc Repository mà 
+không ảnh hưởng đến các tầng còn lại. 
+- Hạn chế rủi ro bảo mật: Spring Data JPA sử dụng cơ chế Prepared Statement 
+ngầm định, giúp giảm thiểu nguy cơ các cuộc tấn công SQL Injection, vốn thường 
+xảy ra khi xây dựng câu lệnh SQL động thủ công. 
+- Tăng tính nhất quán dữ liệu:  JPA hỗ trợ quản lý transaction, quan hệ giữa các 
+thực thể (One -to-Many, Many -to-One, Many -to-Many), từ đó đảm bảo dữ liệu 
+được cập nhật một cách đồng bộ và nhất quán. 
+Ánh xạ thực thể trong đồ án 
+Trong đồ án, các thực thể nghiệp vụ chính như User, Product, Order, OrderItem 
+được định nghĩa dưới dạng các lớp Entity và ánh xạ trực tiếp với các bảng tương ứng 
+trong cơ sở dữ liệu MySQL thông qua các annotation như @Entity, @Table, @Id, 
+@OneToMany, @ManyToOne. 
+Việc ánh xạ này giúp: 
+- Thể hiện rõ mối quan hệ giữa các đối tượng nghiệp vụ trong hệ thống. 
+- Đảm bảo tính toàn vẹn tham chiếu (Referential Integrity) thông qua các khóa 
+ngoại. 
+- Giúp dữ liệu trong hệ thống phản ánh chính xác logic nghiệp vụ thực tế, ví dụ: 
+một người dùng có thể có nhiều đơn hàng, một đơn hàng bao gồm nhiều sản phẩm. 
+Trong đồ án này, Spring Data JPA giúp nhóm tập trung vào việc xây dựng logic nghiệp 
+vụ marketing và thương mại điện tử, thay vì xử lý chi tiết các câu lệnh SQL thủ công, 
+qua đó rút ngắn thời gian phát triển hệ thống. 
+2.2. Kiến Trúc Microservices Đa Ngôn Ngữ & AI 
+Cách tiếp cận này giúp giảm độ phức tạp của hệ thống, cho phép mỗi dịch vụ tập 
+trung xử lý đúng vai trò của mình (dịch vụ nghiệp vụ và dịch vụ AI). Nhờ việc tách biệt, 
+hệ thống dễ mở rộng, bảo trì và nâng cấp mô hình AI mà không ảnh hưởng trực tiếp đến 
+phần lõi ứng dụng. Đồng thời, việc giao tiếp qua RESTful API giúp hệ thống linh hoạt 
+trong triển khai, có thể phân tán trên nhiều máy chủ hoặc thay thế công nghệ AI trong 
+tương lai một cách thuận lợi. Trong đồ án, kiến trúc microservices được sử dụng nhằm 
+tách biệt rõ ràng giữa xử lý nghiệp vụ và xử lý AI, giúp hệ thống linh hoạt hơn khi mở 
+rộng các chức năng marketing thông minh. \n\n===== PAGE 22 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  9 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+2.2.1. Mô hình Python Microservice kết hợp Spring Boot 
+ 
+Hình 2.3: Kiến trúc Microservice giữa Backend và AI Service 
+Trong hệ thống, các chức năng liên quan đến trí tuệ nhân tạo và xử lý dữ liệu nâng 
+cao được tách thành một AI Service độc lập, xây dựng bằng Python sử dụng framework 
+FastAPI [6]. Thay vì tích hợp trực tiếp các tác vụ học máy vào hệ thống Spring Boot, 
+kiến trúc microservice được lựa chọn nhằm đảm bảo tính tối ưu về hiệu năng, khả năng 
+mở rộng và độ ổn định tổng thể. 
+A. Lý do lựa chọn Python cho AI Service 
+Mặc dù Java là ngôn ngữ mạnh và ổn định cho các hệ thống backend, nhưng trong 
+lĩnh vực Machine Learning và xử lý dữ liệu, Python có lợi thế vượt trội nhờ hệ sinh thái 
+thư viện phong phú và được tối ưu sâu về mặt hiệu năng. 
+Cụ thể, Python cung cấp các thư viện nền tảng như: 
+- NumPy: tối ưu cho tính toán số học và xử lý vector, sử dụng các thư viện C/C++ 
+bên dưới. 
+- Pandas: hỗ trợ tiền xử lý dữ liệu, làm sạch và biến đổi dữ liệu hiệu quả. 
+- FAISS: thư viện tìm kiếm vector có hiệu năng cao, đặc biệt phù hợp cho các bài 
+toán similarity search và retrieval. 
+Trong khi đó, việc triển khai các thuật toán tương đương trong Java thường phức 
+tạp hơn, khó tối ưu và thiếu sự hỗ trợ mạnh mẽ từ cộng đồng nghiên cứu. Do đó, việc 
+tách AI Service sang Python giúp tận dụng tối đa lợi thế công nghệ sẵn có, đồng thời 
+giảm chi phí phát triển. 
+B. Kiến trúc Microservice và giao thức giao tiếp 
+Trong mô hình này: 
+- Spring Boot đóng vai trò là Service chính (Core Backend), chịu trách nhiệm xử 
+lý nghiệp vụ, xác thực người dùng và quản lý dữ liệu. 
+- FastAPI (Python) hoạt động như một AI Microservice, đảm nhiệm các tác vụ tính 
+toán phức tạp liên quan đến AI. 
+\n\n===== PAGE 23 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  10 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Hai service giao tiếp với nhau thông qua giao thức HTTP/REST, sử dụng dữ liệu 
+định dạng JSON. Cụ thể, Spring Boot gửi request chứa thông tin đầu vào (ví dụ: tên 
+hoặc mô tả sản phẩm) sang AI Service. Sau khi xử lý, FastAPI trả về kết quả đã được 
+chuẩn hóa dưới dạng JSON để Spring Boot tiếp tục xử lý hoặc hiển thị cho người dùng. 
+Cách tiếp cận này mang lại các ưu điểm: 
+- Tách biệt rõ ràng trách nhiệm giữa logic nghiệp vụ và logic AI. 
+- Giảm mức độ phụ thuộc giữa các thành phần, hạn chế ảnh hưởng lan truyền khi 
+một service gặp lỗi. 
+- Cho phép AI Service mở rộng độc lập (scale riêng) khi khối lượng tính toán tăng cao. 
+C. Đảm bảo tính ổn định và khả năng chịu lỗi 
+Một lợi ích quan trọng của kiến trúc microservice là khả năng cô lập lỗi (Fault 
+Isolation). Trong trường hợp AI Service gặp sự cố (ví dụ mô hình tiêu tốn nhiều tài 
+nguyên, lỗi runtime hoặc timeout), hệ thống Spring Boot vẫn duy trì hoạt động bình 
+thường và có thể xử lý các nghiệp vụ cốt lõi khác. 
+Ngoài ra, việc tách riêng AI Service cho phép: 
+- Giới hạn tài nguyên (CPU, RAM) cho service AI. 
+- Dễ dàng giám sát, restart hoặc nâng cấp mô hình AI mà không cần dừng toàn bộ 
+hệ thống. 
+- Thay thế hoặc cải tiến thuật toán AI trong tương lai mà không ảnh hưởng đến 
+kiến trúc tổng thể. 
+Trong hệ thống Bếp Sạch Việt của đồ án, việc tách AI Service sang Python giúp nhóm 
+dễ dàng thử nghiệm và cải tiến các chức năng AI mà không ảnh hưởng trực tiếp đến 
+backend nghiệp vụ viết bằng Java. 
+2.2.2. Triển khai kỹ thuật Retrieval-Augmented Generation (RAG) 
+ 
+ 
+Hình 2.4: Mô hình RAG trong hệ thống 
+\n\n===== PAGE 24 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  11 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+A. Hạn chế của mô hình ngôn ngữ lớn khi áp dụng độc lập 
+Các mô hình ngôn ngữ lớn – LLM như GPT hay Gemini có khả năng sinh văn bản 
+tự nhiên và sáng tạo. Tuy nhiên, khi áp dụng trực tiếp vào các bài toán thực tế của doanh 
+nghiệp, LLM tồn tại một số hạn chế đáng kể. 
+Thứ nhất, LLM chỉ có kiến thức tổng quát được huấn luyện từ dữ liệu công khai 
+và không nắm được thông tin nội bộ của từng doanh nghiệp như danh mục sản phẩm, 
+giá bán hay chính sách khuyến mãi cụ thể. Thứ hai, mô hình có thể tạo ra các nội dung 
+nghe có vẻ hợp lý nhưng không chính xác về mặt dữ liệu, hiện tượng này thường được 
+gọi là hallucination. Trong bối cảnh thương mại điện tử, đặc biệt là marketing, việc AI 
+cung cấp thông tin sai lệch có thể gây ảnh hưởng trực tiếp đến uy tín của doanh nghiệp. 
+Do đó, để khai thác hiệu quả sức mạnh của LLM mà vẫn đảm bảo độ chính xác, 
+cần có một cơ chế kết hợp giữa khả năng sinh ngôn ngữ và dữ liệu thực tế của hệ thống. 
+B. Nguyên lý của Retrieval-Augmented Generation (RAG) 
+Retrieval-Augmented Generation (RAG) [7] là kỹ thuật kết hợp giữa hai giai đoạn 
+chính: truy xuất dữ liệu (Retrieval) và sinh nội dung (Generation). Thay vì để LLM trả 
+lời dựa hoàn toàn vào kiến thức sẵn có, RAG cho phép mô hình sinh nội dung dựa trên 
+ngữ cảnh được trích xuất trực tiếp từ dữ liệu riêng của hệ thống. 
+Về mặt nguyên lý, RAG hoạt động theo quy trình: 
+- Truy xuất các thông tin liên quan nhất từ kho dữ liệu nội bộ 
+- Xây dựng ngữ cảnh dựa trên dữ liệu đã truy xuất 
+- Sử dụng LLM để sinh nội dung dựa trên ngữ cảnh đó 
+Cách tiếp cận này giúp AI vừa giữ được tính sáng tạo trong diễn đạt, vừa đảm bảo nội 
+dung sinh ra bám sát dữ liệu thực tế. 
+C. Biểu diễn dữ liệu bằng Vector Embedding 
+Để thực hiện bước truy xuất dữ liệu hiệu quả, hệ thống cần chuyển đổi dữ liệu văn 
+bản sang dạng số học mà máy tính có thể xử lý. Quá trình này được thực hiện thông qua 
+vector embedding. 
+Trong hệ thống Bếp Sạch Việt, các thông tin như tên sản phẩm, mô tả, thành phần 
+và đặc điểm nổi bật được chuyển đổi thành các vector nhiều chiều bằng mô hình 
+embedding. Các vector này phản ánh ngữ nghĩa của dữ liệu thay vì chỉ dựa trên so khớp 
+từ khóa thuần túy. 
+Nhờ biểu diễn dữ liệu dưới dạng vector, hệ thống có thể thực hiện tìm kiếm ngữ 
+nghĩa (semantic search), cho phép truy xuất các sản phẩm liên quan ngay cả khi nội 
+dung truy vấn không trùng khớp hoàn toàn về mặt từ vựng. 
+D. Lưu trữ và truy xuất dữ liệu với Vector Database 
+Các vector embedding sau khi được tạo ra sẽ được lưu trữ trong cơ sở dữ liệu \n\n===== PAGE 25 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  12 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+vector. Trong đồ án này, thư viện FAISS  [8] được sử dụng để phục vụ cho việc lưu trữ 
+và tìm kiếm vector. 
+FAISS cho phép thực hiện các phép đo độ tương đồng giữa các vector với hiệu 
+năng cao, phù hợp với các hệ thống có số lượng sản phẩm tăng dần theo thời gian. Khi 
+có yêu cầu sinh nội dung marketing cho một sản phẩm, hệ thống sẽ truy xuất các vector 
+có độ tương đồng cao nhất để làm cơ sở xây dựng ngữ cảnh. 
+Việc sử dụng vector database giúp quá trình truy xuất diễn ra nhanh chóng và chính 
+xác, ngay cả khi dữ liệu sản phẩm có kích thước lớn. 
+E. Xây dựng ngữ cảnh (Context Construction) 
+Sau khi truy xuất được các dữ liệu liên quan, hệ thống tiến hành xây dựng ngữ 
+cảnh để gửi cho mô hình ngôn ngữ lớn. Ngữ cảnh này không phải là văn bản ngẫu nhiên 
+mà được cấu trúc rõ ràng, bao gồm các thông tin đã được xác thực như: 
+- Tên sản phẩm 
+- Giá bán 
+- Thành phần 
+- Đặc điểm nổi bật 
+- Chính sách khuyến mãi (nếu có) 
+ 
+Hình 2.5: Dữ liệu thu thập cho huấn luyện AI 
+Ngữ cảnh được thiết kế nhằm giới hạn phạm vi trả lời của LLM, yêu cầu mô hình chỉ 
+sử dụng thông tin được cung cấp thay vì suy đoán thêm từ kiến thức bên ngoài. Điều 
+này đóng vai trò quan trọng trong việc giảm thiểu sai lệch thông tin. 
+F. Sinh nội dung marketing dựa trên RAG 
+Ở bước cuối cùng, LLM được sử dụng để sinh nội dung marketing dựa trên ngữ 
+cảnh đã xây dựng. Trong hệ thống Bếp Sạch Việt, nội dung sinh ra có thể bao gồm: 
+- Bài viết quảng bá sản phẩm trên mạng xã hội 
+- Gợi ý thông điệp marketing theo từng nhóm khách hàng 
+- Ý tưởng chương trình khuyến mãi phù hợp với đặc điểm sản phẩm 
+\n\n===== PAGE 26 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  13 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Nhờ áp dụng RAG, nội dung sinh ra không chỉ mang tính sáng tạo mà còn phản 
+ánh chính xác dữ liệu thực tế của doanh nghiệp, giúp tăng tính tin cậy và khả năng ứng 
+dụng trong thực tế. 
+G. Lợi ích của RAG đối với doanh nghiệp vừa và nhỏ 
+Việc tích hợp kỹ thuật RAG mang lại nhiều lợi ích thiết thực cho các doanh nghiệp 
+vừa và nhỏ. Thay vì phụ thuộc hoàn toàn vào nhân sự marketing chuyên môn cao, hệ 
+thống có thể tự động hỗ trợ xây dựng nội dung tiếp thị dựa trên dữ liệu sẵn có. 
+Giải pháp này giúp doanh nghiệp: 
+- Tiết kiệm chi phí nhân sự marketing 
+- Tăng tốc độ triển khai chiến dịch quảng bá 
+- Đảm bảo nội dung truyền thông nhất quán và chính xác 
+Trong đồ án này, kỹ thuật RAG được áp dụng nhằm đảm bảo nội dung marketing 
+do AI sinh ra luôn bám sát dữ liệu sản phẩm thực tế của doanh nghiệp, tránh tình trạng 
+sinh nội dung chung chung hoặc sai lệch thông tin. 
+2.2.3. Structured Data với Pydantic & FastAPI 
+Một thách thức lớn khi tích hợp AI là dữ liệu trả về thường không nhất quán. Hệ 
+thống giải quyết bằng cơ lớp xác thực dữ liệu (Data Validation Layer): 
+- Pydantic Models [9]: Bên phía Python định nghĩa sẵn các Class (Model) quy định 
+chặt chẽ cấu trúc dữ liệu đầu ra (ví dụ: trường answer phải là string, retrieved_docs 
+phải là List). 
+- Lợi ích cho Java Backend: Nhờ lớp kiểm soát này, Spring Boot luôn nhận được 
+một chuỗi JSON sạch, đúng định dạng. Lập trình viên Java không cần viết các 
+đoạn mã xử lý chuỗi (String parsing) phức tạp và rủi ro, chỉ cần ánh xạ (Map) trực 
+tiếp JSON vào Java Object để lưu Database. 
+- FastAPI: Sử dụng Pydantic để: 
+1. Đọc Request Body (JSON) từ Client/Spring Boot. 
+2. Validate dữ liệu (VD: email phải có @, giá tiền phải > 0). 
+3. Tự động sinh tài liệu API (Swagger UI). 
+4. Format dữ liệu trả về (Response JSON). 
+Trong phạm vi đồ án, Pydantic được sử dụng như một lớp kiểm soát dữ liệu trung 
+gian, giúp đảm bảo dữ liệu trao đổi giữa AI Service và backend Java luôn đúng cấu trúc 
+và dễ xử lý.  
+2.2.4. Cơ chế Vòng lặp phản hồi trong Marketing AI 
+Để đảm bảo kế hoạch marketing ngày càng chính xác, hệ thống áp dụng cơ chế 
+vòng lặp phản hồi. Quy trình này không chỉ dừng lại ở việc sinh nội dung mà còn thu 
+thập tín hiệu từ người dùng (User Signals) và người quản trị (Admin Feedback): \n\n===== PAGE 27 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  14 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+- Explicit Feedback (Phản hồi trực tiếp): Cho phép Admin đánh giá chất lượng bài 
+viết do AI tạo ra (ví dụ: chấm điểm 1-5 sao hoặc sửa lại nội dung). Phiên bản nội 
+dung sau khi Admin chỉnh sửa sẽ được lưu lại làm "mẫu chuẩn" (Golden Sample) 
+cho các lần sinh sau. 
+- Implicit Feedback (Phản hồi ngầm định): Trong tương lai, hệ thống hướng tới 
+việc tích hợp dữ liệu doanh số từ bảng Orders. Nếu một bài đăng về "Chả ram tôm 
+đất" được xuất bản và doanh số sản phẩm này tăng vọt trong 24h, AI sẽ ghi nhận 
+trọng số ưu tiên cao hơn cho sản phẩm và phong cách viết này trong các kế hoạch 
+tiếp theo. 
+Trong đồ án, cơ chế vòng lặp phản hồi được đề xuất nhằm từng bước cải thiện chất 
+lượng nội dung marketing do AI tạo ra, dựa trên phản hồi thực tế từ người quản trị hệ 
+thống. 
+2.3. Chiến Lược Quản Lý & Lưu Trữ Dữ Liệu 
+2.3.1. MySQL 
+ 
+Hình 2.6: Hệ quản trị MySQL 
+Trong thương mại điện tử, đặc biệt là các đợt Flash Sale, việc đảm bảo tính chính xác 
+của kho hàng khi có hàng trăm request mua cùng lúc là bài toán sống còn. 
+- Tuân thủ chuẩn ACID (ACID Compliance) [10]: Sử dụng InnoDB Storage Engine để 
+đảm bảo tính Nguyên tử (Atomicity) và Nhất quán (Consistency). Mọi thao tác trong 
+quy trình đặt hàng (Trừ kho -> Lưu đơn hàng -> Lưu thanh toán) được gói trong một 
+Transaction. Nếu bất kỳ bước nào gặp lỗi, toàn bộ giao dị ch sẽ được Rollback về trạng 
+thái ban đầu, ngăn chặn liệu "rác" hoặc không đồng bộ. 
+- Chiến lược Khóa và Mức độ cô lập (Isolation & Locking Strategy): Hệ thống sử dụng 
+mức cô lập REPEATABLE READ kết hợp với cơ chế Pessimistic Locking (Khóa bi 
+quan) thông qua lệnh SELECT ... FOR UPDATE (hoặc xử lý qua JPA). 
++ Cơ chế: Khi một khách hàng tiến hành thanh toán, hệ thống sẽ áp dụng Row -
+level Lock (Khóa dòng) lên bản ghi sản phẩm đó trong Database. 
+\n\n===== PAGE 28 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  15 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
++ Tác dụng: Các giao dịch khác muốn mua cùng sản phẩm sẽ phải chờ (Wait) cho 
+đến khi giao dịch trước đó hoàn tất (Commit) hoặc hủy bỏ. Điều này giải quyết 
+triệt để bài toán Race Condition, đảm bảo không bao giờ xảy ra tình trạng "Bán 
+quá số lượng tồn kho" (Overselling). 
+2.3.2. Amazon S3 
+Hệ thống sử dụng Amazon S3 (Simple Storage Service) [11] làm kho lưu trữ Object Storage 
+cho hình ảnh và tài liệu tĩnh, tích hợp thông qua thư viện AWS SDK for Java v2. 
+A. Quy trình Upload và Đồng bộ dữ liệu (Server-side Integration) 
+Khác với việc lưu file cục bộ (Local File System) khó mở rộng, hệ thống sử dụng mô 
+hình lưu trữ tập trung trên Cloud thông qua Spring Boot Service: 
+- Cơ chế tiếp nhận: Controller tiếp nhận MultipartFile từ Client. 
+- Xử lý tại tầng Service: Sử dụng FileUploadServiceImpl để xử lý logic nghiệp vụ 
+trước khi lưu trữ. 
+- Tương tác AWS: Sử dụng S3Client (Synchronous Client) để thực hiện lệnh 
+putObject. 
+Lý do kỹ thuật: Việc đi qua Server Java (thay vì upload trực tiếp từ Client) giúp hệ thống 
+có thể Validate (kiểm tra) kỹ lưỡng định dạng file, kích thước file và phân quyền người 
+dùng (Authorization) ngay tại tầng backend trước khi file được phép tồn tại trên Cloud. 
+B. Chiến lược Định danh tài nguyên (Naming Strategy) 
+Trong môi trường phân tán, việc trùng tên file (ví dụ: avatar.jpg) là vấn đề nghiêm 
+trọng dẫn đến việc ghi đè dữ liệu (Data Overwrite). Hệ thống giải quyết bằng thuật toán 
+UUID. Mỗi file khi upload sẽ được đổi tên thành một chuỗi định danh duy nhất toàn cầu 
+(Universally Unique Identifier) gồm 128-bit. Điều này đảm bảo tính duy nhất tuyệt đối 
+(Collision-free) trong Bucket S3 mà không cần kiểm tra sự tồn tại của file trước khi ghi. 
+C. Thuật toán Xử lý URL và Dọn dẹp tài nguyên (Smart Resource Cleanup) 
+Một thách thức của S3 là việc trích xuất Object Key từ một URL công khai (Public 
+URL) để thực hiện lệnh xóa. URL S3 có thể thay đổi tùy theo Region hoặc cấu hình 
+(Path-style vs Virtual-hosted style). 
+Hệ thống cài đặt thuật toán Smart Key Resolution (resolveObjectKey) sử dụng 
+java.net.URI và Regular Expression (Regex) để xử lý đa dạng các định dạng URL: 
+- Virtual-hosted style: bucket-name.s3.region.amazonaws.com/key 
+- Path-style: s3.amazonaws.com/bucket-name/key 
+Điều này giúp chức năng deleteFile hoạt động chính xác bất kể cấu hình tên miền của 
+S3 thay đổi, đảm bảo không để lại file rác (Orphaned Files) khi người dùng xóa sản 
+phẩm, giúp tối ưu chi phí lưu trữ. \n\n===== PAGE 29 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  16 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+2.4. Kiến Trúc Frontend 
+Phần này tập trung vào hai từ khóa: Hiệu năng (Performance) và Khả năng tiếp 
+cận (Accessibility/SEO). 
+ 
+Hình 2.7: Công cụ Vite và thư viện React 
+2.4.1. Modern Build Tool: Vite & Native ES Modules 
+Trong quá trình phát triển các ứng dụng web hiện đại, đặc biệt là các dự án SPA 
+có quy mô trung bình đến lớn, công cụ build đóng vai trò quan trọng trong việc ảnh 
+hưởng trực tiếp đến hiệu năng phát triển (Developer Experience – DX) và thời gian phản 
+hồi khi lập trình. 
+A. Cách tiếp cận hiện đại của Vite: Native ES Modules [12] 
+Để giải quyết các vấn đề trên, hệ thống lựa chọn Vite làm công cụ build chính. 
+Vite khai thác trực tiếp chuẩn Native ES Modules (ESM) đã được hỗ trợ rộng rãi trên 
+các trình duyệt hiện đại. 
+Thay vì bundling toàn bộ mã nguồn ngay từ đầu, Vite sử dụng cơ chế On -demand 
+Serving, trong đó: 
+- Mỗi module được trình duyệt tải riêng lẻ khi cần thiết. 
+- Dev server chỉ xử lý và phục vụ những file thực sự được sử dụng tại thời điểm chạy. 
+B. Hot Module Replacement (HMR) và tác động đến Developer Experience 
+Một ưu điểm nổi bật khác của Vite là cơ chế Hot Module Replacement (HMR) 
+được thiết kế tối ưu. Khi lập trình viên chỉnh sửa một file CSS hoặc JavaScript: 
+- Chỉ module tương ứng được thay thế trong trình duyệt. 
+- Toàn bộ ứng dụng không cần reload lại. 
+- Trạng thái hiện tại của ứng dụng (state) được giữ nguyên, ví dụ như form đang 
+nhập dữ liệu hoặc modal đang mở. 
+Cơ chế này giúp: 
+- Giảm đáng kể thời gian chờ giữa các lần chỉnh sửa. 
+- Tăng khả năng tập trung của lập trình viên. 
+- Cải thiện rõ rệt năng suất phát triển và trải nghiệm lập trình (DX). 
+\n\n===== PAGE 30 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  17 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+2.4.2. Component-Based Architecture & Responsive Design 
+Sử dụng thư viện React Bootstrap thay vì CSS thuần giúp đảm bảo tính nhất quán 
+(Consistency) của giao diện. Grid System: Hệ thống lưới 12 cột giúp giao diện tự động 
+co giãn (Fluid Layout). Đây là yếu tố bắt buộc (Mandatory) cho các hệ thống B2C vì 
+hơn 70% traffic đến từ điện thoại di động. 
+Data Visualization: Việc tích hợp Chart.js không chỉ để "cho đẹp" mà cung cấp 
+Business Intelligence (BI) cơ bản: Giúp chủ shop nhìn vào biểu đồ để ra quyết định nhập 
+hàng (Dựa trên xu hướng doanh thu/đơn hàng). 
+2.4.3. SEO & Bảo Mật Nội Dung 
+Trong mô hình SPA (Single Page Application), React thường render nội dung bằng 
+JavaScript ở phía trình duyệt (Client -side Rendering). Khi người dùng truy cập trang, 
+server chủ yếu trả về một HTML “khung” ban đầu (thường chỉ có <div 
+id="root"></div>), sau đó trình duyệt mới tải bundle JS và dựng nội dung. 
+Vấn đề phát sinh khi đánh chỉ mục (indexing): 
+- Một số bot/crawler (đặc biệt là các công cụ/ứng dụng preview hoặc bot cũ) không 
+thực thi JavaScript đầy đủ hoặc thực thi không ổn định. 
+- Khi đó, crawler có thể chỉ “nhìn thấy” HTML rỗng, dẫn tới không thu thập được 
+nội dung, giảm khả năng xuất hiện trên kết quả tìm kiếm hoặc hiển thị preview sai 
+khi chia sẻ link. 
+Giải pháp thực tế: React Helmet Async [13] cho metadata động 
+Hệ thống sử dụng react-helmet-async để quản lý và cập nhật các thẻ trong <head> theo 
+từng route/component. Khi component được mount, Helmet sẽ “tiêm” (inject) các thẻ 
+meta quan trọng, ví dụ: 
+- title, meta name="description" 
+- Open Graph: og:title, og:description, og:image, og:url 
+- Twitter Card (nếu cần) 
+Ý nghĩa: Với luồng chia sẻ link (Facebook/Zalo/Telegram…), cơ chế preview thường 
+dựa trên việc đọc metadata (đặc biệt là Open Graph). Nếu metadata đúng, hệ thống sẽ 
+hiển thị đúng tiêu đề, mô tả, ảnh thumbnail, từ đó tăng mức độ hấp dẫn và có thể cải 
+thiện CTR khi người dùng thấy link trên mạng xã hội/chat. 
+Helmet Async cải thiện tốt cho trải nghiệm chia sẻ link và điều hướng trong SPA, tuy 
+nhiên với SEO “thuần” ở mức tối ưu nhất, hệ thống thường cần cân nhắc thêm các hướng 
+như SSR/SSG (ví dụ Next.js) hoặc pre-render để đảm bảo bot luôn nhận được HTML 
+đã có nội dung ngay từ server.  \n\n===== PAGE 31 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  18 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+2.5. Công Nghệ Giao Tiếp & Thông Báo 
+Để đáp ứng nhu cầu giao tiếp tức thời giữa người mua và người bán, hệ thống 
+không sử dụng mô hình HTTP Request-Response truyền thống mà chuyển sang giao 
+thức WebSocket [14]. 
+ 
+Hình 2.8: Luồng giao tiếp thời gian thực bằng WebSocket 
+2.5.1. Giao Thức WebSocket và Cơ Chế Bắt Tay (Handshake) 
+Giao thức HTTP truyền thống được thiết kế cho mô hình "hỏi - đáp": Client gửi 
+yêu cầu, Server trả lời và đóng kết nối. Điều này tạo ra độ trễ lớn và lãng phí băng thông 
+do phần Header của HTTP phải được gửi đi gửi lại nhiều lần. WebSocket giải quyết vấn 
+đề này bằng cách thiết lập một đường ống giao tiếp hai chiều (full-duplex) qua một kết 
+nối TCP duy nhất, cho phép Server chủ động đẩy dữ liệu (Server-push) xuống Client.    
+Quy trình thiết lập kết nối WebSocket bắt đầu bằng một Handshake (Bắt tay) qua HTTP, 
+chi tiết kỹ thuật như sau :    
+- Client Request: Trình duyệt gửi một HTTP GET request đến endpoint (ví dụ: /ws) với 
+các Header đặc biệt để yêu cầu nâng cấp giao thức: 
++ Upgrade: websocket: Thông báo ý định chuyển đổi giao thức. 
++ Connection: Upgrade: Yêu cầu giữ kết nối mở. 
++ Sec-WebSocket-Key: Một chuỗi ngẫu nhiên (Nonce) được mã hóa Base64 (ví 
+dụ: dGhlIHNhbXBsZSBub25jZQ==). Header này cực kỳ quan trọng để ngăn chặn 
+các cuộc tấn công phát lại (replay attacks) và đảm bảo rằng Server đang giao tiếp 
+với một Client thực thụ chứ không phải một Cache Server trung gian. 
+- Server Response: Server nhận Key, nối nó với một chuỗi GUID cố định (Magic String: 
+258EAFA5-E914-47DA-95CA-C5AB0DC85B11), sau đó băm chuỗi kết quả bằng 
+thuật toán SHA-1 và mã hóa Base64 để tạo ra Sec-WebSocket-Accept. Server trả về mã 
+trạng thái 101 Switching Protocols để xác nhận việc nâng cấp thành công. 
+\n\n===== PAGE 32 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  19 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+- Connection Established: Sau khi bắt tay hoàn tất, giao thức HTTP chấm dứt, và luồng 
+dữ liệu chuyển sang giao thức WebSocket nhị phân (Binary Frame), cho phép truyền tin 
+với độ trễ cực thấp (mili-giây). 
+2.5.2. Giao Thức STOMP (Simple Text Oriented Messaging Protocol) 
+WebSocket chỉ là tầng vận chuyển (Transport Layer) thô sơ, nó truyền tải các dòng 
+byte nhưng không quy định ý nghĩa của dữ liệu (tin nhắn này là chat? hay là thông báo 
+đơn hàng?). Để giải quyết vấn đề định tuyến, hệ thống sử dụng STOMP chạy trên nền 
+WebSocket. STOMP định nghĩa một tập hợp các lệnh (Commands) rõ ràng như 
+CONNECT, SEND, SUBSCRIBE, DISCONNECT, biến hệ thống thành mô hình 
+Publish-Subscribe (Xuất bản - Đăng ký).    
+2.5.3. Thư Viện SockJS: Cơ Chế Fallback 
+Trong thực tế triển khai, không phải lúc nào kết nối WebSocket cũng được thiết 
+lập suôn sẻ. Nhiều mạng doanh nghiệp (Corporate Networks) sử dụng các Proxy hoặc 
+Firewall cũ chặn các kết nối không phải HTTP chuẩn. Ngoài ra, một số trình duyệt di 
+động đời cũ cũng không hỗ trợ WebSocket. 
+Để đảm bảo trải nghiệm người dùng không bị gián đoạn, hệ thống tích hợp SockJS. 
+SockJS hoạt động như một lớp trừu tượng hóa (Abstraction Layer) phía Client và Server. 
+Khi được kích hoạt, SockJS sẽ ưu tiên thử kết nối WebSocket trước. Nếu thất bại, nó sẽ 
+tự động "hạ cấp" (fallback) xuống các phương thức truyền tin khác dựa trên HTTP mà 
+không cần thay đổi code ứng dụng :    
+- XHR Streaming: Server giữ kết nối HTTP mở vô hạn và đẩy từng phần dữ liệu 
+(chunk) xuống Client. 
+- XHR Long Polling: Client gửi request, Server giữ request đó cho đến khi có dữ 
+liệu mới thì trả về. Ngay khi nhận được, Client lập tức gửi request mới. Việc cấu 
+hình SockJS trong Spring Boot rất đơn giản thông qua lệnh 
+registry.addEndpoint("/ws").withSockJS(), giúp hệ thống đạt độ ổn định 
+(Reliability) tối đa.    
+Giao thức Ưu điểm Nhược điểm Trường hợp sử dụng 
+Websocket Độ trễ thấp, 2 chiều, tiết 
+kiệm băng thông. 
+Có thể bị chặn bởi 
+Proxy/Firewall. 
+Chat, Game, 
+Dashboard thời gian 
+thực. 
+SockJS Đảm bảo kết nối thành 
+công 100% qua Fallback. 
+Độ trễ cao hơn 
+WebSocket khi 
+dùng Polling. 
+Môi trường mạng 
+hạn chế, trình duyệt 
+cũ. 
+Bảng  2.1: So sánh giữa hai giao thức Websocket và SockJS \n\n===== PAGE 33 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  20 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Hệ thống tích hợp module gửi Email tự động để phục vụ hai nghiệp vụ quan trọng: 
+Khôi phục mật khẩu và Thông báo đơn hàng. Việc này đòi hỏi kỹ thuật xử lý để không 
+làm ảnh hưởng đến hiệu năng phản hồi của hệ thống. 
+2.5.4. Công Nghệ: JavaMailSender & Thymeleaf Template 
+Trong hệ thống, chức năng gửi email được sử dụng cho nhiều nghiệp vụ quan trọng 
+như xác nhận đơn hàng, thông báo trạng thái giao dịch và đặc biệt là quy trình Reset mật 
+khẩu. Do đó, việc lựa chọn công nghệ gửi mail cần đảm bảo tính ổn định, khả năng mở 
+rộng và dễ bảo trì. 
+A. Spring Boot Starter Mail & JavaMailSender [15] 
+Hệ thống sử dụng Spring Boot Starter Mail, một thư viện chuẩn của Spring 
+Framework, cung cấp lớp JavaMailSender để thực hiện việc gửi email thông qua giao 
+thức SMTP. Thư viện này cho phép cấu hình linh hoạt với nhiều nhà cung cấp dịch vụ 
+email phổ biến như Gmail SMTP hoặc AWS SES. 
+Việc sử dụng JavaMailSender mang lại các lợi ích sau: 
+- Đảm bảo độ tin cậy cao khi gửi email nhờ tuân thủ chuẩn SMTP. 
+- Dễ dàng cấu hình thông qua file application.properties hoặc application.yml. 
+- Tích hợp chặt chẽ với Spring Boot, giảm thiểu boilerplate code. 
+- Hỗ trợ tốt cho các kịch bản gửi email HTML, email có đính kèm và email theo 
+template. 
+B. HTML Templating với Thymeleaf [16] 
+Thay vì xây dựng nội dung email bằng cách nối chuỗi String thủ công trong code 
+Java – một cách tiếp cận dễ gây lỗi, khó đọc và khó bảo trì – hệ thống sử dụng Thymeleaf 
+làm template engine để xây dựng nội dung email HTML. 
+Thymeleaf cho phép định nghĩa các mẫu email dưới dạng file HTML độc lập, trong đó 
+các dữ liệu động được truyền vào thông qua các biến như: 
+- customerName}} 
+- orderId 
+- resetLink 
+Cách tiếp cận này mang lại nhiều ưu điểm: 
+- Tách biệt rõ ràng giữa logic xử lý (Java) và giao diện trình bày (HTML/CSS). 
+- Dễ dàng chỉnh sửa giao diện email mà không cần thay đổi code backend. 
+- Hỗ trợ thiết kế email chuyên nghiệp, tương thích và responsive trên các thiết bị 
+di động. 
+- Giảm rủi ro lỗi cú pháp và tăng khả năng tái sử dụng template. \n\n===== PAGE 34 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  21 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+2.5.5. Tối Ưu Hiệu Năng Với Cơ Chế Bất Đồng Bộ 
+A. Vấn đề hiệu năng với cơ chế xử lý đồng bộ 
+Trong thực tế, thao tác gửi email thông qua SMTP là một tác vụ I/O tốn thời gian, 
+thường mất từ 2 đến 5 giây, phụ thuộc vào tốc độ mạng và phản hồi từ mail server. Nếu 
+hệ thống xử lý thao tác này theo cơ chế đồng bộ (Synchronous), luồng xử lý chính sẽ bị 
+chặn cho đến khi email được gửi xong. 
+Điều này dẫn đến các vấn đề: 
+- Người dùng phải chờ lâu sau khi thực hiện các thao tác quan trọng như “Thanh 
+toán” hoặc “Quên mật khẩu”. 
+- Tăng thời gian phản hồi (Response Time) của hệ thống. 
+- Giảm trải nghiệm người dùng và khả năng chịu tải khi có nhiều yêu cầu đồng 
+thời. 
+B. Giải pháp: Xử lý bất đồng bộ với @Async 
+Để khắc phục vấn đề trên, hệ thống áp dụng cơ chế bất đồng bộ (Asynchronous 
+Processing) thông qua annotation @Async của Spring Framework, kết hợp với 
+ThreadPoolTaskExecutor. 
+Cơ chế hoạt động như sau: 
+- Khi phát sinh yêu cầu gửi email, hệ thống không thực hiện gửi ngay trên luồng 
+xử lý chính. 
+- Thay vào đó, tác vụ gửi email được đẩy vào một luồng nền (Background Thread) 
+trong thread pool. 
+- Hệ thống lập tức trả về phản hồi thành công cho người dùng, trong khi việc gửi 
+email vẫn diễn ra ngầm ở phía sau. 
+2.6. Tích Hợp Thanh Toán Điện Tử: Cổng Thanh Toán MoMo [17] 
+Thanh toán là bước "chốt hạ" của quy trình mua sắm. Để giảm thiểu rủi ro từ việc 
+thanh toán tiền mặt (COD - Cash On Delivery) như bom hàng hoặc khách không nhận 
+hàng (đặc biệt nguy hiểm với thực phẩm tươi sống dễ hư hỏng), hệ thống tích hợp cổng 
+thanh toán MoMo. \n\n===== PAGE 35 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  22 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+ 
+Hình 2.9: Quy trình thanh toán MoMo theo mô hình Redirect và IPN 
+2.6.1. Mô Hình Hoạt Động Của Cổng MoMo 
+Hệ thống sử dụng mô hình thanh toán QR Code (One-time Payment) thông qua 
+API captureWallet của MoMo. Đây là phương thức phổ biến nhất, cho phép người dùng 
+sử dụng App MoMo quét mã QR trên màn hình máy tính để thanh toán.    
+Quy trình kỹ thuật chi tiết bao gồm các bước sau :    
+- Request Initiation (Khởi tạo yêu cầu): Backend server tạo một HTTP POST request 
+gửi tới API của MoMo. Payload của request này chứa các thông tin tài chính nhạy cảm 
+và cấu hình định tuyến: 
++ partnerCode: Định danh nhà bán hàng. 
++ orderId: Mã đơn hàng duy nhất (Unique ID) để đảm bảo tính Idempotency 
+(chống trùng lặp giao dịch). 
++ amount: Số tiền thanh toán. 
++ ipnUrl: Địa chỉ API của chúng ta dùng để nhận kết quả thanh toán từ MoMo 
+(Server-to-Server). 
++ redirectUrl: Địa chỉ trang web mà người dùng sẽ được chuyển hướng về sau khi 
+thanh toán xong trên App MoMo. 
+- Security & Digital Signature (Chữ ký điện tử): Để đảm bảo tính toàn vẹn dữ liệu (Data 
+Integrity) và chống chối bỏ (Non -repudiation), mọi request gửi đi đều phải kèm theo 
+một chữ ký (signature). Chữ ký này được tạo ra bằng thuật toán HMAC_SHA256. 
++ Quy trình tạo chữ ký: Hệ thống thu thập các cặp key=value quan trọng (như 
+amount, orderId, partnerCode...), sắp xếp chúng theo thứ tự bảng chữ cái, nối lại 
+thành một chuỗi raw string: accessKey=...&amount=...&.... 
+\n\n===== PAGE 36 =====\nĐồ án tốt nghiệp Đại học Chương 2: Cơ sở lý thuyết và công nghệ 
+Nguyễn Văn Hùng – B21DCCN417  23 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
++ Sau đó, chuỗi này được băm (hash) cùng với Secret Key (chỉ Server và MoMo 
+biết) để tạo ra chuỗi Signature. MoMo sẽ thực hiện quy trình tương tự để đối chiếu. 
+Nếu Signature không khớp, giao dịch bị từ chối ngay lập tức.    
+2.6.2. Luồng Xử Lý IPN 
+Một sai lầm phổ biến của các hệ thống non trẻ là chỉ dựa vào redirectUrl để xác 
+nhận đơn hàng. Tuy nhiên, nếu người dùng thanh toán xong và tắt trình duyệt ngay lập 
+tức (hoặc mất mạng), redirectUrl sẽ không bao giờ được gọi, dẫn đến tình trạng "tiền đã 
+trừ nhưng đơn chưa thành công". Cơ chế IPN giải quyết vấn đề này. IPN là một kênh 
+liên lạc tách biệt giữa Server của MoMo và Server của hệ thống.    
+- Ngay khi giao dịch thành công, MoMo gửi một POST request ngầm định đến 
+ipnUrl. 
+- Backend nhận IPN, kiểm tra lại Signature một lần nữa để đảm bảo gói tin không 
+bị giả mạo. 
+- Nếu hợp lệ, hệ thống cập nhật trạng thái đơn hàng trong Database và gửi thông 
+báo xác nhận qua WebSocket tới người dùng. 
+- Cơ chế này đảm bảo độ tin cậy giao dịch lên tới 99.9%.   
+2.7. Kết luận chương 
+Chương 2 đã trình bày toàn b ộ cơ sở lý thuyết và công ngh ệ được sử dụng trong 
+quá trình xây dựng hệ thống, đóng vai trò là nền tảng kỹ thuật cho việc ứng dụng trí tuệ 
+nhân tạo vào bài toán xây dựng kế hoạch marketing cho doanh nghiệp. 
+Chương này đã làm rõ ki ến trúc t ổng th ể của h ệ thống v ới cách ti ếp c ận 
+microservices đa ngôn ngữ, trong đó Spring Boot đảm nhiệm vai trò backend nghiệp vụ, 
+còn Python FastAPI được sử dụng cho các tác vụ liên quan đến AI. Việc phân tách này 
+giúp hệ thống tận dụng tối đa thế mạnh của từng nền tảng công nghệ, đồng thời đảm bảo 
+khả năng mở rộng, ổn định và dễ bảo trì trong tương lai. 
+Bên c ạnh đó, chương 2 đã phân tích chi ti ết k ỹ thuật Retrieval -Augmented 
+Generation (RAG) – giải pháp then ch ốt giúp kết hợp khả năng sinh nội dung của mô 
+hình ngôn ngữ lớn với dữ liệu thực tế của doanh nghiệp. Việc áp dụng RAG cùng v ới 
+vector database giúp gi ảm thiểu sai lệch thông tin, nâng cao đ ộ chính xác và tính ứng 
+dụng của nội dung marketing do AI tạo ra. 
+Ngoài các thành ph ần AI, chương này cũng trình bày các công ngh ệ hỗ trợ quan 
+trọng như cơ ch ế bảo mật JWT, qu ản lý d ữ liệu với MySQL, lưu tr ữ tài nguyên trên 
+Amazon S3, giao tiếp thời gian thực bằng WebSocket và tối ưu hiệu năng hệ thống thông 
+qua xử lý bất đồng bộ. Các công nghệ này tạo thành nền tảng công nghệ thông tin vững 
+chắc, đảm bảo hệ thống không chỉ hoạt động hiệu quả mà còn đáp ứng được các yêu cầu 
+thực tế của một ứng dụng doanh nghiệp.  \n\n===== PAGE 37 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  24 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+CHƯƠNG 3: PHÂN TÍCH YÊU CẦU VÀ THIẾT KẾ HỆ THỐNG 
+Chương 3 trình bày quá trình phân tích yêu cầu và thiết kế hệ thống, bao gồm 
+khảo sát nghiệp vụ, đặc tả yêu cầu chức năng và thiết kế tổng thể hệ thống. Đây là cơ sở 
+để triển khai cài đặt và triển khai hệ thống trong chương tiếp theo. 
+3.1. Phân tích bài toán marketing 
+Từ các phân tích trên, bài toán xây dựng kế hoạch marketing cho doanh nghiệp  
+cần đáp ứng các yêu cầu sau: 
+• Kế hoạch marketing phải dễ xây dựng, phù hợp với doanh nghiệp không có 
+chuyên môn marketing. 
+• Nội dung marketing cần bám sát dữ liệu thực tế của doanh nghiệp, đặc biệt là dữ 
+liệu sản phẩm. 
+• Kế hoạch cần có tính liên tục, không mang tính ngẫu hứng. 
+• Doanh nghiệp có thể tùy chỉnh và chủ động triển khai kế hoạch marketing theo 
+điều kiện thực tế. 
+3.2. Các tác nhân (Actors) và chức năng tổng quát trong bài toán marketing 
+3.2.1. Xác định các tác nhân trong bài toán marketing 
+Các tác nhân chính bao gồm: 
+A. Chủ doanh nghiệp (Marketing Decision Maker) 
+Chủ doanh nghiệp là người chịu trách nhiệm cao nhất đối với hoạt động 
+marketing, bao gồm việc lựa chọn sản phẩm cần quảng bá, định hướng thông điệp truyền 
+thông và quyết định triển khai các kế hoạch marketing. Trong thực tế doanh nghiệp 
+SME, chủ doanh nghiệp thường trực tiếp đảm nhiệm vai trò này mà không có đội ngũ 
+marketing chuyên biệt. 
+Nhu cầu nghiệp vụ của tác nhân này bao gồm: 
+• Xây dựng kế hoạch marketing nhanh chóng, dễ hiểu và dễ triển khai. 
+• Nhận được gợi ý nội dung marketing phù hợp với từng sản phẩm. 
+• Giảm phụ thuộc vào kinh nghiệm cá nhân và cảm tính. 
+B. Trợ lý marketing AI (AI Marketing Assistant) 
+Trợ lý marketing AI là tác nhân đóng vai trò trung tâm trong bài toán nghiên cứu 
+của đề tài. Tác nhân này không đại diện cho một người dùng hệ thống mà là một thành 
+phần trí tuệ nhân tạo có khả năng phân tích dữ liệu và đưa ra đề xuất marketing. 
+Vai trò nghiệp vụ của AI bao gồm: 
+• Phân tích dữ liệu sản phẩm và thông tin kinh doanh. 
+• Đề xuất kế hoạch marketing theo thời gian. 
+• Sinh nội dung marketing phù hợp với bối cảnh doanh nghiệp. \n\n===== PAGE 38 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  25 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+• Hỗ trợ chuẩn hóa thông điệp truyền thông. 
+C. Khách hàng mục tiêu (Marketing Audience) 
+Khách hàng mục tiêu là đối tượng cuối cùng mà hoạt động marketing hướng tới. 
+Mặc dù khách hàng không trực tiếp tương tác với chức năng xây dựng kế hoạch 
+marketing, hành vi và nhu cầu của họ đóng vai trò quan trọng trong việc định hướng nội 
+dung và chiến lược marketing. 
+Trong bài toán này, khách hàng mục tiêu được xem là tác nhân gián tiếp, ảnh 
+hưởng đến: 
+• Thông điệp marketing được xây dựng. 
+• Hình thức và tần suất truyền thông. 
+• Định hướng sản phẩm được lựa chọn để quảng bá. 
+3.2.2. Chức năng tổng quát trong bài toán marketing 
+Dựa trên các vai trò nghiệp vụ của các tác nhân, các chức năng tổng quát của hệ 
+thống được xác định theo quy trình marketing, không theo cấu trúc kỹ thuật của hệ thống 
+phần mềm. Theo Huang và Rust [18] cho rằng việc ứng dụng AI giúp doanh nghiệp 
+chuyển dịch từ marketing dựa trên kinh nghiệm cá nhân sang marketing dựa trên dữ 
+liệu, qua đó nâng cao khả năng cá nhân hóa nội dung và tối ưu hiệu quả truyền thông. 
+A. Thu thập và chuẩn hóa dữ liệu marketing 
+Hệ thống cần có khả năng tiếp nhận và chuẩn hóa các dữ liệu đầu vào phục vụ 
+marketing, bao gồm: 
+• Thông tin sản phẩm (tên, giá, mô tả, đặc điểm nổi bật). 
+• Thông tin về hoạt động kinh doanh (sản phẩm mới, sản phẩm cần đẩy mạnh). 
+• Ngữ cảnh kinh doanh theo thời gian (mùa vụ, chương trình khuyến mãi). 
+Dữ liệu này đóng vai trò là nền tảng để AI đưa ra các đề xuất marketing phù hợp. 
+B. Phân tích dữ liệu phục vụ xây dựng kế hoạch marketing 
+Trên cơ sở dữ liệu đã thu thập, hệ thống thực hiện phân tích nhằm: 
+• Xác định các sản phẩm phù hợp để quảng bá tại từng thời điểm. 
+• Nhận diện các đặc điểm nổi bật có thể sử dụng làm thông điệp truyền thông. 
+• Hỗ trợ chủ doanh nghiệp trong việc ra quyết định marketing dựa trên dữ liệu. 
+C. Đề xuất kế hoạch marketing bằng AI 
+Đây là chức năng nghiệp vụ trọng tâm của đề tài. AI có nhiệm vụ: 
+• Đề xuất kế hoạch marketing theo tuần hoặc tháng. 
+• Gợi ý nội dung marketing phù hợp với từng sản phẩm. 
+• Đảm bảo tính nhất quán và liên tục trong hoạt động marketing. \n\n===== PAGE 39 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  26 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Chức năng này giúp doanh nghiệp chuyển từ marketing cảm tính sang marketing 
+có định hướng. 
+D. Hỗ trợ xây dựng nội dung marketing 
+Hệ thống hỗ trợ sinh các nội dung marketing dựa trên kế hoạch đã đề xuất, bao gồm: 
+• Nội dung bài đăng quảng bá sản phẩm. 
+• Thông điệp truyền thông ngắn gọn, dễ triển khai. 
+• Gợi ý ý tưởng nội dung phù hợp với bối cảnh doanh nghiệp. 
+Nội dung được xây dựng nhằm hỗ trợ doanh nghiệp triển khai marketing nhanh 
+chóng mà không cần chuyên môn sâu. 
+E. Điều chỉnh và kiểm soát kế hoạch marketing 
+Chủ doanh nghiệp có thể: 
+• Xem lại và điều chỉnh các đề xuất marketing của AI. 
+• Lựa chọn nội dung phù hợp với điều kiện thực tế. 
+• Chủ động quyết định việc triển khai hoặc không triển khai kế hoạch marketing. 
+Chức năng này đảm bảo AI đóng vai trò hỗ trợ, không thay thế hoàn toàn quyết 
+định của con người. 
+3.3. Đặc tả yêu cầu chức năng 
+Phần này trình bày các yêu cầu chức năng của hệ thống thông qua các kịch bản 
+nghiệp vụ tiêu biểu. Mỗi kịch bản mô tả cách các tác nhân tương tác với hệ thống để đạt 
+được một mục tiêu cụ thể, từ đó làm rõ vai trò của hệ thống trong việc hỗ trợ hoạt động 
+kinh doanh và marketing của doanh nghiệp. 
+Thay vì đi sâu vào các thao tác chi tiết trên giao diện, nội dung tập trung mô tả 
+luồng xử lý tổng quát và kết quả đạt được của từng chức năng. Cách tiếp cận này giúp 
+phản ánh đúng bản chất nghiệp vụ, đồng thời tránh lặp lại các kịch bản có quy trình 
+tương tự. Ngoài ra, việc sử dụng kịch bản tổng quát cũng giúp hệ thống yêu cầu chức 
+năng dễ mở rộng và phù hợp với định hướng phát triển trong thực tế.  
+3.3.1. Kịch bản tổng quát – Quản lý người dùng 
+Hệ thống cho phép người dùng đăng ký tài khoản, đăng nhập và quản lý thông 
+tin cá nhân. Quản trị viên có quyền xem danh sách người dùng, cập nhật trạng thái tài 
+khoản và phân quyền truy cập. Các chức năng xác thực và phân quyền đảm bảo chỉ 
+những người dùng hợp lệ mới được sử dụng các chức năng tương ứng trong hệ thống. 
+3.3.2. Kịch bản tổng quát – Quản lý danh mục 
+Quản trị viên thực hiện quản lý danh mục sản phẩm bao gồm thêm mới, chỉnh 
+sửa, xóa và xem danh sách danh mục. Việc quản lý danh mục giúp hệ thống tổ chức sản 
+phẩm theo nhóm rõ ràng, hỗ trợ người dùng tìm kiếm và duyệt sản phẩm hiệu quả. \n\n===== PAGE 40 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  27 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+3.3.3. Kịch bản tổng quát – Quản lý sản phẩm 
+ Quản trị viên có thể thêm mới, cập nhật, ẩn hoặc khôi phục sản phẩm trong hệ 
+thống. Người dùng có thể xem danh sách sản phẩm, tìm kiếm, lọc và xem chi tiết thông 
+tin sản phẩm. Kịch bản này đảm bảo dữ liệu sản phẩm được quản lý tập trung và phản 
+ánh đúng tình trạng kinh doanh thực tế. 
+3.3.4. Kịch bản tổng quát – Quản lý giỏ hàng, thanh toán và đơn hàng 
+Người dùng thực hiện lựa chọn sản phẩm, thêm vào giỏ hàng và tiến hành thanh 
+toán để tạo đơn hàng. Sau khi thanh toán thành công, hệ thống ghi nhận và lưu trữ thông 
+tin đơn hàng. Người dùng có thể theo dõi lịch sử mua hàng, trong khi quản trị viên quản 
+lý và cập nhật trạng thái xử lý đơn hàng. 
+3.3.5. Kịch bản tổng quát – Quản lý bài viết 
+Quản trị viên quản lý các bài viết tin tức và nội dung truyền thông, bao gồm thêm 
+mới, chỉnh sửa, xóa và tìm kiếm bài viết. Chức năng này giúp doanh nghiệp cập nhật 
+thông tin và nội dung marketing đến người dùng một cách kịp thời và thống nhất. 
+3.3.6. Kịch bản tổng quát – Chăm sóc khách hàng 
+Hệ thống hỗ trợ khách hàng gửi yêu cầu tư vấn và trao đổi trực tiếp với quản trị 
+viên thông qua chức năng chat. Quản trị viên tiếp nhận, phản hồi và theo dõi các yêu 
+cầu hỗ trợ, qua đó nâng cao trải nghiệm người dùng và chất lượng dịch vụ. 
+3.3.7. Kịch bản tổng quát – Dashboard 
+Dashboard cung cấp cho quản trị viên cái nhìn tổng quan về tình hình hoạt động 
+của hệ thống thông qua các thông tin thống kê như sản phẩm, đơn hàng và doanh thu. 
+Các dữ liệu tổng hợp này hỗ trợ quản trị viên theo dõi hiệu quả vận hành và đưa ra quyết 
+định quản lý phù hợp. 
+3.3.8. Tạo kế hoạch Marketing bằng AI 
+Tên usecase Xây dựng kế hoạch marketing bằng AI 
+Actor Chủ doanh nghiệp / Người phụ trách marketing 
+Tiền điều kiện - Doanh nghiệp đã có dữ liệu cơ bản về sản phẩm (tên, mô tả, giá, đặc 
+điểm). 
+- Doanh nghiệp có nhu cầu xây dựng kế hoạch marketing cho một giai 
+đoạn cụ thể. 
+- Hệ thống AI hỗ trợ marketing sẵn sàng tiếp nhận và phân tích dữ 
+liệu. 
+Đảm bảo "tối 
+thiểu" 
+Trong trường hợp AI không thể đề xuất kế hoạch marketing phù hợp, \n\n===== PAGE 41 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  28 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+doanh nghiệp vẫn có thể xây dựng kế hoạch marketing theo cách thủ 
+công. 
+Đảm bảo thành 
+công 
+Doanh nghiệp nhận được một bản kế hoạch marketing có cấu trúc, 
+bao gồm sản phẩm cần quảng bá, thông điệp marketing và gợi ý nội 
+dung, phù hợp với dữ liệu và bối cảnh kinh doanh thực tế. 
+Kịch bản chính 1. Chủ doanh nghiệp xác định nhu cầu xây dựng kế hoạch marketing 
+cho một giai đoạn cụ thể (tuần hoặc tháng). 
+2. Doanh nghiệp lựa chọn các sản phẩm mong muốn đưa vào kế 
+hoạch marketing. 
+3. Hệ thống AI tiếp nhận dữ liệu sản phẩm và bối cảnh kinh doanh 
+liên quan. 
+4. AI phân tích dữ liệu nhằm xác định các sản phẩm phù hợp để quảng 
+bá trong giai đoạn đã chọn. 
+5. AI xây dựng bản kế hoạch marketing, bao gồm: 
+- Danh sách sản phẩm cần quảng bá 
+- Thông điệp marketing chính cho từng sản phẩm 
+- Gợi ý nội dung marketing theo từng mốc thời gian 
+6. Kế hoạch marketing được trình bày dưới dạng có cấu trúc, giúp 
+doanh nghiệp dễ theo dõi và triển khai. 
+7. Chủ doanh nghiệp xem xét và điều chỉnh kế hoạch marketing nếu 
+cần thiết. 
+8. Kế hoạch marketing được xác nhận và lưu lại để phục vụ triển khai. 
+Ngoại lệ 1. Chưa lựa chọn sản phẩm marketing 
+2. AI không thể xây dựng kế hoạch marketing 
+Bảng 3.1: Kịch bản tạo kế hoạch Marketing bằng AI 
+3.3.9. Tạo bài đăng quảng cáo bằng AI 
+Tên Use Case Tạo bài đăng quảng cáo bằng AI 
+Actor Chủ doanh nghiệp / Người phụ trách marketing 
+Tiền điều kiện - Doanh nghiệp đã có kế hoạch marketing được xây dựng trước đó. 
+- Doanh nghiệp đã xác định sản phẩm cần quảng bá. 
+- Hệ thống AI sẵn sàng hỗ trợ sinh nội dung marketing. \n\n===== PAGE 42 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  29 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Đảm bảo “tối 
+thiểu” 
+Trong trường hợp AI không thể tạo nội dung phù hợp, doanh nghiệp 
+vẫn có thể tự xây dựng nội dung quảng cáo theo cách thủ công. 
+Đảm bảo thành 
+công 
+AI tạo ra nội dung bài đăng quảng cáo phù hợp với sản phẩm, thông 
+điệp marketing và bối cảnh kinh doanh của doanh nghiệp. 
+Kịch bản chính 1. Chủ doanh nghiệp lựa chọn sản phẩm cần tạo nội dung quảng cáo. 
+2. Doanh nghiệp xác định mục tiêu nội dung quảng cáo (giới thiệu sản 
+phẩm, tăng nhận diện, khuyến mãi). 
+3. Hệ thống AI tiếp nhận thông tin sản phẩm và định hướng marketing 
+liên quan. 
+4. AI phân tích đặc điểm sản phẩm và thông điệp marketing đã được 
+xác định. 
+5. AI sinh nội dung bài đăng quảng cáo, bao gồm tiêu đề, nội dung 
+chính và thông điệp kêu gọi hành động. 
+6. Nội dung quảng cáo được trình bày dưới dạng dễ chỉnh sửa và dễ 
+triển khai. 
+7. Chủ doanh nghiệp xem xét và chỉnh sửa nội dung quảng cáo nếu 
+cần thiết. 
+8. Nội dung quảng cáo được xác nhận và lưu lại để phục vụ triển khai 
+marketing. 
+9. Doanh nghiệp lựa chọn phương thức xuất bản: đăng thủ công hoặc 
+đăng tự động theo quy trình đã cấu hình. 
+10. Nếu chọn đăng tự động, nội dung được lưu vào kho dữ liệu chiến 
+dịch (Google Sheet) để kích hoạt luồng tự động đăng bài qua Make. 
+Ngoại lệ E1. Thiếu thông tin sản phẩm: Hệ thống yêu cầu doanh nghiệp bổ 
+sung thông tin cần thiết để tạo nội dung quảng cáo. 
+E2. Nội dung AI không phù hợp: Doanh nghiệp có thể yêu cầu AI tạo 
+lại nội dung khác hoặc chỉnh sửa thủ công. 
+Bảng  1.2: Kịch bản tạo bài đăng quảng cáo bằng AI 
+3.3.10. Đăng bài quảng cáo tự động theo nội dung đã tạo 
+Tên Use Case Đăng bài quảng cáo tự động theo nội dung đã tạo 
+Actor Chủ doanh nghiệp / Người phụ trách marketing 
+Mô tả Use Case này mô tả quy trình tự động hóa việc đăng bài quảng cáo 
+dựa trên nội dung marketing đã được AI tạo và lưu trữ. Nội dung sau \n\n===== PAGE 43 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  30 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+khi được xác nhận sẽ được sử dụng làm đầu vào cho luồng tự động 
+hóa nhằm hỗ trợ doanh nghiệp triển khai marketing một cách nhanh 
+chóng và nhất quán. 
+Tiền điều kiện - Nội dung bài đăng quảng cáo đã được AI tạo và xác nhận. 
+- Nội dung đã được lưu trữ trong kho dữ liệu chiến dịch (Google 
+Sheet). 
+- Doanh nghiệp đã cấu hình luồng tự động hóa đăng bài. 
+Đảm bảo “tối 
+thiểu” 
+Trong trường hợp không thể đăng bài tự động, nội dung quảng cáo 
+vẫn được lưu trữ để doanh nghiệp có thể triển khai thủ công. 
+Đảm bảo thành 
+công 
+Bài đăng quảng cáo được đăng thành công lên kênh marketing đã 
+chọn và thông tin bài đăng được lưu lại để theo dõi chiến dịch. 
+Kịch bản chính 1. Chủ doanh nghiệp lựa chọn nội dung quảng cáo đã được AI tạo 
+trước đó. 
+2. Doanh nghiệp xác nhận sử dụng hình thức đăng bài tự động. 
+3. Nội dung quảng cáo được lưu trữ tập trung trong kho dữ liệu chiến 
+dịch. 
+4. Luồng tự động hóa được kích hoạt để lấy nội dung từ kho dữ liệu. 
+5. Hệ thống tự động đăng bài quảng cáo lên kênh marketing đã cấu 
+hình. 
+6. Thông tin kết quả đăng bài (trạng thái, thời điểm đăng) được ghi 
+nhận để phục vụ theo dõi chiến dịch. 
+Ngoại lệ E1. Nội dung chưa được xác nhận: Hệ thống yêu cầu doanh nghiệp 
+xác nhận nội dung trước khi thực hiện đăng bài tự động. 
+E2. Luồng tự động hóa gặp sự cố: Hệ thống ghi nhận trạng thái thất 
+bại và cho phép doanh nghiệp lựa chọn đăng bài thủ công hoặc thực 
+hiện lại quy trình. 
+Bảng 3.3: Kịch bản đăng bài quảng cáo tự động 
+ 
+3.3.11. Quản lý danh sách kế hoạch & bài đăng 
+Tên usecase Theo dõi kế hoạch marketing 
+Actor Chủ doanh nghiệp / Người phụ trách marketing 
+Tiền điều kiện Đã có dữ liệu kế hoạch hoặc bài đăng trong hệ thống. \n\n===== PAGE 44 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  31 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Kịch bản chính A. Xem danh sách: 
+1. Chủ doanh nghiệp xem danh sách Kế hoạch bên trái màn hình. 
+2. Hệ thống hiển thị: Tên kế hoạch, Sản phẩm, Ngân sách, Trạng thái 
+(Đang chạy/Kết thúc). 
+3. Click vào một kế hoạch để xem chi tiết nội dung bên phải. 
+B. Sửa trạng thái: 
+1. Chủ doanh nghiệp mở một bài đăng đang ở trạng thái "Bản nháp" 
+(Draft). 
+2. Sửa lại nội dung, thêm Hashtag. 
+3. Đổi trạng thái sang "Đã lên lịch" (Scheduled) và chọn ngày giờ 
+đăng. 
+4. Nhấn Lưu. 
+C. Xóa: 
+1. Chủ doanh nghiệp nhấn nút Xóa (icon thùng rác). 
+2. Xác nhận hộp thoại. 
+3. Kế hoạch/Bài đăng bị xóa khỏi danh sách. 
+Bảng  3.4: Kịch bản quản lý danh sách kế hoạch & bài đăng 
+3.4. Thiết kế hệ thống 
+3.4.1. Sơ đồ Use Case tổng thể 
+ 
+Hình 3.1: Sơ đồ usecase tổng thể 
+ 
+ 
+\n\n===== PAGE 45 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  32 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+A. Các tác nhân chính 
+Hệ thống có 03 tác nhân chính: 
+- User (Khách hàng): Thực hiện các chức năng liên quan đến mua sắm trực tuyến 
+như đăng ký/đăng nhập, xem – tìm kiếm sản phẩm, quản lý giỏ hàng, đặt hàng, 
+thanh toán và theo dõi đơn hàng; đồng thời có thể tương tác qua kênh chat để được 
+hỗ trợ.  
+- Admin (Quản trị viên): Quản lý dữ liệu và vận hành hệ thống gồm: quản lý người 
+dùng, danh mục, sản phẩm, đơn hàng, bài viết; chăm sóc khách hàng và vận hành 
+module AI marketing.  
+- AI System (Hệ thống AI): Thực hiện truy xuất tri thức (retrieval) và sinh nội dung 
+(generation) phục vụ các nghiệp vụ marketing theo yêu cầu từ Admin.  
+B. Danh sách các Use Case chính theo tác nhân 
+- Nhóm chức năng của User (Khách hàng) 
+• UC-01: Đăng ký – Tạo tài khoản mới để sử dụng hệ thống. 
+• UC-02: Đăng nhập / Đăng xuất – Xác thực và kết thúc phiên làm việc. 
+• UC-03: Xem sản phẩm – Duyệt danh sách sản phẩm, xem chi tiết sản phẩm. 
+• UC-04: Tìm kiếm/Lọc sản phẩm – Tìm sản phẩm theo từ khóa/tiêu chí nhằm hỗ 
+trợ quyết định mua. 
+• UC-05: Quản lý giỏ hàng – Thêm/xóa/cập nhật số lượng sản phẩm trong giỏ. 
+• UC-06: Đặt hàng – Tạo đơn hàng từ giỏ hàng, nhập thông tin nhận hàng. 
+• UC-07: Thanh toán – Thực hiện thanh toán cho đơn hàng theo phương thức phù 
+hợp. 
+• UC-08: Xem đơn hàng – Theo dõi lịch sử và trạng thái đơn hàng. 
+• UC-09: Chat/Hỗ trợ khách hàng – Gửi/nhận tin nhắn để tư vấn sản phẩm và hỗ 
+trợ trong quá trình mua. 
+- Nhóm chức năng của Admin (Quản trị viên) 
+• UC-10: Quản lý người dùng  – Quản lý tài khoản người dùng (khóa/mở, cập 
+nhật…). 
+• UC-11: Quản lý danh mục – Quản trị danh mục sản phẩm. 
+• UC-12: Quản lý sản phẩm – Quản trị thông tin sản phẩm (giá, ảnh, tồn kho, trạng 
+thái hiển thị…). 
+• UC-13: Quản lý đơn hàng – Tiếp nhận, xác nhận và cập nhật trạng thái xử lý đơn. 
+• UC-14: Quản lý bài viết – Quản trị các bài viết/tin tức trên hệ thống. 
+• UC-15: Hỗ trợ khách hàng  – Tiếp nhận và phản hồi tin nhắn, xử lý tình huống 
+phát sinh. \n\n===== PAGE 46 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  33 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+• UC-16: Tạo kế hoạch Marketing (AI) – Tạo kế hoạch marketing tự động bằng AI 
+dựa trên sản phẩm được chọn.  
+• UC-17: Sinh nội dung Marketing (AI) – Sinh nội dung quảng cáo tự động (ví dụ 
+bài đăng Facebook Ads) để Admin xem trước và điều chỉnh.  
+• UC-18: Xem/Lưu kế hoạch Marketing – Lưu và quản lý danh sách kế hoạch/bài 
+đăng đã tạo để tái sử dụng.  
+• UC-19: Đăng bài quảng cáo  – Đăng hoặc đưa bài viết marketing vào trạng thái 
+phù hợp (nháp/đã lên lịch/đã đăng) theo quy trình vận hành.  
+C. Quan hệ giữa các Use Case (include/extend) 
+Quan hệ include (bắt buộc xảy ra): 
+• Đặt hàng <<include>> Thanh toán: Sau khi tạo đơn, hệ thống luôn yêu cầu 
+chọn/tiến hành thanh toán theo phương thức phù hợp. 
+Quan hệ extend (phụ thuộc lựa chọn/điều kiện): 
+• Thanh toán MoMo <<extend>> Thanh toán: Kích hoạt khi người dùng chọn 
+phương thức MoMo. 
+• Thanh toán COD <<extend>> Thanh toán: Kích hoạt khi người dùng chọn 
+phương thức thanh toán khi nhận hàng. 
+Quan hệ liên quan đến AI: 
+• Tạo kế hoạch Marketing (AI) và Sinh nội dung Marketing (AI) có sự tham gia 
+của AI System; trong trường hợp AI không phản hồi, hệ thống vẫn cho phép 
+Admin nhập thủ công (đảm bảo tối thiểu). 
+  \n\n===== PAGE 47 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  34 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+3.4.2. Biểu đồ Use Case chi tiết  
+A. Tài khoản & phân quyền 
+ 
+Hình 3.2: Sơ đồ usecase đăng nhập và phân quyền 
+ 
+ 
+B. Sản phẩm & danh mục (Admin quản trị + User xem/tìm kiếm) 
+ 
+Hình 3.3: Sơ đồ usecase quản lý sản phẩm và danh mục 
+\n\n===== PAGE 48 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  35 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+ 
+C. Giỏ hàng – Đặt hàng – Thanh toán 
+ 
+Hình 3.4: Sơ đồ usecase mua hàng và thanh toán 
+ 
+D. Đơn hàng (User xem + Admin xử lý trạng thái) 
+ 
+Hình 3.5: Sơ đồ usecase quản lý đơn hàng 
+ 
+ 
+\n\n===== PAGE 49 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  36 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+E. Marketing AI 
+ 
+ 
+Hình 3.6: Sơ đồ usecase quản lý marketing AI 
+ 
+F. Chat/Hỗ trợ khách hàng (User ↔ Admin) 
+ 
+Hình 3.7: Sơ đồ usecase chat và hỗ trợ khách hàng 
+ 
+  
+\n\n===== PAGE 50 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  37 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+G. Quản lý người dùng 
+ 
+Hình 3.8: Sơ đồ usecase quản lý người dùng 
+ 
+ 
+H. Quản lý bài viết 
+ 
+Hình 3.9: Sơ đồ usecase quản lý bài viết 
+ 
+\n\n===== PAGE 51 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  38 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+3.4.3. Sơ đồ tuần tự (Sequence Diagram) 
+A. Đăng nhập hệ thống (User/Admin) 
+ 
+Hình 3.10: Sơ đồ tuần tự đăng nhập hệ thống 
+B. User xem trang chủ và tìm kiếm sản phẩm 
+ 
+Hình 3.11: Sơ đồ tuần tự user xem trang chủ và tìm kiếm sản phẩm 
+ 
+\n\n===== PAGE 52 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  39 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+C. Quản lý người dùng 
+ 
+Hình 3.12:. Sơ đồ tuần tự quản lý người dùng 
+D. Quản lý sản phẩm 
+ 
+Hình 3.13: Sơ đồ tuần tự quản lý sản phẩm 
+\n\n===== PAGE 53 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  40 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+E. Quản lý đơn hàng 
+ 
+Hình 3.14: Sơ đồ tuần tự quản lý đơn hàng 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n\n===== PAGE 54 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  41 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+F. Quản lý bài viết 
+ 
+Hình 3.15: Sơ đồ tuần tự quản lý bài viết 
+G. Quản lý kế hoạch Marketing 
+ 
+Hình 3.16: Sơ đồ tuần tự quản lý kế hoạch marketing 
+ 
+\n\n===== PAGE 55 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  42 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+H. Hỗ trợ khách hàng 
+ 
+Hình 3.17: Sơ đồ tuần tự chăm sóc khách hàng 
+  
+\n\n===== PAGE 56 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  43 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+I. Đặt hàng và thanh toán 
+ 
+ 
+Hình 3.18: Sơ đồ tuần tự mua hàng và thanh toán 
+3.4.4. Thiết kế cơ sở dữ liệu 
+A. Nhóm người dùng và phân quyền 
+Nhóm này bao gồm bảng users, lưu trữ thông tin tài khoản của người dùng trong 
+hệ thống, bao gồm khách hàng và quản trị viên. Bảng hỗ trợ các nghiệp vụ xác thực, 
+phân quyền truy cập, khóa tài khoản và khôi phục mật khẩu thông qua cơ chế token.  
+Mỗi người dùng có thể phát sinh nhiều đơn hàng, nhiều phiên giỏ hàng và nhiều cuộc 
+hội thoại hỗ trợ khách hàng. Đối với quản trị viên, bảng users còn được liên kết với các 
+nghiệp vụ quản lý nội dung và marketing. 
+\n\n===== PAGE 57 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  44 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+B. Nhóm sản phẩm và danh mục 
+Nhóm này bao gồm các bảng products và categories. Bảng categories lưu trữ thông 
+tin danh mục, phục vụ việc phân loại sản phẩm và nội dung bài viết. Bảng products lưu 
+trữ thông tin chi tiết của từng sản phẩm như tên, giá, hình ảnh, tồn kho và trạng thái hoạt 
+động. Mối quan hệ giữa danh mục và sản phẩm được thiết kế theo dạng một – nhiều, 
+trong đó mỗi sản phẩm thuộc về một danh mục cụ thể. 
+C. Nhóm giỏ hàng và đặt hàng 
+Nhóm giỏ hàng và đơn hàng bao gồm các bảng carts, cart_items, orders và 
+order_items. Nhóm bảng này phản ánh đầy đủ quy trình mua sắm của người dùng từ khi 
+thêm sản phẩm vào giỏ hàng cho đến khi tạo đơn hàng hoàn chỉnh.  Bảng carts đại diện 
+cho giỏ hàng của người dùng, trong khi bảng cart_items lưu trữ chi tiết các sản phẩm có 
+trong giỏ. Khi người dùng tiến hành đặt hàng, hệ thống tạo bản ghi trong bảng orders, 
+đồng thời lưu chi tiết các sản phẩm tại thời điểm đặt hàng vào bảng order_items. 
+Việc lưu trữ thông tin sản phẩm (tên, giá, hình ảnh) trực tiếp trong order_items 
+giúp đảm bảo tính toàn vẹn của dữ liệu lịch sử, tránh ảnh hưởng khi thông tin sản phẩm 
+thay đổi sau này. 
+D. Nhóm thanh toán 
+Thông tin thanh toán được tích hợp trực tiếp trong bảng orders thông qua các thuộc 
+tính như phương thức thanh toán và trạng thái thanh toán. Hệ thống hỗ trợ hai phương 
+thức thanh toán chính là thanh toán trực tuyến qua MoMo và thanh toán khi nhận hàng 
+(COD). Đối với thanh toán MoMo, trạng thái thanh toán được cập nhật theo luồng xử 
+lý Redirect và IPN từ cổng thanh toán. Đối với COD, trạng thái thanh toán được đánh 
+dấu hoàn tất ngay sau khi đơn hàng được tạo. 
+E. Nhóm bài viết và nội dung 
+Nhóm này bao gồm bảng posts, dùng để quản lý các bài viết, tin tức và nội dung 
+hiển thị trên hệ thống. Mỗi bài viết có thể được phân loại theo danh mục, hỗ trợ nhiều 
+trạng thái như nháp hoặc đã xuất bản, phục vụ cho việc quản trị nội dung và truyền 
+thông. 
+F. Nhóm chat và chăm sóc khách hàng 
+Nhóm chăm sóc khách hàng bao gồm các bảng chat_conversations và 
+chat_messages. Bảng chat_conversations đại diện cho một phiên hội thoại giữa khách 
+hàng và hệ thống, có thể được gán cho một quản trị viên xử lý. Bảng chat_messages lưu 
+trữ nội dung chi tiết của từng tin nhắn trong hội thoại.  
+G. Nhóm marketing và trí tuệ nhân tạo 
+Nhóm marketing bao gồm các bảng marketing_plans, marketing_plan_items, 
+marketing_posts và marketing_post_items. Nhóm bảng này phục vụ chức năng xây 
+dựng và quản lý kế hoạch marketing ứng dụng trí tuệ nhân tạo. Hệ thống cho phép liên \n\n===== PAGE 58 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  45 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+kết kế hoạch marketing với các sản phẩm cụ thể, từ đó sinh ra nội dung quảng cáo và 
+các bài đăng marketing phù hợp cho từng nền tảng. 
+ 
+Hình 3.19: Sơ đồ cơ sở dữ liệu hệ thống 
+3.5. Kết luận chương 3 
+Chương 3 đã tập trung phân tích bài toán marketing trong doanh nghiệp vừa và 
+nhỏ dưới góc nhìn nghiệp vụ, từ đó chuyển hóa các vấn đề thực tế thành các yêu cầu 
+chức năng cụ thể của hệ thống. Thay vì tiếp cận bài toán theo hướng kỹ thuật thuần 
+túy, chương này đặt trọng tâm vào quy trình marketing, vai trò của các tác nhân và nhu 
+cầu thực tế của doanh nghiệp. 
+ 
+\n\n===== PAGE 59 =====\nĐồ án tốt nghiệp Đại học Chương 3: Phân tích yêu cầu và thiết kế hệ thống 
+Nguyễn Văn Hùng – B21DCCN417  46 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Thông qua việc xác định các tác nhân chính như chủ doanh nghiệp, trợ lý 
+marketing AI và khách hàng mục tiêu, chương 3 đã làm rõ mối quan hệ giữa con 
+người, dữ liệu và trí tuệ nhân tạo trong quá trình xây dựng kế hoạch marketing. Các 
+chức năng tổng quát và đặc tả yêu cầu chức năng được xây dựng theo luồng nghiệp vụ 
+marketing, giúp hệ thống phản ánh đúng cách doanh nghiệp triển khai marketing trong 
+thực tế. 
+Bên cạnh đó, chương này cũng trình bày thiết kế tổng thể hệ thống thông qua các 
+sơ đồ use case, sơ đồ tuần tự và thiết kế cơ sở dữ liệu. Các mô hình thiết kế không chỉ 
+đảm bảo tính đầy đủ về mặt chức năng mà còn tạo tiền đề cho việc tích hợp AI một 
+cách hiệu quả, đặc biệt trong các chức năng như tạo kế hoạch marketing, sinh nội dung 
+quảng cáo và đăng bài tự động. 
+Kết quả của chương 3 là một bản thiết kế hệ thống hoàn chỉnh, đóng vai trò cầu 
+nối giữa phần lý thuyết và công nghệ ở chương 2 với quá trình cài đặt, triển khai hệ 
+thống ở chương 4.  \n\n===== PAGE 60 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  47 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+CHƯƠNG 4: CÀI ĐẶT VÀ TRIỂN KHAI 
+Chương 4 trình bày quá trình cài đặt và triển khai hệ thống, bao gồm mô tả các 
+chức năng chính và kết quả đạt được. Qua đó, đánh giá mức độ đáp ứng của hệ thống 
+so với các yêu cầu đã đặt ra. 
+4.1. Môi trường phát triển và công cụ sử dụng 
+Hệ thống BEPSACHVIET được phát triển và kiểm thử trong môi trường local với các 
+công cụ và công nghệ hiện đại, đảm bảo khả năng mở rộng và triển khai trong thực tế. 
+Bảng dưới đây trình bày các thành phần chính trong quá trình phát triển hệ thống: 
+Thành phần Công nghệ sử dụng 
+Backend Spring Boot 3.x 
+Frontend ReactJS + Vite 
+AI Service Python + FastAPI 
+Cơ sở dữ liệu MySQL 8.x 
+Bảo mật Spring Security + JWT 
+Thanh toán MoMo Payment Gateway 
+Giao tiếp thời gian thực WebSocket 
+IDE IntelliJ IDEA, Visual Studio Code 
+Hệ điều hành Windows 10 
+Trình duyệt kiểm thử Google Chrome 
+Bảng  4.1: Môi trường và công cụ phát triển hệ thống 
+4.2. Cài đặt hệ thống 
+4.2.1. Cài đặt Backend 
+Backend của hệ thống được xây dựng bằng Spring Boot theo kiến trúc RESTful API. 
+Các chức năng chính bao gồm xác thực người dùng, quản lý nghiệp vụ, xử lý đơn hàng, 
+thanh toán và giao tiếp với dịch vụ AI. 
+Quá trình cài đặt backend bao gồm: 
+• Cấu hình kết nối cơ sở dữ liệu MySQL thông qua file application.properties. 
+• Thiết lập Spring Security kết hợp JWT để xác thực và phân quyền người dùng. 
+• Xây dựng các tầng Controller, Service và Repository nhằm đảm bảo tính tách 
+biệt và dễ bảo trì. 
+• Tích hợp WebSocket phục vụ chức năng chat hỗ trợ khách hàng. 
+• Tích hợp MoMo Payment Gateway để xử lý thanh toán trực tuyến. \n\n===== PAGE 61 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  48 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Backend được triển khai dưới dạng ứng dụng Spring Boot và chạy trên server local trong 
+quá trình phát triển. 
+4.2.2. Cài đặt Frontend 
+Frontend của hệ thống được xây dựng bằng ReactJS kết hợp Vite nhằm tăng tốc độ build 
+và cải thiện trải nghiệm phát triển. 
+Các bước cài đặt frontend bao gồm: 
+• Tổ chức cấu trúc thư mục theo từng module chức năng. 
+• Xây dựng routing cho các trang người dùng và trang quản trị. 
+• Tích hợp gọi API backend thông qua HTTP client. 
+• Quản lý trạng thái đăng nhập bằng JWT được lưu trữ phía client. 
+• Thiết kế giao diện đáp ứng (responsive) cho người dùng và quản trị viên. 
+Frontend được chạy trên trình duyệt web và giao tiếp với backend thông qua các API 
+REST 
+4.2.3. Cài đặt dịch vụ AI (AI Service) 
+Dịch vụ AI được xây dựng bằng Python sử dụng FastAPI, đảm nhiệm các chức năng 
+sinh nội dung marketing và hỗ trợ xây dựng kế hoạch marketing tự động. 
+Quá trình cài đặt AI Service bao gồm: 
+• Triển khai FastAPI làm server cung cấp các API AI. 
+• Áp dụng mô hình Retrieval-Augmented Generation (RAG) để sinh nội dung dựa 
+trên dữ liệu sản phẩm. 
+• Thiết lập cơ chế giao tiếp giữa backend Spring Boot và AI Service thông qua 
+HTTP API. 
+• Đảm bảo AI Service hoạt động độc lập nhưng vẫn tích hợp chặt chẽ với hệ thống 
+chính. 
+4.3. Giao diện người dùng demo 
+4.3.1. Giao diện người dùng (User) 
+Giao diện người dùng được thiết kế theo hướng đơn giản, trực quan và dễ sử dụng, hỗ 
+trợ người dùng trong toàn bộ quá trình mua sắm. 
+Trang chủ: Hiển thị danh mục, sản phẩm nổi bật và các thông tin giới thiệu hệ thống. \n\n===== PAGE 62 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  49 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+ 
+Hình 4.1: Giao diện trang chủ hệ thống 
+Trang danh sách sản phẩm: Cho phép người dùng xem danh sách sản phẩm và thực hiện 
+tìm kiếm, lọc 
+ 
+Hình 4.2: Giao diện danh sách sản phẩm 
+Trang chi tiết sản phẩm: Hiển thị đầy đủ thông tin chi tiết của sản phẩm, hình ảnh và giá 
+bán. 
+ 
+Hình 4.3: Giao diện chi tiết sản phẩm 
+  
+\n\n===== PAGE 63 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  50 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Giỏ hàng: Cho phép người dùng quản lý các sản phẩm đã chọn trước khi đặt hàng. 
+ 
+Hình 4.4: Giao diện giỏ hàng 
+Trang thanh toán: Người dùng nhập thông tin nhận hàng và lựa chọn phương thức thanh 
+toán MoMo hoặc COD. 
+ 
+Hình 4.5: Giao diện thanh toán 
+ 
+  
+\n\n===== PAGE 64 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  51 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Trang theo dõi đơn hàng: Hiển thị danh sách và trạng thái các đơn hàng đã đặt. 
+ 
+Hình 4.6: Giao diện theo dõi đơn hàng 
+ 
+Chat hỗ trợ: Cho phép người dùng trao đổi trực tiếp với quản trị viên để được tư vấn. 
+ 
+Hình 4.7: Giao diện chat hỗ trợ khách hàng 
+ 
+  
+\n\n===== PAGE 65 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  52 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+4.3.2. Giao diện quản trị (Admin) 
+Dashboard: Tổng quan dữ liệu hệ thống và các chức năng quản trị. 
+ 
+Hình 4.8: Giao diện Dashboard 
+ 
+ 
+ 
+Quản lý bài viết: Thêm, sửa, xóa và quản lý thông tin bài viết. 
+ 
+Hình 4.9: Giao diện quản lý bài viết 
+ 
+  
+\n\n===== PAGE 66 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  53 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Giao diện quản lý danh mục: Thêm, sửa, xóa và quản lý thông tin danh mục. 
+ 
+Hình 4.10: Giao diện quản lý danh mục 
+ 
+Quản lý sản phẩm: Thêm, sửa, xóa và quản lý thông tin sản phẩm. 
+ 
+Hình 4.11: Giao diện quản lý sản phẩm 
+ 
+ 
+  
+\n\n===== PAGE 67 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  54 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Quản lý đơn hàng: Theo dõi và cập nhật trạng thái xử lý đơn hàng. 
+ 
+Hình 4.12: Giao diện quản lý đơn hàng 
+ 
+Quản lý người dùng: Quản lý tài khoản người dùng trong hệ thống. 
+ 
+Hình 4.13: Giao diện quản lý người dùng 
+ 
+ 
+\n\n===== PAGE 68 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  55 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Quản lý Marketing AI: Tạo kế hoạch marketing, sinh nội dung quảng cáo tự động bằng 
+AI. 
+ 
+Hình 4.14: Giao diện quản lý Marketing AI 
+ 
+Quản lý bài đăng AI: Tạo content marketing, sinh nội dung quảng cáo tự động bằng AI. 
+ 
+Hình 4.15: Giao diện quản lý bài viết marketing AI 
+ 
+ 
+  
+\n\n===== PAGE 69 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  56 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+Kết quả bài đăng sau khi sử dụng luồng tự động 
+ 
+Hình 4.16: Bài đăng sử dụng content AI 
+Hỗ trợ khách hàng: Giao diện chat để tư vấn và xử lý yêu cầu của khách hàng. 
+ 
+Hình 4.17: Giao diện hỗ trợ khách hàng 
+4.4. Triển khai và kiểm thử hệ thống 
+Hệ thống được triển khai và kiểm thử trên môi trường local. Các chức năng chính như 
+đăng nhập, quản lý sản phẩm, đặt hàng, thanh toán MoMo, chat hỗ trợ và marketing AI 
+đều được kiểm thử và hoạt động ổn định. 
+Quá trình kiểm thử tập trung vào: 
+• Kiểm thử chức năng (Functional Testing) 
+• Kiểm thử luồng nghiệp vụ chính 
+\n\n===== PAGE 70 =====\nĐồ án tốt nghiệp Đại học Chương 4: Cài đặt và triển khai 
+Nguyễn Văn Hùng – B21DCCN417  57 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+• Kiểm thử giao tiếp giữa các thành phần backend, frontend và AI Service 
+Kết quả cho thấy hệ thống đáp ứng đầy đủ các yêu cầu đề ra ban đầu. 
+4.5. Kết luận chương 4 
+Chương 4 đã trình bày quá trình cài đặt, triển khai và kiểm thử hệ thống ứng 
+dụng AI xây dựng kế hoạch marketing cho doanh nghiệp, dựa trên các phân tích và 
+thiết kế đã được đề xuất ở các chương trước. Nội dung chương tập trung làm rõ cách 
+các thành phần của hệ thống được hiện thực hóa trong môi trường thực tế, từ backend, 
+frontend cho đến dịch vụ AI độc lập. 
+Thông qua việc mô tả môi trường phát triển, cấu hình hệ thống và quá trình triển 
+khai, chương này đã chứng minh tính khả thi của kiến trúc đề xuất, đặc biệt là mô hình 
+microservices kết hợp giữa Spring Boot và Python FastAPI. Các chức năng nghiệp vụ 
+chính như quản lý dữ liệu, xây dựng kế hoạch marketing bằng AI, sinh nội dung quảng 
+cáo và đăng bài tự động đều đã được cài đặt và vận hành ổn định trong hệ thống minh 
+họa. 
+Bên cạnh đó, phần trình bày giao diện người dùng và giao diện quản trị cho thấy 
+hệ thống đáp ứng được yêu cầu sử dụng thực tế của doanh nghiệp, với luồng thao tác 
+rõ ràng và dễ tiếp cận đối với người dùng không có chuyên môn kỹ thuật. Kết quả 
+kiểm thử cho thấy các chức năng chính hoạt động đúng theo yêu cầu đặt ra, đồng thời 
+đảm bảo tính ổn định và bảo mật trong quá trình vận hành.  \n\n===== PAGE 71 =====\nĐồ án tốt nghiệp Đại học Kết luận và hướng phát triển 
+Nguyễn Văn Hùng – B21DCCN417  58 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN 
+A. Kết luận 
+Trong khuôn khổ đồ án tốt nghiệp, đề tài “Ứng dụng AI xây dựng kế hoạch 
+marketing cho doanh nghiệp” đã tập trung nghiên cứu bài toán xây dựng kế hoạch 
+marketing trong các doanh nghiệp vừa và nhỏ (SME), nơi mà hoạt động marketing 
+thường mang tính thủ công, thiếu tính hệ thống và phụ thuộc nhiều vào kinh nghiệm cá 
+nhân. 
+Trên cơ sở phân tích thực trạng marketing của doanh nghiệp SME, đồ án đã chỉ ra 
+rằng khó khăn cốt lõi không nằm ở việc thiếu nền tảng bán hàng hay kênh truyền thông, 
+mà nằm ở khả năng xây dựng và duy trì kế hoạch marketing có cấu trúc, phù hợp với dữ 
+liệu và nguồn lực hiện có. Đây chính là bài toán mà trí tuệ nhân tạo có thể tham gia hỗ 
+trợ hiệu quả. 
+Đồ án đã đạt được các kết quả chính sau: 
+• Phân tích và làm rõ bài toán marketing trong doanh nghiệp vừa và nhỏ, xác định 
+các khó khăn và yêu cầu nghiệp vụ đặc thù. 
+• Đề xuất mô hình ứng dụng AI đóng vai trò như một trợ lý marketing, hỗ trợ doanh 
+nghiệp xây dựng kế hoạch marketing và nội dung quảng bá dựa trên dữ liệu thực 
+tế. 
+• Thiết kế và triển khai hệ thống minh họa tích hợp AI, trong đó nền tảng thương 
+mại điện tử Bếp Sạch Việt được sử dụng làm môi trường thực nghiệm nhằm cung 
+cấp dữ liệu và ngữ cảnh kinh doanh thực tế. 
+• Ứng dụng kỹ thuật Retrieval-Augmented Generation (RAG) để đảm bảo nội dung 
+marketing do AI sinh ra bám sát dữ liệu doanh nghiệp, hạn chế sai lệch thông tin. 
+• Xây dựng luồng triển khai nội dung marketing khép kín: AI sinh nội dung quảng 
+cáo và lưu trữ tập trung trên Google Sheet để phục vụ tự động hóa xuất bản thông 
+qua Make. 
+Kết quả triển khai cho thấy giải pháp đề xuất có tính khả thi và phù hợp với đối 
+tượng doanh nghiệp SME, giúp giảm bớt gánh nặng về nhân sự marketing, đồng thời hỗ 
+trợ doanh nghiệp tiếp cận hoạt động marketing theo hướng có hệ thống hơn. 
+B. Những hạn chế của đề tài 
+Mặc dù đạt được các mục tiêu đề ra, đồ án vẫn tồn tại một số hạn chế như sau: 
+• Giải pháp AI hiện tại chủ yếu tập trung vào xây dựng kế hoạch marketing và sinh 
+nội dung, chưa đi sâu vào việc đo lường và tối ưu hiệu quả marketing dựa trên 
+dữ liệu thực tế sau triển khai. \n\n===== PAGE 72 =====\nĐồ án tốt nghiệp Đại học Kết luận và hướng phát triển 
+Nguyễn Văn Hùng – B21DCCN417  59 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+• Hệ thống chưa tích hợp các chỉ số đánh giá hiệu quả marketing (KPI) một cách 
+đầy đủ, do đó chưa thể tự động điều chỉnh kế hoạch marketing dựa trên kết quả 
+thực thi. 
+• Việc đánh giá chất lượng nội dung marketing do AI sinh ra vẫn mang tính định 
+tính, phụ thuộc vào nhận xét của người dùng, chưa có cơ chế đánh giá định lượng 
+rõ ràng. 
+• Phạm vi nghiên cứu tập trung vào doanh nghiệp SME, chưa xem xét đến các mô 
+hình doanh nghiệp lớn với dữ liệu và yêu cầu phức tạp hơn. 
+C. Hướng phát triển trong tương lai 
+Trong tương lai, đề tài có thể được mở rộng và phát triển theo các hướng sau: 
+• Bổ sung cơ chế đánh giá hiệu quả marketing: Tích hợp các chỉ số như lượt tiếp 
+cận, tương tác, tỷ lệ chuyển đổi để đánh giá hiệu quả của kế hoạch marketing và 
+nội dung quảng bá. 
+• Tự động điều chỉnh kế hoạch marketing: Nghiên cứu khả năng cho AI học từ dữ 
+liệu phản hồi sau triển khai nhằm đề xuất các điều chỉnh kế hoạch marketing phù 
+hợp hơn theo thời gian. 
+• Mở rộng phạm vi dữ liệu đầu vào cho AI: Kết hợp thêm dữ liệu hành vi người 
+dùng, lịch sử mua hàng và phản hồi khách hàng để nâng cao độ chính xác của 
+các đề xuất marketing. 
+• Đa dạng hóa kênh marketing: Mở rộng hỗ trợ cho nhiều kênh truyền thông khác 
+nhau thay vì chỉ tập trung vào một số kênh phổ biến. 
+• Tối ưu trải nghiệm người dùng: Hoàn thiện giao diện và quy trình tương tác để 
+giúp doanh nghiệp dễ dàng tiếp cận và sử dụng các chức năng AI marketing hơn. 
+• Tự xây dựng luồng tự động đăng bài, thay vì sử dụng bên thứ ba. 
+  \n\n===== PAGE 73 =====\nĐồ án tốt nghiệp Đại học Tài liệu tham khảo 
+Nguyễn Văn Hùng – B21DCCN417  60 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+TÀI LIỆU THAM KHẢO 
+[1]  T. H. G. A. G. D. &. B. T. Davenport, "How artificial intelligence will change the 
+future of marketing," Journal of the Academy of Marketing Science, 2020.  
+[2]  Pivotal Software, "Spring Boot Reference Documentation," 01 12 2024. [Online]. 
+Available: https://docs.spring.io/spring-boot/docs/current/reference/html/. 
+[3]  Pivotal Software, "Spring Security Reference," Spring Documentation, 12 2024. 
+[Online]. Available: https://docs.spring.io/spring-security/reference/. 
+[4]  J. B. N. S. M. Jones, "JSON Web Token (JWT)," RFC 7519, IETF, 2015. [Online]. 
+Available: https://datatracker.ietf.org/doc/html/rfc7519. 
+[5]  "Java Persistence API Specification," Oracle Corporation, 2024. [Online]. 
+Available: https://jakarta.ee/specifications/persistence/. 
+[6]  S. Ramírez, "FastAPI Documentation," 2024. [Online]. Available: 
+https://fastapi.tiangolo.com/. 
+[7]  P. Lewis, E. Perez and A. Piktus, "Retrieval -Augmented Generation for 
+Knowledge-Intensive NLP Tasks," Advances in Neural Information Processing 
+Systems, 2020. [Online]. Available: https://arxiv.org/abs/2005.11401. 
+[8]  F. A. Research, "FAISS: Facebook AI Similarity Search," GitHub, 2024. [Online]. 
+Available: https://github.com/facebookresearch/faiss. 
+[9]  S. Colvin, "Pydantic Documentation," 2024, [Online]. Available: 
+https://docs.pydantic.dev/. 
+[10]  "MySQL 8.0 Reference Manual – InnoDB and Transactions," Oracle Corporation, 
+2024. [Online]. Available: https://dev.mysql.com/doc/refman/8.0/en/innodb-
+transaction-model.html. 
+[11]  Amazon Web Services, "Amazon S3 Developer Guide," Amazon, 2024. [Online]. 
+Available: https://docs.aws.amazon.com/AmazonS3/latest/userguide/. 
+[12]  E. You, "Vite – Next Generation Frontend Tooling," 2024. [Online]. Available: 
+https://vitejs.dev/guide/. 
+[13]  Staylor, "react -helmet-async Documentation," 2024. [Online]. Available: 
+https://github.com/staylor/react-helmet-async. 
+[14]  I. Fette and A. Melnikov, "The WebSocket Protocol," IETF Datatracker, 2011. 
+[Online]. Available: https://datatracker.ietf.org/doc/html/rfc6455. \n\n===== PAGE 74 =====\nĐồ án tốt nghiệp Đại học Tài liệu tham khảo 
+Nguyễn Văn Hùng – B21DCCN417  61 
+Hoàng Xuân Đức – B21DCCN033  
+Phạm Thành Thái – B21DCCN662   
+[15]  Spring Framework, "Email Support," 2024. [Online]. Available: 
+https://docs.spring.io/spring-framework/reference/integration/email.html. 
+[16]  T. T. Team, "Thymeleaf Documentation," 2024. [Online]. Available: 
+https://www.thymeleaf.org/documentation.html. 
+[17]  MoMo, "MoMo Payment Gateway Documentation," MoMo Developer, 2024. 
+[Online]. Available: https://developers.momo.vn/. 
+[18]  M. H. Huang and R. T. Rust, "A strategic framework for artificial intelligence in 
+marketing," Journal of the Academy of Marketing Science.  
+ 
+ 

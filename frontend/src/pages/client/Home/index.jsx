@@ -46,7 +46,15 @@ export default function HomePage() {
   }
 
   const bannerHeight = isMobile ? 200 : 360;
-  const brands = [...new Set((data?.featured || []).map((p) => p.brand?.name).filter(Boolean))];
+  const brands = (() => {
+    const map = new Map();
+    for (const p of data?.featured || []) {
+      if (p.brand?.id && p.brand?.name && !map.has(p.brand.id)) {
+        map.set(p.brand.id, p.brand);
+      }
+    }
+    return [...map.values()];
+  })();
   const spotlight = data?.featured?.[0];
   const spotlightImg = mainProductImage(spotlight);
 
@@ -134,12 +142,15 @@ export default function HomePage() {
         )}
 
         {brands.length > 0 && (
-          <div className="gs-brand-strip" aria-label="Thương hiệu">
-            {brands.map((name) => (
-              <span key={name} className="gs-brand-chip">
-                {name}
-              </span>
+          <div className="gs-brand-strip" aria-label="Thương hiệu nổi bật">
+            {brands.map((b) => (
+              <Link key={b.id} to={`/brand/${b.id}`} className="gs-brand-chip">
+                {b.name}
+              </Link>
             ))}
+            <Link to="/brands" className="gs-brand-chip gs-brand-chip--more">
+              Xem tất cả →
+            </Link>
           </div>
         )}
 

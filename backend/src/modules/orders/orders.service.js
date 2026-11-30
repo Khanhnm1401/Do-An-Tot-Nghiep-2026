@@ -347,6 +347,14 @@ export const confirmPayment = async (adminId, id, note) => {
   const nextStatus = shouldConfirm ? 'confirmed' : order.status;
 
   const updated = await prisma.$transaction(async (tx) => {
+    if (shouldConfirm) {
+      await exportForSale(tx, {
+        orderId: order.id,
+        orderCode: order.code,
+        items: order.items,
+        adminId: adminId || null,
+      });
+    }
     const result = await tx.order.update({
       where: { id },
       data: {

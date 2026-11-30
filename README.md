@@ -40,6 +40,7 @@ npm run dev
 
 ## Tài liệu
 
+- **`HUONG_DAN_CHAY.md` – hướng dẫn chạy chi tiết (đọc file này trước)**
 - `WEBSITE_TMDT.md` – đặc tả chức năng
 - `YEU_CAU_DU_AN.md` – AI Marketing
 - `CAY_THU_MUC.md` – cấu trúc thư mục

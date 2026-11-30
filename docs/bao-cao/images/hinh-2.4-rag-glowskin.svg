@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#4A5568"/>
+    </marker>
+    <marker id="arrPink" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#C0567A"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2F855A"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="920" fill="#FFFFFF"/>
+  <text x="700" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#2D3748">Hình 2.4 — Mô hình RAG trong GlowSkin</text>
+  <text x="700" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#718096">Indexing (offline) + Retrieve &amp; Generate (online)</text>
+
+  <!-- OFFLINE -->
+  <rect x="30" y="95" width="1340" height="310" rx="14" fill="#FFF8FB" stroke="#F0D6E2" stroke-width="2"/>
+  <rect x="50" y="110" width="300" height="36" rx="8" fill="#E8A0BF"/>
+  <text x="200" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">PHA 1 — INDEXING (Offline)</text>
+
+  <rect x="50" y="170" width="200" height="180" rx="12" fill="#FFFFFF" stroke="#E8A0BF" stroke-width="2"/>
+  <circle cx="70" cy="192" r="12" fill="#E8A0BF"/>
+  <text x="70" y="197" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="150" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Nguồn dữ liệu</text>
+  <text x="150" y="232" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Product</text>
+  <text x="150" y="252" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Brand / Category</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Ingredients / Uses</text>
+  <text x="150" y="292" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Reviews</text>
+  <text x="150" y="322" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">PostgreSQL</text>
+
+  <line x1="250" y1="260" x2="290" y2="260" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="295" y="170" width="210" height="180" rx="12" fill="#FFFFFF" stroke="#CBD5E0" stroke-width="2"/>
+  <circle cx="315" cy="192" r="12" fill="#4A5568"/>
+  <text x="315" y="197" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="400" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Chunking</text>
+  <text x="400" y="230" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">buildChunks()</text>
+  <text x="400" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">overview</text>
+  <text x="400" y="275" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">ingredients / uses</text>
+  <text x="400" y="295" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">skin_type / review</text>
+  <text x="400" y="325" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">chunkType + content</text>
+
+  <line x1="505" y1="260" x2="545" y2="260" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="550" y="170" width="200" height="180" rx="12" fill="#FFFFFF" stroke="#CBD5E0" stroke-width="2"/>
+  <circle cx="570" cy="192" r="12" fill="#4A5568"/>
+  <text x="570" y="197" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="650" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Embedding</text>
+  <text x="650" y="235" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">embedText()</text>
+  <text x="650" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Gemini Embedding</text>
+  <text x="650" y="280" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">768 chiều</text>
+  <text x="650" y="305" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">fallback: localEmbed</text>
+  <text x="650" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#9B4B6B">vector d</text>
+
+  <line x1="750" y1="260" x2="790" y2="260" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="795" y="170" width="530" height="180" rx="12" fill="#FFFFFF" stroke="#68D391" stroke-width="2"/>
+  <circle cx="815" cy="192" r="12" fill="#2F855A"/>
+  <text x="815" y="197" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="1040" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Lưu trữ dual-write — product_chunks</text>
+  <rect x="820" y="220" width="230" height="100" rx="8" fill="#F7FAFC" stroke="#A0AEC0" stroke-width="1.5"/>
+  <text x="935" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2D3748">JSON embedding</text>
+  <text x="935" y="275" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">fallback cosine</text>
+  <text x="935" y="298" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">trên Node.js</text>
+  <rect x="1070" y="220" width="230" height="100" rx="8" fill="#F0FFF4" stroke="#68D391" stroke-width="1.5"/>
+  <text x="1185" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#276749">pgvector embedding_vec</text>
+  <text x="1185" y="275" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">HNSW + cosine</text>
+  <text x="1185" y="298" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">ANN retrieve</text>
+
+  <!-- ONLINE -->
+  <rect x="30" y="430" width="1340" height="400" rx="14" fill="#F7FAFC" stroke="#CBD5E0" stroke-width="2"/>
+  <rect x="50" y="445" width="340" height="36" rx="8" fill="#4A5568"/>
+  <text x="220" y="469" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">PHA 2 — QUERY-TIME (Online)</text>
+
+  <path d="M1185,350 C1185,390 1185,400 600,505" fill="none" stroke="#C0567A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrPink)"/>
+  <text x="980" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#C0567A">dùng chỉ mục đã lập</text>
+
+  <rect x="50" y="510" width="190" height="140" rx="12" fill="#FFFFFF" stroke="#E8A0BF" stroke-width="2"/>
+  <circle cx="70" cy="532" r="12" fill="#E8A0BF"/>
+  <text x="70" y="537" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="145" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2D3748">Query</text>
+  <text x="145" y="570" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Admin AI</text>
+  <text x="145" y="590" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">hoặc Chatbot</text>
+  <text x="145" y="620" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">+ productId (nếu có)</text>
+
+  <line x1="240" y1="580" x2="275" y2="580" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="280" y="510" width="170" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E0" stroke-width="2"/>
+  <circle cx="300" cy="532" r="12" fill="#4A5568"/>
+  <text x="300" y="537" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="365" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2D3748">Embed query</text>
+  <text x="365" y="575" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">vector q</text>
+  <text x="365" y="600" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">768 chiều</text>
+  <text x="365" y="625" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">cùng không gian</text>
+
+  <line x1="450" y1="580" x2="485" y2="580" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="490" y="510" width="220" height="140" rx="12" fill="#FFFFFF" stroke="#C0567A" stroke-width="2"/>
+  <circle cx="510" cy="532" r="12" fill="#C0567A"/>
+  <text x="510" y="537" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">7</text>
+  <text x="600" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2D3748">Retrieve top-k</text>
+  <text x="600" y="570" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">cosine similarity</text>
+  <text x="600" y="592" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">pgvector ưu tiên</text>
+  <text x="600" y="614" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">fallback JSON</text>
+  <text x="600" y="636" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">mặc định k = 5</text>
+
+  <line x1="710" y1="580" x2="745" y2="580" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="750" y="510" width="190" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E0" stroke-width="2"/>
+  <circle cx="770" cy="532" r="12" fill="#4A5568"/>
+  <text x="770" y="537" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">8</text>
+  <text x="845" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2D3748">formatContext</text>
+  <text x="845" y="575" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">[i] chunkType</text>
+  <text x="845" y="597" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">score + content</text>
+  <text x="845" y="625" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">prompt context</text>
+
+  <line x1="940" y1="580" x2="975" y2="580" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="980" y="510" width="170" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E0" stroke-width="2"/>
+  <circle cx="1000" cy="532" r="12" fill="#4A5568"/>
+  <text x="1000" y="537" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">9</text>
+  <text x="1065" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2D3748">Generation</text>
+  <text x="1065" y="575" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Google Gemini</text>
+  <text x="1065" y="597" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">+ instruction</text>
+  <text x="1065" y="625" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">grounding bằng RAG</text>
+
+  <line x1="1150" y1="580" x2="1185" y2="580" stroke="#2F855A" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="1190" y="510" width="150" height="140" rx="12" fill="#F0FFF4" stroke="#68D391" stroke-width="2"/>
+  <circle cx="1210" cy="532" r="12" fill="#2F855A"/>
+  <text x="1210" y="537" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">10</text>
+  <text x="1265" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#276749">Output</text>
+  <text x="1265" y="570" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">JSON</text>
+  <text x="1265" y="592" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4A5568">phân tích /</text>
+  <text x="1265" y="610" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4A5568">content /</text>
+  <text x="1265" y="628" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4A5568">kế hoạch</text>
+
+  <rect x="50" y="680" width="1290" height="60" rx="10" fill="#FFFFFF" stroke="#E8A0BF" stroke-width="1.5"/>
+  <text x="695" y="705" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Trả lời = LLM( Query + Context top-k từ product_chunks )</text>
+  <text x="695" y="728" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#718096">score = cosine(q, d)  |  ưu tiên pgvector; fallback JSON cosine; có thể reindex khi thiếu chunk</text>
+
+  <text x="700" y="790" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#A0AEC0">GlowSkin — Đồ án tốt nghiệp | Sơ đồ tự vẽ (không phải screenshot giao diện)</text>
+</svg>

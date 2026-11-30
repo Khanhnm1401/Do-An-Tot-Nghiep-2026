@@ -19,9 +19,11 @@ import {
   List,
   Divider,
   Alert,
+  Switch,
+  Tooltip as AntTooltip,
 } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Cell,
   Pie,
@@ -31,9 +33,14 @@ import {
 } from 'recharts';
 import dayjs from 'dayjs';
 import { useSearchParams } from 'react-router-dom';
-import { DownloadOutlined, FileMarkdownOutlined } from '@ant-design/icons';
+import {
+  CheckCircleFilled,
+  DownloadOutlined,
+  FileMarkdownOutlined,
+  SearchOutlined,
+} from '@ant-design/icons';
 import { marketingApi } from '../../../api/admin/marketing.api';
-import { adminProductApi } from '../../../api/product.api';
+import { adminProductApi, productApi } from '../../../api/product.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
 import {
   downloadMarketingMarkdown,
@@ -51,9 +58,17 @@ export default function AiMarketingPage() {
   const [contents, setContents] = useState(null);
   const [campaignId, setCampaignId] = useState(null);
   const [compare, setCompare] = useState(null);
-  const [compareLimit, setCompareLimit] = useState(15);
+  const [compareLimit, setCompareLimit] = useState(5);
+  const [compareReindex, setCompareReindex] = useState(false);
   const [assets, setAssets] = useState(null);
   const [lastCallMeta, setLastCallMeta] = useState(null);
+  const [suggestItems, setSuggestItems] = useState([]);
+  const [productSearchText, setProductSearchText] = useState('');
+  const [selectedProductLabel, setSelectedProductLabel] = useState('');
+  const [productSearchLoading, setProductSearchLoading] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const suggestTimer = useRef(null);
+  const searchSeq = useRef(0);
   const [form] = Form.useForm();
   const [contentForm] = Form.useForm();
   const qc = useQueryClient();
@@ -63,14 +78,94 @@ export default function AiMarketingPage() {
     if (fromUrl && fromUrl !== productId) setProductId(fromUrl);
   }, [searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const onSelectProduct = (id) => {
-    setProductId(id);
+  const applyProductSelection = (product) => {
+    if (!product?.id) {
+      setProductId(undefined);
+      setSelectedProductLabel('');
+      setProductSearchText('');
+      setSuggestOpen(false);
+      setSearchParams({});
+      setAnalysis(null);
+      setPlan(null);
+      setContents(null);
+      return;
+    }
+    setProductId(product.id);
+    setSelectedProductLabel(product.name);
+    setProductSearchText(product.name);
+    setSuggestOpen(false);
+    setSuggestItems([]);
     setAnalysis(null);
     setPlan(null);
     setContents(null);
-    if (id) setSearchParams({ productId: String(id) });
-    else setSearchParams({});
+    setSearchParams({ productId: String(product.id) });
+    message.success(`Đã chọn: ${product.name}`);
   };
+
+  const searchProducts = async (raw) => {
+    const term = String(raw || '').trim();
+    const seq = ++searchSeq.current;
+    if (!term) {
+      setSuggestItems([]);
+      setSuggestOpen(false);
+      setProductSearchLoading(false);
+      return [];
+    }
+    setProductSearchLoading(true);
+    setSuggestOpen(true);
+    try {
+      const res = await productApi.suggest(term);
+      let rows = [];
+      if (Array.isArray(res?.data)) rows = res.data;
+      else if (Array.isArray(res)) rows = res;
+      else if (Array.isArray(res?.data?.items)) rows = res.data.items;
+      if (seq !== searchSeq.current) return [];
+      setSuggestItems(rows);
+      setSuggestOpen(true);
+      return rows;
+    } catch (e) {
+      console.warn('[AI Marketing] suggest failed', e?.message || e);
+      if (seq === searchSeq.current) {
+        setSuggestItems([]);
+        setSuggestOpen(true);
+      }
+      return [];
+    } finally {
+      if (seq === searchSeq.current) setProductSearchLoading(false);
+    }
+  };
+
+  const onProductSearch = (value) => {
+    setProductSearchText(value);
+    // Đang gõ lại → bỏ chọn cũ cho đến khi bấm 1 gợi ý
+    if (productId) {
+      setProductId(undefined);
+      setSelectedProductLabel('');
+      setSearchParams({});
+    }
+    if (suggestTimer.current) clearTimeout(suggestTimer.current);
+    suggestTimer.current = setTimeout(() => searchProducts(value), 180);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (suggestTimer.current) clearTimeout(suggestTimer.current);
+    };
+  }, []);
+
+  // Load nhãn SP khi mở từ URL / Sửa sản phẩm
+  useEffect(() => {
+    if (!productId) return;
+    if (selectedProductLabel) return;
+    adminProductApi
+      .getById(productId)
+      .then((res) => {
+        if (!res.data) return;
+        setSelectedProductLabel(res.data.name);
+        setProductSearchText(res.data.name);
+      })
+      .catch(() => {});
+  }, [productId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const { data: stats, isLoading: loadingStats } = useQuery({
     queryKey: ['ai-stats'],
@@ -81,11 +176,6 @@ export default function AiMarketingPage() {
     queryKey: ['ai-status'],
     queryFn: async () => (await marketingApi.status()).data,
     refetchInterval: 60_000,
-  });
-
-  const { data: products } = useQuery({
-    queryKey: ['admin-products-options'],
-    queryFn: async () => (await adminProductApi.list({ limit: 100 })).data.items,
   });
 
   const isMockMode = aiStatus?.mode === 'mock';
@@ -143,10 +233,10 @@ export default function AiMarketingPage() {
     queryFn: async () => (await marketingApi.campaigns({ limit: 20 })).data,
   });
 
-  const productOptions = useMemo(
-    () => (products || []).map((p) => ({ value: p.id, label: p.name })),
-    [products],
-  );
+  const { data: savedContents } = useQuery({
+    queryKey: ['ai-saved-contents'],
+    queryFn: async () => (await marketingApi.listContents({ limit: 30 })).data,
+  });
 
   const reindex = useMutation({
     mutationFn: () => marketingApi.reindex(productId),
@@ -218,9 +308,10 @@ export default function AiMarketingPage() {
   const saveContent = useMutation({
     mutationFn: (payload) => marketingApi.saveContent(payload),
     onSuccess: () => {
-      message.success('Đã lưu nội dung');
+      message.success('Đã lưu nội dung — xem tab «Lịch sử & chiến dịch»');
       qc.invalidateQueries({ queryKey: ['ai-stats'] });
       qc.invalidateQueries({ queryKey: ['ai-campaigns'] });
+      qc.invalidateQueries({ queryKey: ['ai-saved-contents'] });
     },
     onError: (e) => message.error(e.message),
   });
@@ -229,7 +320,7 @@ export default function AiMarketingPage() {
     mutationFn: () =>
       marketingApi.compareRag({
         limit: compareLimit,
-        reindex: true,
+        reindex: compareReindex,
       }),
     onSuccess: (res) => {
       setCompare(res.data);
@@ -237,7 +328,12 @@ export default function AiMarketingPage() {
         `Đã so sánh ${res.data?.summary?.productCount || 0} sản phẩm (RAG vs No-RAG)`,
       );
     },
-    onError: (e) => message.error(e.message),
+    onError: (e) =>
+      message.error(
+        e.message?.includes('timeout')
+          ? 'So sánh quá lâu / timeout — giảm Số SP xuống 3–5 rồi chạy lại'
+          : e.message,
+      ),
   });
 
   const suggestAssets = useMutation({
@@ -286,8 +382,7 @@ export default function AiMarketingPage() {
     value: Number(b.amount) || 0,
   }));
 
-  const selectedProductName =
-    productOptions.find((p) => p.value === productId)?.label || '';
+  const selectedProductName = selectedProductLabel || '';
 
   const exportPayload = () => ({
     productName: selectedProductName,
@@ -334,21 +429,37 @@ export default function AiMarketingPage() {
           {modeTag}
         </Space>
         <Space wrap>
-          <Button
-            icon={<FileMarkdownOutlined />}
-            disabled={!canExport}
-            onClick={onExportMd}
+          <AntTooltip
+            title={
+              canExport
+                ? 'Tải báo cáo Markdown từ kết quả AI hiện tại'
+                : 'Chạy phân tích / lập kế hoạch / sinh nội dung / so sánh RAG trước'
+            }
           >
-            Xuất Markdown
-          </Button>
-          <Button
-            type="primary"
-            icon={<DownloadOutlined />}
-            disabled={!canExport}
-            onClick={onExportPdf}
+            <Button
+              icon={<FileMarkdownOutlined />}
+              disabled={!canExport}
+              onClick={onExportMd}
+            >
+              Xuất Markdown
+            </Button>
+          </AntTooltip>
+          <AntTooltip
+            title={
+              canExport
+                ? 'In / lưu PDF từ kết quả AI hiện tại'
+                : 'Chạy phân tích / lập kế hoạch / sinh nội dung / so sánh RAG trước'
+            }
           >
-            Xuất PDF
-          </Button>
+            <Button
+              type="primary"
+              icon={<DownloadOutlined />}
+              disabled={!canExport}
+              onClick={onExportPdf}
+            >
+              Xuất PDF
+            </Button>
+          </AntTooltip>
         </Space>
       </Space>
       {aiStatus?.hint && (
@@ -394,22 +505,27 @@ export default function AiMarketingPage() {
       </Row>
 
       <Card style={{ marginBottom: 24 }}>
-        <Space wrap>
-          <Select
-            showSearch
-            optionFilterProp="label"
-            placeholder="Chọn sản phẩm để bắt đầu"
-            style={{ width: 360 }}
-            options={productOptions}
-            value={productId}
-            onChange={onSelectProduct}
-            allowClear
-          />
+        <Space wrap align="start" style={{ width: '100%', marginBottom: 12 }}>
+          <div style={{ flex: '1 1 360px', minWidth: 280, maxWidth: 560 }}>
+            <Input
+              size="large"
+              allowClear
+              prefix={<SearchOutlined />}
+              value={productSearchText}
+              placeholder="Gõ: sữa rửa mặt / makeup / cerave … rồi chọn SP ở danh sách bên dưới"
+              onChange={(e) => onProductSearch(e.target.value)}
+              onFocus={() => {
+                const t = productSearchText.trim();
+                if (!t) return;
+                if (suggestItems.length) setSuggestOpen(true);
+                else searchProducts(t);
+              }}
+            />
+          </div>
           <Button
             disabled={!productId}
             loading={reindex.isPending}
             onClick={() => reindex.mutate()}
-            title={!productId ? 'Chọn sản phẩm trước' : undefined}
           >
             Đồng bộ RAG (reindex)
           </Button>
@@ -418,20 +534,78 @@ export default function AiMarketingPage() {
             disabled={!productId}
             loading={analyze.isPending}
             onClick={() => analyze.mutate()}
-            title={!productId ? 'Chọn sản phẩm trước' : undefined}
           >
             AI phân tích sản phẩm
           </Button>
           {modeTag}
         </Space>
-        {!productId && (
+
+        {productId ? (
+          <Alert
+            type="success"
+            showIcon
+            icon={<CheckCircleFilled />}
+            style={{ marginBottom: 12 }}
+            message={`Đã chọn SP #${productId}: ${selectedProductLabel}`}
+            action={
+              <Button size="small" onClick={() => applyProductSelection(null)}>
+                Đổi SP
+              </Button>
+            }
+          />
+        ) : (
           <Alert
             type="info"
             showIcon
-            style={{ marginTop: 16 }}
-            message="Chọn sản phẩm ở ô bên trên để bật các nút RAG / phân tích / gợi ý voucher"
-            description="Trang không bị lỗi — các nút xám là vì chưa chọn SP. Có thể mở từ Sửa sản phẩm → AI Marketing."
+            style={{ marginBottom: 12 }}
+            message="Gõ từ khóa ở ô trên — danh sách gợi ý hiện ngay bên dưới. Bấm 1 dòng để chọn SP."
           />
+        )}
+
+        {suggestOpen && !productId && (
+          <Card
+            size="small"
+            title={
+              productSearchLoading
+                ? 'Đang tìm gợi ý…'
+                : `Gợi ý sản phẩm (${suggestItems.length})`
+            }
+            styles={{ body: { padding: suggestItems.length ? 0 : 16 } }}
+          >
+            {productSearchLoading ? (
+              <div style={{ padding: 24, textAlign: 'center' }}>
+                <Spin />
+              </div>
+            ) : suggestItems.length === 0 ? (
+              <Typography.Text type="secondary">
+                Không có gợi ý cho “{productSearchText}”. Thử: sữa rửa mặt, makeup, serum,
+                cerave…
+              </Typography.Text>
+            ) : (
+              <List
+                dataSource={suggestItems}
+                renderItem={(p) => (
+                  <List.Item
+                    key={p.id}
+                    style={{ padding: '10px 16px', cursor: 'pointer' }}
+                    onClick={() => applyProductSelection(p)}
+                    actions={[
+                      <Button key="pick" type="link" onClick={() => applyProductSelection(p)}>
+                        Chọn
+                      </Button>,
+                    ]}
+                  >
+                    <List.Item.Meta
+                      title={p.name}
+                      description={[p.brand?.name, p.category?.name, p.sku]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    />
+                  </List.Item>
+                )}
+              />
+            )}
+          </Card>
         )}
       </Card>
 
@@ -665,7 +839,18 @@ export default function AiMarketingPage() {
                         fallback={contents.fallback}
                         fallbackReason={contents.fallbackReason}
                       />
+                      <Alert
+                        type="info"
+                        showIcon
+                        style={{ marginTop: 8 }}
+                        message="Bấm «Lưu» trên từng phiên bản để tăng «Nội dung đã lưu» và xem lại ở tab Lịch sử."
+                      />
                     </div>
+                  )}
+                  {!contents && (
+                    <Typography.Paragraph type="secondary">
+                      Chọn sản phẩm → điền form → AI sinh nội dung. Sau đó bấm Lưu từng phiên bản.
+                    </Typography.Paragraph>
                   )}
                   {(contents?.result?.versions || []).map((v, idx) => (
                     <Card
@@ -855,21 +1040,36 @@ export default function AiMarketingPage() {
             children: (
               <>
                 <Typography.Paragraph type="secondary">
-                  Chạy phân tích song song <strong>có RAG</strong> và{' '}
-                  <strong>không RAG</strong> trên 10–20 sản phẩm, đo groundedness
-                  (% khớp token tên/brand/thành phần trong kết quả) — dùng làm bảng
-                  phụ lục đồ án. Nên bật Gemini thật (
-                  <code>GEMINI_API_KEY</code> + <code>AI_MOCK=false</code>) để kết
-                  quả thuyết phục hơn mock.
+                  Phân tích lần lượt <strong>có RAG</strong> và{' '}
+                  <strong>không RAG</strong>, đo groundedness (% khớp tên/brand/thành
+                  phần) — bảng phụ lục đồ án. Nên để <strong>3–5 SP</strong> (mỗi SP =
+                  2 lần gọi Gemini). Bảng trống khi đang chạy là bình thường, đợi
+                  tới khi có số liệu tổng hợp phía trên.
                 </Typography.Paragraph>
-                <Space wrap style={{ marginBottom: 16 }}>
+                <Alert
+                  type="info"
+                  showIcon
+                  style={{ marginBottom: 12 }}
+                  message="Không cần chọn sản phẩm ở ô trên — tab này tự lấy N SP bán chạy nhất."
+                />
+                <Space wrap style={{ marginBottom: 16 }} align="center">
                   <InputNumber
-                    min={5}
-                    max={20}
+                    min={3}
+                    max={15}
                     value={compareLimit}
-                    onChange={(v) => setCompareLimit(v || 15)}
+                    onChange={(v) => setCompareLimit(v || 5)}
                     addonBefore="Số SP"
                   />
+                  <Space>
+                    <Switch
+                      checked={compareReindex}
+                      onChange={setCompareReindex}
+                      disabled={runCompare.isPending}
+                    />
+                    <Typography.Text type="secondary">
+                      Reindex trước (chậm hơn)
+                    </Typography.Text>
+                  </Space>
                   <Button
                     type="primary"
                     loading={runCompare.isPending}
@@ -879,7 +1079,13 @@ export default function AiMarketingPage() {
                   </Button>
                 </Space>
                 {runCompare.isPending && (
-                  <Spin tip="Đang reindex + phân tích từng SP (có thể mất vài phút)…" />
+                  <Alert
+                    type="warning"
+                    showIcon
+                    style={{ marginBottom: 16 }}
+                    message={`Đang so sánh ${compareLimit} sản phẩm…`}
+                    description="Mỗi SP gọi AI 2 lần. Bảng bên dưới sẽ còn trống đến khi xong toàn bộ — đừng F5. Thường 1–3 phút với 5 SP."
+                  />
                 )}
                 {compare?.summary && (
                   <Row gutter={16} style={{ marginBottom: 16 }}>
@@ -926,6 +1132,11 @@ export default function AiMarketingPage() {
                   loading={runCompare.isPending}
                   dataSource={compare?.rows || []}
                   scroll={{ x: 960 }}
+                  locale={{
+                    emptyText: runCompare.isPending
+                      ? 'Đang chạy… kết quả sẽ hiện khi hoàn tất'
+                      : 'Chưa có dữ liệu — bấm «Chạy so sánh RAG vs No-RAG»',
+                  }}
                   columns={[
                     { title: 'Sản phẩm', dataIndex: 'productName', width: 220 },
                     { title: 'Brand', dataIndex: 'brand', width: 120 },
@@ -982,6 +1193,45 @@ export default function AiMarketingPage() {
             label: 'Lịch sử & chiến dịch',
             children: (
               <>
+                <Typography.Title level={5}>Nội dung đã lưu</Typography.Title>
+                <Table
+                  rowKey="id"
+                  size="small"
+                  dataSource={savedContents?.items || []}
+                  locale={{
+                    emptyText:
+                      'Chưa lưu nội dung nào — tab Sinh nội dung → bấm Lưu trên phiên bản',
+                  }}
+                  columns={[
+                    { title: 'Kênh', dataIndex: 'channel', width: 100 },
+                    {
+                      title: 'Tiêu đề',
+                      dataIndex: 'title',
+                      ellipsis: true,
+                      render: (v) => v || '—',
+                    },
+                    {
+                      title: 'Chiến dịch',
+                      dataIndex: ['campaign', 'name'],
+                      render: (v) => v || '—',
+                    },
+                    {
+                      title: 'Trạng thái',
+                      dataIndex: 'status',
+                      width: 100,
+                      render: (s) => (
+                        <Tag color={s === 'approved' ? 'green' : 'default'}>{s}</Tag>
+                      ),
+                    },
+                    {
+                      title: 'Cập nhật',
+                      dataIndex: 'updatedAt',
+                      width: 160,
+                      render: (v) => new Date(v).toLocaleString('vi-VN'),
+                    },
+                  ]}
+                  style={{ marginBottom: 24 }}
+                />
                 <Typography.Title level={5}>Chiến dịch</Typography.Title>
                 <Table
                   rowKey="id"

@@ -67,6 +67,7 @@ export const useAuthStore = create((set, get) => ({
         user: res.data.user,
         requiresEmailVerification: Boolean(res.data.requiresEmailVerification),
         message: res.data.message,
+        devVerifyUrl: res.data.devVerifyUrl || null,
       };
     } finally {
       set({ loading: false });

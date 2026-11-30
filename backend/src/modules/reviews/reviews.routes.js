@@ -5,6 +5,7 @@ import { requireRole } from '../../middlewares/requireRole.js';
 
 const router = Router();
 router.get('/product/:productId', controller.listByProduct);
+router.get('/eligibility/:productId', authenticate, controller.eligibility);
 router.post('/', authenticate, controller.create);
 export default router;
 

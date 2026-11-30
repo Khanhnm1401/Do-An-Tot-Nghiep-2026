@@ -6,6 +6,7 @@ import { prisma } from '../../config/prisma.js';
 import { env } from '../../config/env.js';
 import { ApiError } from '../../utils/ApiError.js';
 import {
+  isSmtpConfigured,
   resetPasswordEmailHtml,
   sendMail,
   verifyEmailHtml,
@@ -55,18 +56,15 @@ const createEmailVerification = async (user) => {
   });
 
   const verifyUrl = `${env.clientUrl}/verify-email?token=${rawToken}`;
-  await sendMail({
+  const mailResult = await sendMail({
     to: user.email,
     subject: `[GlowSkin] Xác minh email`,
     html: verifyEmailHtml({ fullName: user.fullName, verifyUrl }),
     text: `Xác minh email: ${verifyUrl}`,
   });
 
-  if (process.env.NODE_ENV !== 'production') {
-    console.log(`[auth] Verify link (dev): ${verifyUrl}`);
-  }
-
-  return verifyUrl;
+  console.log(`[auth] Verify link (dev): ${verifyUrl}`);
+  return { verifyUrl, mailResult };
 };
 
 export const register = async ({ fullName, email, phone, password }) => {
@@ -86,14 +84,20 @@ export const register = async ({ fullName, email, phone, password }) => {
     },
   });
 
-  await createEmailVerification(user);
+  const { verifyUrl, mailResult } = await createEmailVerification(user);
+  const smtpReady = isSmtpConfigured();
+  const mailOk = Boolean(mailResult?.messageId);
+  // Dev/local: luôn trả link dự phòng (Brevo có thể nhận SMTP nhưng Gmail chưa thấy thư)
+  const exposeLink = !smtpReady || !mailOk || process.env.NODE_ENV !== 'production';
 
   // Không cấp JWT trước khi xác minh email
   return {
     user: publicUser(user),
     requiresEmailVerification: true,
-    message:
-      'Đăng ký thành công. Kiểm tra email để xác minh tài khoản trước khi đăng nhập.',
+    message: mailOk
+      ? 'Đăng ký thành công. Kiểm tra hộp thư (và Spam). Nếu không thấy, dùng link xác minh trên form.'
+      : 'Đăng ký thành công nhưng gửi mail lỗi — dùng link xác minh trên form.',
+    ...(exposeLink ? { devVerifyUrl: verifyUrl } : {}),
   };
 };
 
@@ -238,18 +242,26 @@ export const verifyEmail = async ({ token }) => {
 
 export const resendVerification = async ({ email }) => {
   const normalized = String(email || '').trim().toLowerCase();
-  const generic = {
-    message:
-      'Nếu email tồn tại và chưa xác minh, chúng tôi đã gửi lại link xác minh.',
-  };
 
   const user = await prisma.user.findUnique({ where: { email: normalized } });
   if (!user || !user.isActive || user.emailVerified || !user.passwordHash) {
-    return generic;
+    return {
+      message:
+        'Nếu email tồn tại và chưa xác minh, chúng tôi đã gửi lại link xác minh.',
+    };
   }
 
-  await createEmailVerification(user);
-  return generic;
+  const { verifyUrl, mailResult } = await createEmailVerification(user);
+  const mailOk = Boolean(mailResult?.messageId);
+  const exposeLink =
+    !isSmtpConfigured() || !mailOk || process.env.NODE_ENV !== 'production';
+
+  return {
+    message: mailOk
+      ? 'Đã gửi lại email xác minh. Kiểm tra hộp thư + Spam; nếu không thấy, dùng link trên form.'
+      : 'Gửi mail lỗi — dùng link xác minh trên form.',
+    ...(exposeLink ? { devVerifyUrl: verifyUrl } : {}),
+  };
 };
 
 export const me = async (userId) => {

@@ -33,6 +33,8 @@ import { useCartStore } from '../../stores/cartStore';
 import { productApi } from '../../api/product.api';
 import { categoryApi } from '../../api/category.api';
 import { colors } from '../../theme/tokens';
+import { formatCurrency } from '../../utils/formatCurrency';
+import { mainProductImage, onMediaError } from '../../utils/mediaUrl';
 
 const { useBreakpoint } = Grid;
 
@@ -67,60 +69,118 @@ export default function Header() {
   const count = useCartStore((s) => s.count());
   const [q, setQ] = useState('');
   const [options, setOptions] = useState([]);
+  const [suggestLoading, setSuggestLoading] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [storeOpen, setStoreOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const accountRef = useRef(null);
+  const suggestMapRef = useRef(new Map());
 
   const { data: categories } = useQuery({
     queryKey: ['categories'],
     queryFn: async () => (await categoryApi.tree()).data,
   });
 
+  const goSearchResults = (term) => {
+    const t = (term || '').trim();
+    if (!t) {
+      message.info('Nhập từ khóa để tìm kiếm');
+      return;
+    }
+    navigate(`/search?q=${encodeURIComponent(t)}`);
+    setSearchOpen(false);
+    setOptions([]);
+  };
+
   useEffect(() => {
-    if (!q || q.trim().length < 2) {
+    const term = q.trim();
+    if (term.length < 2) {
       setOptions([]);
+      setSuggestLoading(false);
+      suggestMapRef.current = new Map();
       return undefined;
     }
-    const t = setTimeout(async () => {
+
+    let cancelled = false;
+    setSuggestLoading(true);
+    const timer = setTimeout(async () => {
       try {
-        const res = await productApi.suggest(q.trim());
-        const items = res.data || [];
-        setOptions(
-          items.map((p) => ({
-            value: p.name,
+        const res = await productApi.suggest(term);
+        if (cancelled) return;
+        const items = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
+        const map = new Map();
+        const productOptions = items.map((p) => {
+          const key = `product:${p.id}`;
+          map.set(key, p);
+          return {
+            value: key,
             label: (
-              <Link
-                to={`/product/${p.slug}`}
-                onClick={() => {
-                  setQ('');
-                  setOptions([]);
-                  setSearchOpen(false);
-                }}
-                style={{ display: 'flex', gap: 8, alignItems: 'center' }}
-              >
+              <div className="gs-suggest-item">
                 <img
-                  src={p.images?.[0]?.imageUrl || '/placeholder-product.svg'}
+                  src={mainProductImage(p)}
                   alt=""
-                  width={36}
-                  height={36}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = '/placeholder-product.svg';
-                  }}
-                  style={{ objectFit: 'cover', borderRadius: 6 }}
+                  width={40}
+                  height={40}
+                  onError={onMediaError}
                 />
-                <span style={{ flex: 1 }}>{p.name}</span>
-              </Link>
+                <div className="gs-suggest-meta">
+                  <div className="gs-suggest-name">{p.name}</div>
+                  <div className="gs-suggest-sub">
+                    {p.brand?.name ? `${p.brand.name} · ` : ''}
+                    {formatCurrency(p.price)}
+                  </div>
+                </div>
+              </div>
             ),
-          })),
-        );
+          };
+        });
+
+        suggestMapRef.current = map;
+        const next = [...productOptions];
+        if (items.length > 0) {
+          next.push({
+            value: `search:${term}`,
+            label: (
+              <div className="gs-suggest-all">
+                Xem tất cả kết quả cho “{term}”
+              </div>
+            ),
+          });
+        } else {
+          next.push({
+            value: `search:${term}`,
+            label: (
+              <div className="gs-suggest-empty">
+                Không thấy gợi ý — Enter để tìm “{term}”
+              </div>
+            ),
+          });
+        }
+        setOptions(next);
       } catch {
-        setOptions([]);
+        if (!cancelled) {
+          suggestMapRef.current = new Map();
+          setOptions([
+            {
+              value: `search:${term}`,
+              label: (
+                <div className="gs-suggest-empty">
+                  Không tải được gợi ý — Enter để tìm “{term}”
+                </div>
+              ),
+            },
+          ]);
+        }
+      } finally {
+        if (!cancelled) setSuggestLoading(false);
       }
-    }, 300);
-    return () => clearTimeout(t);
+    }, 250);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [q]);
 
   useEffect(() => {
@@ -166,32 +226,62 @@ export default function Header() {
   };
 
   const searchBox = (
+    <div className="gs-search-anchor" style={{ width: '100%', position: 'relative' }}>
     <AutoComplete
+      className="gs-search-autocomplete"
       options={options}
       value={q}
-      onChange={setQ}
       style={{ width: '100%' }}
-      onSelect={() => {
+      popupClassName="gs-search-dropdown"
+      popupMatchSelectWidth
+      defaultActiveFirstOption={false}
+      filterOption={false}
+      optionFilterProp="label"
+      getPopupContainer={(trigger) =>
+        trigger?.closest?.('.gs-search-anchor') || trigger?.parentElement || document.body
+      }
+      notFoundContent={
+        suggestLoading ? 'Đang tìm gợi ý…' : q.trim().length >= 2 ? 'Không có gợi ý' : null
+      }
+      onSearch={(value) => setQ(value)}
+      onChange={(value) => {
+        // Khi chọn option, value là key nội bộ — không ghi đè ô tìm
+        if (String(value || '').startsWith('product:') || String(value || '').startsWith('search:')) {
+          return;
+        }
+        setQ(value ?? '');
+      }}
+      onSelect={(value) => {
+        const raw = String(value || '');
+        if (raw.startsWith('product:')) {
+          const product = suggestMapRef.current.get(raw);
+          if (product?.slug) {
+            navigate(`/product/${product.slug}`);
+            setQ('');
+            setOptions([]);
+            setSearchOpen(false);
+            return;
+          }
+        }
+        if (raw.startsWith('search:')) {
+          goSearchResults(raw.slice('search:'.length));
+          setQ('');
+          return;
+        }
+        goSearchResults(raw || q);
         setQ('');
-        setOptions([]);
       }}
     >
       <Input.Search
         size="large"
         placeholder="Tìm kiếm sản phẩm, thương hiệu..."
-        onSearch={(value) => {
-          const term = (value || q || '').trim();
-          if (term) {
-            navigate(`/search?q=${encodeURIComponent(term)}`);
-            setSearchOpen(false);
-          } else {
-            message.info('Nhập từ khóa để tìm kiếm');
-          }
-        }}
+        loading={suggestLoading}
+        onSearch={(value) => goSearchResults(value || q)}
         allowClear
         enterButton={<SearchOutlined />}
       />
     </AutoComplete>
+    </div>
   );
 
   return (

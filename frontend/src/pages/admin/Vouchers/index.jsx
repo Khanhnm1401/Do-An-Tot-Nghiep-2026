@@ -37,8 +37,8 @@ export default function VouchersPage() {
       const payload = {
         ...values,
         code: values.code?.toUpperCase(),
-        startAt: values.range?.[0]?.toISOString() || null,
-        endAt: values.range?.[1]?.toISOString() || null,
+        startAt: values.range?.[0]?.startOf('day')?.toISOString() || null,
+        endAt: values.range?.[1]?.endOf('day')?.toISOString() || null,
       };
       delete payload.range;
       return editing
@@ -167,6 +167,8 @@ export default function VouchersPage() {
         onOk={() => form.submit()}
         confirmLoading={save.isPending}
         destroyOnHidden
+        forceRender
+        styles={{ body: { overflow: 'visible' } }}
       >
         <Form form={form} layout="vertical" onFinish={(v) => save.mutate(v)}>
           <Form.Item
@@ -182,6 +184,7 @@ export default function VouchersPage() {
                 { value: 'percent', label: 'Phần trăm (%)' },
                 { value: 'fixed', label: 'Số tiền cố định' },
               ]}
+              getPopupContainer={(node) => node.parentElement || document.body}
             />
           </Form.Item>
           <Form.Item name="value" label="Giá trị" rules={[{ required: true }]}>
@@ -197,7 +200,16 @@ export default function VouchersPage() {
             <InputNumber min={1} style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item name="range" label="Thời gian hiệu lực">
-            <DatePicker.RangePicker style={{ width: '100%' }} showTime />
+            <DatePicker.RangePicker
+              style={{ width: '100%' }}
+              format="DD/MM/YYYY"
+              placeholder={['Ngày bắt đầu', 'Ngày kết thúc']}
+              allowEmpty={[true, true]}
+              getPopupContainer={(trigger) =>
+                trigger.closest('.ant-modal-body') || trigger.parentElement || document.body
+              }
+              styles={{ popup: { root: { zIndex: 2100 } } }}
+            />
           </Form.Item>
           <Form.Item name="isActive" label="Kích hoạt" valuePropName="checked">
             <Switch />

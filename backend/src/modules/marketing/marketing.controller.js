@@ -29,6 +29,10 @@ export const saveContent = asyncHandler(async (req, res) => {
   res.status(req.body.id ? 200 : 201).json({ success: true, data });
 });
 
+export const listContents = asyncHandler(async (req, res) => {
+  res.json({ success: true, data: await service.listContents(req.query) });
+});
+
 export const history = asyncHandler(async (req, res) => {
   res.json({ success: true, data: await service.history(req.query) });
 });

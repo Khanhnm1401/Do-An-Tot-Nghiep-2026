@@ -65,8 +65,8 @@ async function main() {
     },
     bank_info: {
       bank_id: 'MB',
-      account_no: '0123456789',
-      account_name: 'NGUYEN VAN A',
+      account_no: '0396442532',
+      account_name: 'NGUYEN MINH KHANH',
     },
   };
 

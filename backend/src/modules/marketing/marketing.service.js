@@ -151,7 +151,9 @@ export const analyzeProduct = async (
  * body: { limit?: 10-20, productIds?: number[], reindex?: boolean }
  */
 export const compareRag = async (userId, payload = {}) => {
-  const limit = Math.min(20, Math.max(5, Number(payload.limit) || 15));
+  // Mặc định 5 SP, không reindex hàng loạt (tránh quota/timeout). Max 15.
+  const limit = Math.min(15, Math.max(3, Number(payload.limit) || 5));
+  const doReindex = payload.reindex === true;
   let products;
 
   if (Array.isArray(payload.productIds) && payload.productIds.length) {
@@ -172,18 +174,22 @@ export const compareRag = async (userId, payload = {}) => {
     });
   }
 
-  if (payload.reindex !== false) {
+  if (doReindex) {
     for (const p of products) {
       await reindexProduct(p.id);
     }
   }
 
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const rows = [];
-  for (const p of products) {
+  for (let i = 0; i < products.length; i += 1) {
+    const p = products[i];
     const withRag = await analyzeProduct(userId, {
       productId: p.id,
       useRag: true,
     });
+    // Nghỉ ngắn giữa 2 lần gọi để giảm 429 quota
+    await sleep(400);
     const withoutRag = await analyzeProduct(userId, {
       productId: p.id,
       useRag: false,
@@ -215,6 +221,8 @@ export const compareRag = async (userId, payload = {}) => {
           ? 'with_rag'
           : 'without_rag',
     });
+
+    if (i < products.length - 1) await sleep(600);
   }
 
   const avg = (key) =>
@@ -528,16 +536,22 @@ export const getCampaign = async (id) => {
 };
 
 export const saveContent = async (payload) => {
+  const channel =
+    payload.channel === 'tiktok' || payload.channel === 'facebook'
+      ? payload.channel
+      : 'facebook';
+  const hashtags = Array.isArray(payload.hashtags)
+    ? payload.hashtags.join(' ')
+    : payload.hashtags || null;
+
   if (payload.id) {
     return prisma.marketingContent.update({
       where: { id: Number(payload.id) },
       data: {
         title: payload.title,
         body: payload.body,
-        hashtags: Array.isArray(payload.hashtags)
-          ? payload.hashtags.join(' ')
-          : payload.hashtags,
-        channel: payload.channel,
+        hashtags,
+        channel,
         status: payload.status || 'draft',
         scheduledDate: payload.scheduledDate ? new Date(payload.scheduledDate) : null,
         campaignId: payload.campaignId ? Number(payload.campaignId) : undefined,
@@ -547,16 +561,36 @@ export const saveContent = async (payload) => {
   return prisma.marketingContent.create({
     data: {
       campaignId: payload.campaignId ? Number(payload.campaignId) : null,
-      channel: payload.channel || 'facebook',
+      channel,
       title: payload.title || null,
       body: payload.body || '',
-      hashtags: Array.isArray(payload.hashtags)
-        ? payload.hashtags.join(' ')
-        : payload.hashtags || null,
+      hashtags,
       status: payload.status || 'draft',
       scheduledDate: payload.scheduledDate ? new Date(payload.scheduledDate) : null,
     },
   });
+};
+
+export const listContents = async (query = {}) => {
+  const { page, limit, skip } = getPagination(query);
+  const where = {};
+  if (query.campaignId) where.campaignId = Number(query.campaignId);
+  if (query.status) where.status = query.status;
+  if (query.channel) where.channel = query.channel;
+
+  const [total, items] = await Promise.all([
+    prisma.marketingContent.count({ where }),
+    prisma.marketingContent.findMany({
+      where,
+      include: {
+        campaign: { select: { id: true, name: true } },
+      },
+      orderBy: { updatedAt: 'desc' },
+      skip,
+      take: limit,
+    }),
+  ]);
+  return { items, meta: paginationMeta(total, page, limit) };
 };
 
 export const history = async (query) => {

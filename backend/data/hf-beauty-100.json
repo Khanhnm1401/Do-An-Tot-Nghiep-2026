@@ -1,0 +1,2002 @@
+[
+  {
+    "sourceId": 12,
+    "brand": "Paula's Choice",
+    "name": "Skin Perfecting 8% Aha Gel Exfoliant",
+    "hfCategory": "skincare",
+    "categorySlug": "mat-na-tay-te-bao",
+    "origin": "USA",
+    "imageName": "100083.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/100083.jpeg",
+    "ingredients": "Water (Aqua), Glycolic Acid, Sodium Hydroxide, Chamomilla Recutita (Matricaria) Flower Extract, Aloe Barbadensis Leaf Juice, Camellia Oleifera (Green Tea) Leaf Extract, Sodium Hyaluronate, Panthenol, Sodium PCA, Propylene Glycol, Butylene Glycol, Hydroxyethylcellulose",
+    "uses": "Hỗ trợ làm sạch sâu / tẩy tế bào chết. Thành phần nổi bật: Glycolic Acid. (không hương liệu, không paraben)",
+    "description": "Paula's Choice – Skin Perfecting 8% Aha Gel Exfoliant. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 354000,
+    "originalPrice": 407000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 31,
+    "brand": "The Ordinary",
+    "name": "Niacinamide 10% + Zinc 1%",
+    "hfCategory": "skincare",
+    "categorySlug": "serum",
+    "origin": "Canada",
+    "imageName": "31.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/31.jpeg",
+    "ingredients": "Aqua (Water), Niacinamide 10.0%, Pentylene Glycol, Zinc Pca 1.0%, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin",
+    "uses": "Tập trung dưỡng chất, hỗ trợ cải thiện tình trạng da. Thành phần nổi bật: Niacinamide. (không hương liệu, không paraben)",
+    "description": "The Ordinary – Niacinamide 10% + Zinc 1%. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 228000,
+    "originalPrice": 262000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 130,
+    "brand": "Abitima Clinic",
+    "name": "Gesichtscreme",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "100131.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/100131.jpeg",
+    "ingredients": "Aqua, Caprylic/​Capric Triglyceride, Glycerin, Cetyl Alcohol, Sorbitan Stearate, Glyceryl Stearate, Lanolin, Tocopherol, Cetearyl Alcohol, Ethylhexylglycerin, Carbomer, Cetearyl Glucoside",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Abitima Clinic – Gesichtscreme. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 562000,
+    "originalPrice": 646000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 1757,
+    "brand": "Shiseido",
+    "name": "Ibuki Gentle Cleanser",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": "Japan",
+    "imageName": "100664.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/100664.jpeg",
+    "ingredients": "Water, Stearic Acid, Peg-8, Myristic Acid, Potassium Hydroxide, Glycerin, Lauric Acid, Alcohol Denat., Butylene Glycol, Glyceryl Stearate Se, Trehalose, Polyquaternium-7",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Shiseido – Ibuki Gentle Cleanser. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 322000,
+    "originalPrice": 370000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 2976,
+    "brand": "Kuramoto Bijin",
+    "name": "Beauty Rice Serum",
+    "hfCategory": "skincare",
+    "categorySlug": "serum",
+    "origin": null,
+    "imageName": "100982.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/100982.jpeg",
+    "ingredients": "Water, Glycerin, Butylene Glycol, Oryza Sativa (Rice) Bran Oil, Rice Ferment Filtrate (Sake), Pentylene Glycol, Lactobacillus/​Rice Ferment, Oryza Sativa (Rice) Germ Oil, Oryza Sativa (Rice) Lees Extract, Oryzanol, Oryza Sativa (Rice) Bran Extract, Oryza Sativa (Rice) Bran Sterol",
+    "uses": "Tập trung dưỡng chất, hỗ trợ cải thiện tình trạng da. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Kuramoto Bijin – Beauty Rice Serum. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 346000,
+    "originalPrice": 398000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 4624,
+    "brand": "JAN MARINI",
+    "name": "C-Esta Face Serum",
+    "hfCategory": "skincare",
+    "categorySlug": "serum",
+    "origin": "USA",
+    "imageName": "101271.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/101271.jpeg",
+    "ingredients": "Water (Aqua), Sodium Hyaluronate, Ascorbyl Palmitate, L-Tyrosine, Dmae, Dimethicone, Urea, Butylene Glycol Dicaprylate/​Dicaprate, Fragrance (Parfume), Phenoxyethanol, Methylparaben, Butylparaben",
+    "uses": "Tập trung dưỡng chất, hỗ trợ cải thiện tình trạng da.",
+    "description": "JAN MARINI – C-Esta Face Serum. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 463000,
+    "originalPrice": 532000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": false,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 4834,
+    "brand": "D'Alchemy",
+    "name": "Purifying Facial Cleanser Nk01",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": null,
+    "imageName": "101504.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/101504.jpeg",
+    "ingredients": "Aqua, Sodium Cocoamphoacetate, Propanediol, Decyl Glucoside, Polyglyceryl-4 Laurate/​Sebacate, Polyglyceryl-6 Caprylate/​Caprate, Xanthan Gum, Citrus Paradisi (Grapefruit) Peel Oil, Citrus Reticulata (Mandarin) Peel Oil, Citrus Aurantium Dulcis (Orange) Peel Oil, Santalum Album (Sandalwood) Wood Oil, Chondrus Crispus (Red Algae) Powder",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin, Lactic Acid, Salicylic Acid. (không paraben)",
+    "description": "D'Alchemy – Purifying Facial Cleanser Nk01. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 434000,
+    "originalPrice": 499000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 4900,
+    "brand": "Dermalogica",
+    "name": "Gentle Cream Exfoliant",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": "USA",
+    "imageName": "10159.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/10159.jpeg",
+    "ingredients": "Water/​Aqua/​Eau, Diatomaceous Earth, Butylene Glycol, C12-15 Alkyl Benzoate, Prunus Armeniaca (Apricot) Kernel Oil, Papain, Bromelain, Steareth-21, Steareth-2, Cetearyl Alcohol, Salicylic Acid, Sodium Magnesium Silicate",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Salicylic Acid, Lactic Acid. (không paraben)",
+    "description": "Dermalogica – Gentle Cream Exfoliant. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 207000,
+    "originalPrice": 238000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 4966,
+    "brand": "Estée Lauder",
+    "name": "Advanced Night Repair Eye Serum Synchronized Complex II",
+    "hfCategory": "skincare",
+    "categorySlug": "serum",
+    "origin": "USA",
+    "imageName": "101594.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/101594.jpeg",
+    "ingredients": "Water\\Aqua\\Eau, Bifida Ferment Lysate, Caprylic/​Capric Triglyceride, Dimethicone, Nylon-12, Cetyl Ricinoleate, Propanediol, Bis-PEG-18 Methyl Ether Dimethyl Silane, Glycerin, Trehalose, Algae Extract, Morus Bombycis (Mulberry) Root Extract",
+    "uses": "Tập trung dưỡng chất, hỗ trợ cải thiện tình trạng da. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Estée Lauder – Advanced Night Repair Eye Serum Synchronized Complex II. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 430000,
+    "originalPrice": 494000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 5345,
+    "brand": "Avene",
+    "name": "Eau Micellaire Micellar Water",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": "France",
+    "imageName": "101630.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/101630.jpeg",
+    "ingredients": "Avene Thermal Spring Water (Avene Aqua), Butylene Glycol, Pentylene Glycol, PEG-6 Caprylic/​Capric Glycerides, PEG-40 Hydrogenated Castor Oil, Cetrimonium Bromide, Disodium EDTA, Fragrance (Parfum), Glyceryl Laurate",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. (không paraben)",
+    "description": "Avene – Eau Micellaire Micellar Water. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 574000,
+    "originalPrice": 660000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 5418,
+    "brand": "TN",
+    "name": "Bt21 Ac Control Daily Moisture Lotion",
+    "hfCategory": "skincare",
+    "categorySlug": "toner",
+    "origin": null,
+    "imageName": "5418.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/5418.jpeg",
+    "ingredients": "Water, Butylene Glycol, Betaine, Cyclopentasiloxane, Hydrogenated Poly(C6-14 Olefin), Glycerin, Dimethicone, 1,2-Hexanediol, Caprylic/​Capric Glycerides, Polysorbate 20, Sodium Acrylates Copolymer, Ethyl Hexanediol",
+    "uses": "Cân bằng da sau làm sạch, chuẩn bị cho bước dưỡng. Thành phần nổi bật: Glycerin, Salicylic Acid. (không paraben)",
+    "description": "TN – Bt21 Ac Control Daily Moisture Lotion. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 466000,
+    "originalPrice": 536000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 5655,
+    "brand": "Indeed",
+    "name": "Bakuchiol Reface Pads",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "101860.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/101860.jpeg",
+    "ingredients": "Aqua (Water), Niacinamide, Caprylyl/​Capryl Glucoside, Bakuchiol, Hydroxyacetophenone, Phenoxyethanol, Allantoin, Heptyl Glucoside, Sodium Benzoate, Sodium Cocoyl Glutamate, Ethylhexylglycerin, Citric Acid",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Niacinamide. (không hương liệu, không paraben)",
+    "description": "Indeed – Bakuchiol Reface Pads. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 446000,
+    "originalPrice": 513000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 6636,
+    "brand": "Jean D'Arcel",
+    "name": "Hyaluron Pur2",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "102596.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/102596.jpeg",
+    "ingredients": "Aqua [Water], Glycerin, Sodium Hyaluronate, Tetrasodium Glutamate Diacetate, Citric Acid, Ethylhexylglycerin, Phenoxyethanol",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Jean D'Arcel – Hyaluron Pur2. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 474000,
+    "originalPrice": 545000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 7111,
+    "brand": "One over one",
+    "name": "Free Foam Micellar Cleansing Water",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": null,
+    "imageName": "102657.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/102657.jpeg",
+    "ingredients": "Water/​Aqua/​Eau, Rosa Canina Fruit Extract (Rose Hips), Camellia Sinensis (White Tea Leaf Extract), Camellia Oleifera Leaf (Green Tea) Extract, Punica Granatum Extract (Pomegranate), Sambucus Nigra Flower Extract, Chamomilla Recutita (Matricaria) Flower Extract (Chamomille), Panax (Ginseng) Root Extract, Fucus Vesiculosus Extract (Bladderwrack) (Seaweed), Equisetum Arvense Extract (Horsetail), Daucus Carota Sativa (Carrot) Extract, Rosa Canina (Rose Hips) Seed",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin, Glycerin. (không paraben)",
+    "description": "One over one – Free Foam Micellar Cleansing Water. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 450000,
+    "originalPrice": 517000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 7135,
+    "brand": "Derma365",
+    "name": "Gentle Cleanser (Suitable For Eczema, Dry And Itchy Skin)",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": null,
+    "imageName": "102734.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/102734.jpeg",
+    "ingredients": "Aqua, Helianthus Annuus (Sunflower) Seed Oil, Glycerin, Cocamidopropyl Betaine, Cetearyl Alcohol, Ceteareth-20, Avena Sativa (Oat) Kernel Flour, Triethanolamine, Acrylates/​C10-30 Alkyl Acrylate Crosspolymer, Phenoxyethanol, Panthenol, Caprylyl Glycol",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Derma365 – Gentle Cleanser (Suitable For Eczema, Dry And Itchy Skin). Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 409000,
+    "originalPrice": 470000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 7446,
+    "brand": "Cosmetici magistrali",
+    "name": "Ètas Contorno Occhi",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "102853.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/102853.jpeg",
+    "ingredients": "Aqua, C12-15 Alkyl Benzoate, Dicaprylyl Carbonate, Butylene Glycol Dicaprylate/​Dicaprate, Glycerin, Glyceryl Stearate, PEG-100 Stearate, Cetyl Alcohol, Dimethicone, Polymethylsilsesquioxane, Hdi/​Trimethylol Hexyllactone Crosspolymer, Betaine",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Cosmetici magistrali – Ètas Contorno Occhi. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 297000,
+    "originalPrice": 342000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 7942,
+    "brand": "The Body Shop",
+    "name": "Carrot Wash Energising Face Cleanser",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": "United Kingdom",
+    "imageName": "103035.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/103035.jpeg",
+    "ingredients": "Aloe Barbadensis Leaf Juice, Aqua/​Water/​Eau, Coco-Glucoside, Glycerin, Cocamidopropyl Betaine, Decyl Glucoside, Carrageenan, Sodium Chloride, Levulinic Acid, Sodium Gluconate, Daucus Carota Sativa Root Extract/​Daucus Carota Sativa (Carrot) Root Extract, Citric Acid",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "The Body Shop – Carrot Wash Energising Face Cleanser. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 180000,
+    "originalPrice": 207000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 7993,
+    "brand": "Alina Skin care",
+    "name": "Vitamin C Serum",
+    "hfCategory": "skincare",
+    "categorySlug": "serum",
+    "origin": null,
+    "imageName": "103272.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/103272.jpeg",
+    "ingredients": "Puriﬁed Water, Hyaluronic Acid, Cyclomethicone, Caprylic/​Capric Triglyceride, Diisopropyl Adipate, Cetyl Alcohol, Glyceryl Stearate, Pyrus Malus (Apple) Saccharides, Aloe Barbadensis (Aloe Vera) Leaf Extract, Camellia Oleifera (Green Tea) Leaf Extract, Camellia Sinensis (White Tea) Leaf Extract, Vitis Vinifera (Grape) Seed Extract",
+    "uses": "Tập trung dưỡng chất, hỗ trợ cải thiện tình trạng da. Thành phần nổi bật: Niacinamide, Glycerin. (không paraben)",
+    "description": "Alina Skin care – Vitamin C Serum. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 598000,
+    "originalPrice": 688000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 8377,
+    "brand": "Lumen Vitae Skincare",
+    "name": "Ray Of Light, Regenerating Day Cream",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "103316.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/103316.jpeg",
+    "ingredients": "Aloe Barbadensis Leaf Extract, Butyrospermum Parkii Butter, Sesamum Indicum Seed Oil, Caprylic/​Capric Triglyceride, Simmondsia Chinensis Seed Oil, Glyceryl Stearate Citrate, Glycerin, Cetearyl Alcohol, Microcrystalline Cellulose, Benzyl Alcohol, Fagus Sylvatica Bud Extract, Oryza Sativa Hull Powder",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Lumen Vitae Skincare – Ray Of Light, Regenerating Day Cream. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 377000,
+    "originalPrice": 434000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 8660,
+    "brand": "Dermala",
+    "name": "Cleanse With Benefits",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "103732.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/103732.jpeg",
+    "ingredients": "Water, Lauryl Glucoside, Laureth-7 Citrate, Glyceryl Cocoate, Propanediol, PEG-7 Glyceryl Cocoate, Citrus Sinensis (Sweet Orange) Oil, Citrus Limonum (Lemon) Oil, Citric Acid, Se Microbiome Complex, Glycerin, Phosphatidylcholine",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Dermala – Cleanse With Benefits. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 239000,
+    "originalPrice": 275000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 9400,
+    "brand": "Avon",
+    "name": "Creme Facial",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": "USA",
+    "imageName": "103752.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/103752.jpeg",
+    "ingredients": "Aqua, Glycerin, Paraffinum Liquidum, Stearic Acid, Dimethicone, Canola Oil, Caprylic/​Capric Triglyceride, Glyceryl Stearate, Sorbitan Stearate, Cetyl Alcohol, Carbomer, Imidazolidinyl Urea",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin.",
+    "description": "Avon – Creme Facial. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 220000,
+    "originalPrice": 253000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": false,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 9794,
+    "brand": "Cetaphil",
+    "name": "Pro Dermacontrol Oil Removing Foam Wash",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": "USA",
+    "imageName": "103971.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/103971.jpeg",
+    "ingredients": "Water, Zinc Coceth Sulfate, Glycerin, PEG-75, Dipotassium Glycyrrhizate, Zinc Gluconate, PEG-200 Hydrogenated Glyceryl Palmate, PEG-40 Hydrogenated Castor Oil, PEG-7 Glyceryl Cocoate, Sodium Benzoate, Masking Fragrance, Disodium EDTA",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Cetaphil – Pro Dermacontrol Oil Removing Foam Wash. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 169000,
+    "originalPrice": 194000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": false
+    }
+  },
+  {
+    "sourceId": 10509,
+    "brand": "Fysiko",
+    "name": "Eyelash Growth Serum",
+    "hfCategory": "skincare",
+    "categorySlug": "serum",
+    "origin": null,
+    "imageName": "104006.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/104006.jpeg",
+    "ingredients": "Water, Glycerin, Hydrolyzed Glycosaminoglycans, Panthenol (Vitamin B5), Vitis Vinifera (Grape) Seed Extract, Sodium Lactate, Panax Ginseng Root Extract, Proline, Yeast Extract, Phenoxyethanol, Biotin, Hydrolyzed Soy Protein",
+    "uses": "Tập trung dưỡng chất, hỗ trợ cải thiện tình trạng da. Thành phần nổi bật: Glycerin, Niacinamide. (không hương liệu, không paraben)",
+    "description": "Fysiko – Eyelash Growth Serum. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 175000,
+    "originalPrice": 201000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 10709,
+    "brand": "MBeauty",
+    "name": "Herb Botanical Mask",
+    "hfCategory": "skincare",
+    "categorySlug": "mat-na-tay-te-bao",
+    "origin": null,
+    "imageName": "104076.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/104076.jpeg",
+    "ingredients": "Aqua (Water), Glycerin, Dipropylene Glycol, 1,2-Hexanediol, Polyglyceryl-4 Caprate, Propylene Glycol Dicaprylate/​Dicaprate, Arginine, Carbomer, Butylene Glycol, Niacinamide, Panthenol, Benzyl Glycol",
+    "uses": "Hỗ trợ làm sạch sâu / tẩy tế bào chết. Thành phần nổi bật: Glycerin, Niacinamide, Glycyrrhiza Glabra Root Extract. (không paraben)",
+    "description": "MBeauty – Herb Botanical Mask. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 426000,
+    "originalPrice": 490000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 11193,
+    "brand": "Dafna's Skincare",
+    "name": "Eye Care",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-mat",
+    "origin": null,
+    "imageName": "104151.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/104151.jpeg",
+    "ingredients": "Aqua, Aloe Barbadensis Leaf Extract, Glycerin, Vitis Vinifera Seed Oil, Olea Europaea Fruit Oil, Cetyl Alcohol, Rosa Canina Fruit Oil, Ricinus Communis Seed Oil, Xanthan Gum, Propanediol, Sodium Hyaluronate, Calendula Officinalis Extract",
+    "uses": "Chăm sóc vùng da quanh mắt. Thành phần nổi bật: Glycerin, Gluconolactone. (không paraben)",
+    "description": "Dafna's Skincare – Eye Care. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 555000,
+    "originalPrice": 638000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 11239,
+    "brand": "Euyira",
+    "name": "Thirst Relief Hydrating Ampoule",
+    "hfCategory": "skincare",
+    "categorySlug": "serum",
+    "origin": null,
+    "imageName": "104232.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/104232.jpeg",
+    "ingredients": "Glacier Water,Water, Sodium Hyaluronate, Methylpropanediol, Aloe Barbadensis Leaf Extract, Mannan, Butylene Glycol, PEG/​PPG-17/​6 Copolymer, Glycerin, Opuntia Ficus-Indica Extract, Hydrolyzed Collagen, Bambusa Vulgaris Extract, 1,2-Hexanediol",
+    "uses": "Tập trung dưỡng chất, hỗ trợ cải thiện tình trạng da. Thành phần nổi bật: Glycerin, Glycyrrhiza Glabra Root Extract. (không paraben)",
+    "description": "Euyira – Thirst Relief Hydrating Ampoule. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 438000,
+    "originalPrice": 504000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 11435,
+    "brand": "Lancôme",
+    "name": "Advanced Génifique Youth Activating Serum",
+    "hfCategory": "skincare",
+    "categorySlug": "serum",
+    "origin": "France",
+    "imageName": "10426.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/10426.jpeg",
+    "ingredients": "Aqua/​Water, Bifida Ferment Lysate, Glycerin, Alcohol Denat, Dimethicone, Hydroxyethylpiperazine Ethane Sulfonic Acid, Ascorbyl Glucoside, Lactobacillus, Tocopherol, Sodium Hyaluronate, Sodium Hydroxide, Sodium Benzoate",
+    "uses": "Tập trung dưỡng chất, hỗ trợ cải thiện tình trạng da. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Lancôme – Advanced Génifique Youth Activating Serum. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 171000,
+    "originalPrice": 197000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 11797,
+    "brand": "Honey Baby",
+    "name": "Bee Sweet Face & Body Butter",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "11797.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/11797.jpeg",
+    "ingredients": "Water (Aqua, Eau), Glycine Soja (Soybean) Oil, Zea Mays (Corn) Oil, Butyrospermum Parkii (Shea) Butter, Theobroma Cacao (Cocoa) Butter, Cetearyl Alcohol, Polysorbate 60, Fragrance (Parfum), Alkanna Tinctoria Root Extract, Honey, Dimethicone, Glyceryl Stearate",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. (không paraben)",
+    "description": "Honey Baby – Bee Sweet Face & Body Butter. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 476000,
+    "originalPrice": 547000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 12113,
+    "brand": "ESPA",
+    "name": "The Hydrator",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": "United Kingdom",
+    "imageName": "104457.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/104457.jpeg",
+    "ingredients": "Water (Aqua), Macadamia Ternifolia Seed Oil, Squalane, Methyl Glucose Sesquistearate, Glycerin, Triticum Vulgare (Wheat) Germ Oil, Canola Oil, Hamamelis Virginiana (Witch Hazel) Water, Phenoxyethanol, Sorbitol, Betula Alba Juice, Sodium PCA",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "ESPA – The Hydrator. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 449000,
+    "originalPrice": 516000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 13296,
+    "brand": "Sanoflore",
+    "name": "Rosa Angelica Baume De Rosée 48h Rehydrating Night Balm and Mask",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "105126.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/105126.jpeg",
+    "ingredients": "Aqua/​Water, Rosa Damascena Flower Water, Propanediol, Alcohol** Denat, Dicaprylyl Ether, Mica, Glycerin, Polyglyceryl-3 Dicitrate/​Stearate, Cera Alba /​ Beeswax, Benzyl Alcohol, Parfum/​Fragrance, Sodium Hyaluronate",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin, Salicylic Acid. (không paraben)",
+    "description": "Sanoflore – Rosa Angelica Baume De Rosée 48h Rehydrating Night Balm and Mask. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 311000,
+    "originalPrice": 358000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 13804,
+    "brand": "Bleu & Marine Bretania",
+    "name": "Aloe Vera Gel 100% Natural",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "10513.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/10513.jpeg",
+    "ingredients": "Aloe Barbadensis Fresh Leaf Juice, Chondrus Crispus (Seaweed, Sea Plant-Based Thickener), Potassium Sorbate (Food-Grade Preservative), Tocopherol-Vitamin E",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. (không hương liệu, không paraben)",
+    "description": "Bleu & Marine Bretania – Aloe Vera Gel 100% Natural. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 398000,
+    "originalPrice": 458000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 14505,
+    "brand": "Missha",
+    "name": "Time Revolution Bridal Cream (Blooming Tone Up)",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": "South Korea",
+    "imageName": "105458.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/105458.jpeg",
+    "ingredients": "Water, Propanediol, Diglycerin, Dimethicone, Titanium Dioxide (Ci 77891), Cyclopentasiloxane, Dipropylene Glycol, Niacinamide, Caprylic/​Capric Triglyceride, Polysorbate 60, PEG/​PPG-17/​6 Copolymer, Sodium Polyacryloyldimethyl Taurate",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Niacinamide, Glycerin. (không paraben)",
+    "description": "Missha – Time Revolution Bridal Cream (Blooming Tone Up). Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 166000,
+    "originalPrice": 191000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 14760,
+    "brand": "Tulip Skin",
+    "name": "H2 Mineral Infusion Calming Eye Cream",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "105608.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/105608.jpeg",
+    "ingredients": "Aloe Barbadensis (Aloe Vera) Leaf Juice, Helianthus Annuus (Sunflower) Seed Oil, Cannabis Sativa (Hemp Seed) Oil, Cetearyl Alcohol, Cetearyl Glucoside, Betaine, Saccharomyces Cerevisiae Extract, Rhodiola Rosea (Stone Crop) Root Extract, Caprylic/​Capric Triglyceride, Populus Tremuloides (Aspen) Bark Extract, Cetearyl Wheat Straw Glycosides, Cetyl Esters",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Tulip Skin – H2 Mineral Infusion Calming Eye Cream. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 452000,
+    "originalPrice": 520000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 14964,
+    "brand": "TonyMoly",
+    "name": "2X First Essence",
+    "hfCategory": "skincare",
+    "categorySlug": "toner",
+    "origin": "South Korea",
+    "imageName": "106222.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/106222.jpeg",
+    "ingredients": "Hippophae Rhamnoides Fruit Extract, Water, Propanediol, Methylpropanediol, Saccharum Officinarum (Sugarcane) Extract, Chondrus Crispus Extract, Carthamus Tinctorius (Safflower) Flower Extract, Hydrogenated Polydecene, Dipropylene Glycol, Phenoxyethanol, PEG-40 Hydrogenated Castor Oil, Dimethicone",
+    "uses": "Cân bằng da sau làm sạch, chuẩn bị cho bước dưỡng. Thành phần nổi bật: Glycolic Acid. (không paraben)",
+    "description": "TonyMoly – 2X First Essence. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 321000,
+    "originalPrice": 369000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 15020,
+    "brand": "DR ROEBUCK’S",
+    "name": "Kibosh Weightless Foaming Cleanser",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": null,
+    "imageName": "106464.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/106464.jpeg",
+    "ingredients": "Water/​Aqua, Decyl Glucoside, Cocamidopropyl Betaine, Sodium Lauroyl Sarcosinate, Simmondsia Chinensis Seed Oil (Jojoba Oil), Jasminum Grandiflorum Flower Extract (Jasmine Grandiflorum Absolute), Glycerin, Alcohol Denat, Tasmannia Lanceolata Fruit Extract (Tasmanian Pepper), Terminalia Ferdinandiana Fruit Extract (Kakadu Plum), Podocarpus Elatus Fruit Extract (Illawarra Plum), Pleiogynium Timoriense Fruit Extract (Burdekin Plum)",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "DR ROEBUCK’S – Kibosh Weightless Foaming Cleanser. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 374000,
+    "originalPrice": 430000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 15534,
+    "brand": "Lapcos",
+    "name": "Daily Skin Mask - Pearl",
+    "hfCategory": "skincare",
+    "categorySlug": "mat-na-tay-te-bao",
+    "origin": null,
+    "imageName": "106684.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/106684.jpeg",
+    "ingredients": "Water, Dipropylene Glycol, Caprylic/​Capric Triglyceride, Cetyl Ethylhexanoate, Glycerin, Polyglyceryl-3 Methylglucose Distearate, Dimethicone, Glyceryl Stearate, PEG-100 Stearate, Betaine, Ammonium Acryloyldimethyltaurate/​VP Copolymer, Butylene Glycol",
+    "uses": "Hỗ trợ làm sạch sâu / tẩy tế bào chết. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Lapcos – Daily Skin Mask - Pearl. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 563000,
+    "originalPrice": 647000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 15613,
+    "brand": "Olivarrier",
+    "name": "Emollient Cleansing Bar",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": null,
+    "imageName": "106730.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/106730.jpeg",
+    "ingredients": "Triticum Vulgare Wheat Starch, Sodium Cocoyl Isethionate, Potassium Lauryl Sulfate, Cetearyl Alcohol, Glyceryl Stearate, Aqua, Hydrogenated Castor Oil, Avocado Oil, Grapeseed Oil, Calophyllum Inophyllum Oil, Olea Europaea Oil, Squalane",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Olivarrier – Emollient Cleansing Bar. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 557000,
+    "originalPrice": 641000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": false
+    }
+  },
+  {
+    "sourceId": 16018,
+    "brand": "Mask",
+    "name": "Acne Gel",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "107244.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/107244.jpeg",
+    "ingredients": "Polyvinyl Alcohol (0.2%), Retinoic Acid (Tretinoin) (0.02%), Glycolic Acid (4%), Propylene Glycol, PEG-7 Glyceryl Cocoate, Aminomethyl Propanol, Hydroxyethyl Cellulose, Imidazolidinyl Urea, Disodium EDTA, BHT, Water",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Tretinoin, Glycolic Acid. (không hương liệu, không paraben)",
+    "description": "Mask – Acne Gel. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 243000,
+    "originalPrice": 279000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 16376,
+    "brand": "Clinique",
+    "name": "Acne Solutions™ Cleansing Gel",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": "USA",
+    "imageName": "107476.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/107476.jpeg",
+    "ingredients": "Water, Glycerin, Sodium Laureth Sulfate, Sodium Chloride, Lauramidopropyl Betaine, Butylene Glycol, Sucrose, Gentiana Lutea (Gentian) Root Extract, Laminaria Saccharina Extract, Caffeine, Sodium Hyaluronate, Acetyl Glucosamine",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Clinique – Acne Solutions™ Cleansing Gel. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 480000,
+    "originalPrice": 552000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": false
+    }
+  },
+  {
+    "sourceId": 16937,
+    "brand": "Beauty Bay",
+    "name": "Day One Moisturiser",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": "United Kingdom",
+    "imageName": "107862.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/107862.jpeg",
+    "ingredients": "Aqua (Water), Propanediol, Hydroxyethyl Acrylate/​Sodium Acryloyldimethyl Taurate Copolymer, Squalane, Phenoxyethanol, Fructose, Glycerin, Sorbitan Isostearate, Polysorbate 60, Withania Somnifera Root Extract, Ethylhexylglycerin, Disodium EDTA",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Beauty Bay – Day One Moisturiser. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 568000,
+    "originalPrice": 653000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 17043,
+    "brand": "LACURA",
+    "name": "100% Naturally Derived Face Wash",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": "Germany",
+    "imageName": "108135.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/108135.jpeg",
+    "ingredients": "Aqua, Glycerin, Coco-Glucoside, Propanediol, Cetearyl Alcohol, Glyceryl Stearate Citrate, Xanthan Gum, Sodium Levulinate, Cocos Nucifera (Coconut) Oil, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Sodium Anisate, Tocopherol",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "LACURA – 100% Naturally Derived Face Wash. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 571000,
+    "originalPrice": 657000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 17226,
+    "brand": "Asterwood",
+    "name": "Matrixyl 3000 And Argireline",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "108262.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/108262.jpeg",
+    "ingredients": "Distilled Water (Aqua), Matrixyl 3000™, Glycerin, Water, Butylene Glycol, Carbomer, Polysorbate 20, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Argireline™ (Water, Potassium Sorbate, Acetyl Hexapeptide-8, Phenoxyethanol), (Organic Vegan) Hyaluronic Acid (Sodium Hyaluronate), Phenoxyethanol",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Asterwood – Matrixyl 3000 And Argireline. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 533000,
+    "originalPrice": 613000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 17680,
+    "brand": "Nuekie",
+    "name": "Pre Cleanser",
+    "hfCategory": "skincare",
+    "categorySlug": "sua-rua-mat",
+    "origin": null,
+    "imageName": "108487.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/108487.jpeg",
+    "ingredients": "Caprylic/​Capric Triglyceride, Sclerocarya Birrea (Marula) Oil, Di-PPG-2 Myreth-10 Adipate, Cetyl Ethylhexanoate, Adansonia Digitata (Baobab) Oil, Dicaprylyl Carbonate, C12-15 Alkyl Benzoate, Butylene Glycol, Brassica Oleracea (Broccoli Seed) Seed Oil, Tocopheryl Acetate, Phenoxyethanol, Fragrance",
+    "uses": "Làm sạch da mặt, loại bỏ bụi bẩn và dầu thừa. (không paraben)",
+    "description": "Nuekie – Pre Cleanser. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 152000,
+    "originalPrice": 175000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 17753,
+    "brand": "ACO",
+    "name": "Renewing Face Oil",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": "Sweden",
+    "imageName": "109070.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/109070.jpeg",
+    "ingredients": "Canola Oil, Coco-Caprylate/​Caprate, Limnanthes Alba Seed Oil, Parfum, Tocopheryl Acetate, Ubiquinone, Citric Acid",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. (không paraben)",
+    "description": "ACO – Renewing Face Oil. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 494000,
+    "originalPrice": 568000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 18261,
+    "brand": "Mia del Mar",
+    "name": "Overnight Miracle Glow Night Cream",
+    "hfCategory": "skincare",
+    "categorySlug": "duong-am",
+    "origin": null,
+    "imageName": "109140.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/109140.jpeg",
+    "ingredients": "Water, Jojoba Oil, Squalane, Glycerin, Cetyl Alcohol, C10-18 Triglycerides, Tapioca Starch, Candelilla/​Jojoba/​Rice Bran Polyglyceryl-3 Esters, Glyceryl Stearate, Alcohol, Cetearyl Alcohol, Sodium Stearoyl Lactylate",
+    "uses": "Cấp ẩm và củng cố hàng rào bảo vệ da. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Mia del Mar – Overnight Miracle Glow Night Cream. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 581000,
+    "originalPrice": 668000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 613,
+    "brand": "Heliocare",
+    "name": "Advanced Spf 50 Gel",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "109190.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/109190.jpeg",
+    "ingredients": "Aqua, Ethylhexyl Methoxycinnamate, Octocrylene, Peg/​Ppg-20/​6 Dimethicone, Styrene/​Acrylates Copolymer, Cyclopentasiloxane, Ethylhexyl Triazone, Glycerin, Hexylene Glycol, Zinc Oxide, Polyacrylamide, C13-14 Isoparaffin",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Heliocare – Advanced Spf 50 Gel. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 266000,
+    "originalPrice": 306000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 4748,
+    "brand": "SunSense",
+    "name": "Sensitive Invisible Spf 50+",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "109666.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/109666.jpeg",
+    "ingredients": "Aqua (Water), Zinc Oxide, Cyclotetrasiloxane, C12-15 Alkyl Benzoate, Paraffinum Liquidum, Hydrogenated Castor Oil, Niacinamide, Polyglyceryl-4-Isostearate, Cetyl Peg/​Ppg-10/​1 Dimethicone, Hexyl Laurate, Sodium Chloride, Cetyl Dimethicone",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Niacinamide. (không hương liệu)",
+    "description": "SunSense – Sensitive Invisible Spf 50+. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 362000,
+    "originalPrice": 416000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": false,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 6194,
+    "brand": "Oriflame",
+    "name": "Intensive Age Defence Hand Cream Spf 25",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": "Sweden",
+    "imageName": "109741.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/109741.jpeg",
+    "ingredients": "Aqua, Homosalate, Octocrylene, Ethylhexyl Salicylate, Cyclopentasiloxane, Caprylic/​Capric Triglyceride, Glycerin (Plant), Niacinamide, Butyl Methoxydibenzoylmethane, Aluminum Starch Octenylsuccinate, Betaine, Butylene Glycol Dicaprylate/​Dicaprate",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin, Niacinamide. (không paraben)",
+    "description": "Oriflame – Intensive Age Defence Hand Cream Spf 25. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 195000,
+    "originalPrice": 224000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 6424,
+    "brand": "seesee",
+    "name": "Sunscreen 50 Facial Mist Moisturizer",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "11010.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/11010.jpeg",
+    "ingredients": "Isobutane, Aqua, Propane, Ethylhexyl Methoxycinnamate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Cyclohexasiloxane, Glycerin, Dicaprylyl Carbonate, Ethylhexyl Triazone, Butane, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Dimethicone",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "seesee – Sunscreen 50 Facial Mist Moisturizer. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 506000,
+    "originalPrice": 582000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 13433,
+    "brand": "Olecule",
+    "name": "Ultimate Uv Defense Spf 43",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "110257.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/110257.jpeg",
+    "ingredients": "Zinc Oxide (9%), Octinoxate (7.5%), Purified Water, Isododecane, Ethyl Macadamiate, Niacinamide, Sodium Hyaluronate, Polyacrylate-13, Polysorbate 20, Polyisobutene, Oleth-3 Phosphate, Caprylyl Glycol",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Niacinamide. (không hương liệu, không paraben)",
+    "description": "Olecule – Ultimate Uv Defense Spf 43. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 410000,
+    "originalPrice": 471000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 21682,
+    "brand": "Milk & Co",
+    "name": "Klim Face Moisturiser + Sunscreen Spf 15",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "110295.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/110295.jpeg",
+    "ingredients": "Aqua, Ethylhexyl Methoxycinnamate, Cyclopentasiloxane, Glycerin, Cyclotetrasiloxane, C12-15 Alkyl Benzoate, Styrene/​Acrylates Copolymer, Butyl Methoxydibenzoylmethane, Cetearyl Olivate, Sorbitan Olivate, Hydroxyacetophenone, Benzyl Alcohol",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin, Lactic Acid. (không paraben)",
+    "description": "Milk & Co – Klim Face Moisturiser + Sunscreen Spf 15. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 244000,
+    "originalPrice": 281000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 25493,
+    "brand": "Bianfine",
+    "name": "Soleil Biafine",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "25493.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/25493.jpeg",
+    "ingredients": "Aqua, Octocrylene, C12-15 Alkyl Benzoate, Ethylhexyl Salicylate, Glycerin, Dimethicone, Silica, Butylene Glycol, Vp/​Eicosene Copolymer, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol (Nano), Styrene/​Acrylates Copolymer, Butyl Methoxydibenzoylmethane",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Bianfine – Soleil Biafine. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 232000,
+    "originalPrice": 267000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 26482,
+    "brand": "Inoya",
+    "name": "Sun Fluid Spf50",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "110671.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/110671.jpeg",
+    "ingredients": "Aqua (Water), Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Methoxycinnamate (Octinoxate), C12-15 Alkyl Benzoate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine (Bemotrizinol), Ethylhexyl Triazone, Glycerin, Glyceryl Stearate, Pentylene Glycol, Propylene Glycol, Dicaprylyl Ether, Coco-Caprylate",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Inoya – Sun Fluid Spf50. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 396000,
+    "originalPrice": 455000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 27996,
+    "brand": "Les Merveilleuses LADURÉE",
+    "name": "Rose Essence Day Cream SPF50 PA+++",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "111326.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/111326.jpeg",
+    "ingredients": "Aqua, Octinoxate, Alcohol, Titanium Dioxide, Propylene Glycol Dicaprate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Polysilicone-15, Alkyl (C12-C15) Benzoate, PEG-80 Hydrogenated Castor Oil, Dimethicone, DPG",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. (không paraben)",
+    "description": "Les Merveilleuses LADURÉE – Rose Essence Day Cream SPF50 PA+++. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 485000,
+    "originalPrice": 558000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 33464,
+    "brand": "Le Tan",
+    "name": "SPF 50+ Coconut Sunscreen",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "111358.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/111358.jpeg",
+    "ingredients": "Homosalate (8.00%), Octocrylene (6.00%), Octyl Salicylate (5.00%), Butyl Methoxydibenzoylmethane (3.00%), 4-Methylbenzylidene Camphor (2.50%), Phenoxyethanol, Hydroxybenzoates",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. (không hương liệu)",
+    "description": "Le Tan – SPF 50+ Coconut Sunscreen. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 292000,
+    "originalPrice": 336000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": false,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 34862,
+    "brand": "Blue Lizard",
+    "name": "Baby Mineral Sunscreen Spf 50+",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "111483.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/111483.jpeg",
+    "ingredients": "Titanium Dioxide (8%), Zinc Oxide (10%), Alumina, Aluminum Stearate, Beeswax, C12-15 Alkyl Benzoate, Caprylyl Glycol, Cetyl Dimethicone, Cetyl PEG/​PPG -10/​1 Dimethicone, Chlorphenesin, Dimethicone, Disodium EDTA",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. (không hương liệu, không paraben)",
+    "description": "Blue Lizard – Baby Mineral Sunscreen Spf 50+. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 209000,
+    "originalPrice": 240000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 35826,
+    "brand": "Laboratoire Biarritz",
+    "name": "30 Creme Solaire Alga Maris",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "111521.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/111521.jpeg",
+    "ingredients": "Coconut Alkanes, Aqua, Caprylic Triglyceride, Zinc Oxide, Sorbitan Olivate, Titanium Dioxide, Talc, Coco-Caprylate/​Caprate, Polyglyceryl-2 Dipolyhydroxystearate, Glycerin, Parfum, Polyglyceryl-3 Diisostearate",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Laboratoire Biarritz – 30 Creme Solaire Alga Maris. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 398000,
+    "originalPrice": 458000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 35873,
+    "brand": "La Roche-Posay",
+    "name": "Anthelios Melt-In Milk Body & Face Sunscreen Lotion Broad Spectrum Spf 100",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": "France",
+    "imageName": "111526.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/111526.jpeg",
+    "ingredients": "Avobenzone (3%), Homosalate (15%), Octisalate (5%), Octocrylene (10%), Water, Polymethylsilsesquioxane, Glycerin, Dimethicone, Poly C10-30 Alkyl Acrylate, Styrene/​Acrylates Copolymer, Silica, Caprylyl Methicone",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "La Roche-Posay – Anthelios Melt-In Milk Body & Face Sunscreen Lotion Broad Spectrum Spf 100. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 298000,
+    "originalPrice": 343000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 36410,
+    "brand": "Sebamed",
+    "name": "Multiprotect Sun Lotion Spf 50+ Very High",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": "Germany",
+    "imageName": "111631.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/111631.jpeg",
+    "ingredients": "Aqua, Dibutyl Adipate, Octocrylene, C12-15 Alkyl Benzoate, Glycerin, Butyl Methoxydibenzoylmethane, Titanium Dioxide, Vp/​Eicosene Copolymer, Dimethicone, Lauryl Glucoside, Panthenol, Microcrystalline Cellulose",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Sebamed – Multiprotect Sun Lotion Spf 50+ Very High. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 428000,
+    "originalPrice": 492000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 41905,
+    "brand": "Akins",
+    "name": "Aqua Veil Protect Sunscreen Spf50+ Pa+++",
+    "hfCategory": "suncare",
+    "categorySlug": "kem-chong-nang",
+    "origin": null,
+    "imageName": "111835.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/111835.jpeg",
+    "ingredients": "Aqua, Glycerine, Propylene Glycol, Titanium Dioxide, Zinc Oxide, Squalane, Stearic Acid, Malus Domestica Fruit Cell Culture Extract, Carbomer, Aloe Barbadensis Leaf Juice, Rhododendron Ferrugineum Leaf Cell Culture Extract, Vitis Vinifera",
+    "uses": "Bảo vệ da khỏi tác động của ánh nắng mặt trời. Thành phần nổi bật: Glycerin, Ascorbic Acid, Lactic Acid. (không hương liệu, không paraben)",
+    "description": "Akins – Aqua Veil Protect Sunscreen Spf50+ Pa+++. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 244000,
+    "originalPrice": 281000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 831,
+    "brand": "MacUrth",
+    "name": "Rosemary Shampoo",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "112311.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/112311.jpeg",
+    "ingredients": "Aqua, Rosmarinus Officinalis Water, Thymus Vulgaris Water, Salvia Officinalis Water, Coco Betaine, Coco Glucoside, Disodium Lauryl Sulfosuccinate, Glycerin, Maris Sal, Hydrolyzed Wheat Protein, Citric Acid, Rosmarinus Officinalis Leaf Oil",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "MacUrth – Rosemary Shampoo. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 387000,
+    "originalPrice": 445000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 4842,
+    "brand": "HIF",
+    "name": "Anti-Brass Support",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "112673.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/112673.jpeg",
+    "ingredients": "Aqua (Water), Cocamidopropyl Hydroxysultaine, Centaurea Cyanus Flower Water, Rosa Damascena Flower Water, Cetyl Betaine, Acrylates Copolymer, Sodium Chloride, Guar Hydroxypropyltrimonium Chloride, PPG-26-Buteth-26, Lauryl Betaine, PEG-40 Hydrogenated Castor Oil, Triethanolamine",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Glycerin, Lactic Acid. (không paraben)",
+    "description": "HIF – Anti-Brass Support. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 175000,
+    "originalPrice": 201000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 20654,
+    "brand": "Bruns Products",
+    "name": "19 Unscented Conditioner Spray",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "112692.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/112692.jpeg",
+    "ingredients": "Aqua, Cetearyl Alcohol (Coconut), Cetearyl Glucoside (Corn And Coconut), Behenamidopropyl Dimethylamine (Rapeseed Oil), Glycerin (Corn Oil), Cocos Nucifera (Coconut), Aloe Barbadensis Leaf Juice, Persea Gratissima (Avocado Oil), Vitellaria Paradoxa (Shea Butter), Lactic Acid (Veg), Simmondsia Chinensis (Jojoba Oil), Dehydroacetic Acid (Natural Preservative)",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Glycerin, Lactic Acid. (không hương liệu, không paraben)",
+    "description": "Bruns Products – 19 Unscented Conditioner Spray. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 330000,
+    "originalPrice": 379000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 22503,
+    "brand": "Hairprint",
+    "name": "True Color Restorer",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "112895.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/112895.jpeg",
+    "ingredients": "Aqua, Sodium Bicarbonate, Velvet Bean, Sodium Carbonate, Ferrous Gluconate, Manganese Gluconate, Hydrogen Peroxide, Carbomer, Aqua, Decyl Glucoside, Leuconostoc Radish, Cocos Nucifera Ferment",
+    "uses": "Chăm sóc tóc và da đầu. (không hương liệu, không paraben)",
+    "description": "Hairprint – True Color Restorer. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 264000,
+    "originalPrice": 304000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 25877,
+    "brand": "Innersence",
+    "name": "Hydrating Masque",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "113017.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/113017.jpeg",
+    "ingredients": "Water,Aqua- Eau, Cetearyl Alcohol, Glycerin, Carthamus Tinctorius (Safflower) Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Cocos Nucifera (Coconut Oil), Stearalkonium Chloride, Behentrimonium Methosulfate, Cananga Odorata Flower Oil, Lavandula Angustifolia (Lavender) Oil, Citrus Aurantium Dulcis (Orange) Peel Oil, Salvia Sclarea (Clary) Oil",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Innersence – Hydrating Masque. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 473000,
+    "originalPrice": 544000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 27031,
+    "brand": "IDI",
+    "name": "Nicotinamide Ds Shampoo",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "113047.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/113047.jpeg",
+    "ingredients": "Aqua, Sodium Lauroyl Methyl Isethionate, Lithium Gluconate, Cocamidopropyl Betaine, Niacinamide, Sorbitol, Ethoxydiglycol, Benzyl Alcohol, Panthenol, Betaine, PEG-120 Methyl Glucose Dioleate, Guar Hydroxypropyltrimonium Chloride",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Niacinamide. (không paraben)",
+    "description": "IDI – Nicotinamide Ds Shampoo. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 292000,
+    "originalPrice": 336000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 33034,
+    "brand": "Max Green Alchemy",
+    "name": "Scalp Rescue Conditioner",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "113350.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/113350.jpeg",
+    "ingredients": "Herbal Infusion, [Purified Water (Aqua), Glycyrrhiza Glabra* (Licorice) Root, Tussilago Farfara+ (Coltsfoot) Leaf, Achillea Millefolium* (Yarrow), Salix Alba+ (Willow), Tabebuia Impetiginosa+ (Pau D'Arco), Arctium Lappa* (Burdock) Root, Berberis Aquifolium (Mahonia), Calendula Officinalis* (Calendula), Equisetum Arvense* (Horsetail), Urtica Dioica* (Nettles)]",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Max Green Alchemy – Scalp Rescue Conditioner. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 194000,
+    "originalPrice": 223000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 34007,
+    "brand": "Rustic art",
+    "name": "Shikakai Shampoo Bar",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": "India",
+    "imageName": "113434.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/113434.jpeg",
+    "ingredients": "Sodium Cocoyl Isethionate, Sodium Methyl Cocoyl Taurate, Cetearyl Alcohol, Guar Hydroxypropyltrimonium Chloride, Sodium Gluconate, Mangifera Indica (Mango) Seed Butter, Sorbitan Caprylate, Propanediol, Benzoic Acid, Acacia Concinna (Shikakai) Fruit Extract, Emblica Officinalis (Amla) Fruit, Trigonella Foenum-Graecum (Methi) Seed Oil",
+    "uses": "Chăm sóc tóc và da đầu. (không hương liệu, không paraben)",
+    "description": "Rustic art – Shikakai Shampoo Bar. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 536000,
+    "originalPrice": 616000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 34319,
+    "brand": "Lush",
+    "name": "Seanik Shampoo Bar",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": "United Kingdom",
+    "imageName": "114159.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/114159.jpeg",
+    "ingredients": "Sodium Lauryl Sulfate, Irish Moss Gel, Perfume, Nori Seaweed, Fine Sea Salt, Lemon Oil, Mimosa Absolute, Orange Flower Absolute, Jasmine Absolute, Sodium Cocoamphoacetate, Limonene, Colour 42090",
+    "uses": "Chăm sóc tóc và da đầu. (không paraben)",
+    "description": "Lush – Seanik Shampoo Bar. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 441000,
+    "originalPrice": 507000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": false
+    }
+  },
+  {
+    "sourceId": 34401,
+    "brand": "Good",
+    "name": "Ginseng Creambath Emulsion",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "114234.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/114234.jpeg",
+    "ingredients": "Aqua, Cetearyl Alcohol, Mineral Oil, Cetrimonium Chloride, Glycerin, Polydimethylsiloxane, D-Panthenol, Fragrance, Ceteareth-20, Ceteth-5, Ceteareth-7, Butylhydroxytoluene",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Glycerin.",
+    "description": "Good – Ginseng Creambath Emulsion. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 486000,
+    "originalPrice": 559000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": false,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 35998,
+    "brand": "Josh Wood Colour.",
+    "name": "Everything Mask",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "114276.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/114276.jpeg",
+    "ingredients": "Aqua/​Water/​Eau, Cetearyl Alcohol, PPG-3 Benzyl Ether Myristate, Behentrimonium Chloride, Bis-Cetearyl Amodimethicone, Stearamidopropyl Dimethylamine, Diphenylsiloxy Phenyl Trimethicone, C12-15 Alkyl Benzoate, Glyceryl Stearate, PEG-100 Stearate, Gossypium Herbaceum (Cotton) Seed Oil, Fragrance (Parfum)",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Lactic Acid, Glycerin, Glycolic Acid. (không paraben)",
+    "description": "Josh Wood Colour. – Everything Mask. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 186000,
+    "originalPrice": 214000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 41566,
+    "brand": "Aveeno",
+    "name": "Rose Water And Chamomile Blend Dry Shampoo",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": "USA",
+    "imageName": "114381.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/114381.jpeg",
+    "ingredients": "Isobutane, Propane, Alcohol Denat, Aluminum Starch Octenylsuccinate, Colloidal Oatmeal, Rosa Damascena Flower Water, Chamomilla Recutita (Matricaria) Flower Extract, Silica, Glycerin, Isopropyl Myristate, Propylene Glycol, Water (Aqua)",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "Aveeno – Rose Water And Chamomile Blend Dry Shampoo. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 343000,
+    "originalPrice": 394000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 45345,
+    "brand": "Natur",
+    "name": "Hair Tonic Aloe Vera Extract",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "114631.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/114631.jpeg",
+    "ingredients": "Swertia Japonica Extract, Vitex Trifolia Fruit Extract, Morus Alba Extract, Thuja Orientalis Extract, Propylene Glycol, Eclipta Prostrata Extract, Moringa Oleifera Leaf Extract, PEG-40 Hydrogenated Castor Oil, Aloe Barbadensis Extract, Phenoxyethanol, Imidazolidinyl Urea, Methylparaben",
+    "uses": "Chăm sóc tóc và da đầu.",
+    "description": "Natur – Hair Tonic Aloe Vera Extract. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 237000,
+    "originalPrice": 273000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": false,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 45879,
+    "brand": "MopTop",
+    "name": "Gentle Shampoo",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": null,
+    "imageName": "114848.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/114848.jpeg",
+    "ingredients": "Water, Sodium C14-16 Olefin Sulfonate, Cocamidopropyl Betaine, Cocamide MEA, Glycol Distearate, Steareth-4, Glycerin, Hydroxypropyltrimonium Honey, Silk Amino Acids, Hypnea Musciformis Extract (Seaweed), Gelidiella Acerosa Extract (Seaweed), Sargassum Filipendula Extract (Seaweed)",
+    "uses": "Chăm sóc tóc và da đầu. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "MopTop – Gentle Shampoo. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 316000,
+    "originalPrice": 363000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 48365,
+    "brand": "L'Oreal",
+    "name": "Elseve Extraordinary Oil Frizzy, Unruly Hair",
+    "hfCategory": "haircare",
+    "categorySlug": "cham-soc-toc",
+    "origin": "France",
+    "imageName": "114865.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/114865.jpeg",
+    "ingredients": "Cyclopentasiloxane, Dimethiconol, Alcohol, Dimethicone, Phenyl Trimethicone, Cocos Nucifera Oil/​Coconut Oil, Tocopherol, Hydroxycitronellal, Limonene, Benzyl Salicylate, Benzyl Alcohol, Linalool",
+    "uses": "Chăm sóc tóc và da đầu. (không paraben)",
+    "description": "L'Oreal – Elseve Extraordinary Oil Frizzy, Unruly Hair. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 279000,
+    "originalPrice": 321000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 1034,
+    "brand": "Charlotte Meentzen",
+    "name": "Special Care Derma Control Cream",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "114910.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/114910.jpeg",
+    "ingredients": "Aqua (Water), Octyldodecanol, Caprylic/​Capric Triglyceride, Betaine, Glycerin, Arctium Lappa Seed Oil, Methylpropanediol, Panthenol, Pentylene Glycol, Ammonium Acryloyldimethyltaurate/​Vp Copolymer, Bisabolol, Hydrogenated Lecithin",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin, Ascorbic Acid. (không hương liệu, không paraben)",
+    "description": "Charlotte Meentzen – Special Care Derma Control Cream. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 253000,
+    "originalPrice": 291000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 3791,
+    "brand": "Cal PHARMA",
+    "name": "Namaste Skin Turmeric Herbal Shower Gel With Antioxidant Grapefruit Essential Oils",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "115177.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/115177.jpeg",
+    "ingredients": "Deionized Water, Aloe Barbadensis Leaf Juice, Sodium Methyl Cocoyl Taurate, Sodium Coco-Sulfate, Glycerin, Cocamidopropyl Betaine, Sodium Cocoyl Glutamate, Sodium Chloride, Phenoxyethanol, Benzoic Acid, Ethylhexylglycerin, Glycereth-2 Cocoate",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Cal PHARMA – Namaste Skin Turmeric Herbal Shower Gel With Antioxidant Grapefruit Essential Oils. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 323000,
+    "originalPrice": 371000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": false
+    }
+  },
+  {
+    "sourceId": 3956,
+    "brand": "Neutrogena",
+    "name": "Norwegian Formula Hand Cream Fragrance Free",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": "USA",
+    "imageName": "115255.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/115255.jpeg",
+    "ingredients": "Water, Glycerin, Cetearyl Alcohol, Stearic Acid, Sodium Cetearyl Sulfate, Methylparaben, Propylparaben, Dilauryl Thiodipropionate, Sodium Sulfate",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin. (không hương liệu)",
+    "description": "Neutrogena – Norwegian Formula Hand Cream Fragrance Free. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 429000,
+    "originalPrice": 493000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": false,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 6662,
+    "brand": "Ameliorate",
+    "name": "Fragrance Free Transforming Body Lotion",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "115384.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/115384.jpeg",
+    "ingredients": "Aqua/​Water/​Eau, Ammonium Lactate, C12-15 Alkyl Benzoate, Glycerin, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Ethylhexyl Palmitate, Cetearyl Alcohol, Glyceryl Stearate, PEG-100 Stearate, Dimethicone, Hydroxyethylcellulose, Phenoxyethanol",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin, Lactic Acid. (không hương liệu, không paraben)",
+    "description": "Ameliorate – Fragrance Free Transforming Body Lotion. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 532000,
+    "originalPrice": 612000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 10237,
+    "brand": "The Perfect V",
+    "name": "VV Cream Gentle Exfoliator",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "115844.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/115844.jpeg",
+    "ingredients": "Aqua (Water), Cetearyl Alcohol, Hydrogenated Jojoba Oil, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Glyceryl Stearate, Theobroma Cacao (Cocoa) Seed Butter, Glycerin, Coco-Caprylate, Glyceryl Stearate SE, Cetearyl Glucoside, Vaccinium Myrtillus (Bilberry) Extract, Rosa Canina Fruit Oil",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin, Salicylic Acid. (không paraben)",
+    "description": "The Perfect V – VV Cream Gentle Exfoliator. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 558000,
+    "originalPrice": 642000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 10360,
+    "brand": "Apple & Bears",
+    "name": "Shower Gel",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "11591.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/11591.jpeg",
+    "ingredients": "Aqua (Water), Aloe Barbadensis Leaf Juice Powder, Cocamidopropyl Betaine, Lauryl Glucoside, Sodium Cocoamphoacetate, Disodium Lauryl Sulfosuccinate, Coco-Glucoside, Glyceryl Oleate, Sodium Chloride, Decyl Glucoside, Parfum (Fragrance), Sodium Benzoate",
+    "uses": "Chăm sóc da cơ thể. (không paraben)",
+    "description": "Apple & Bears – Shower Gel. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 400000,
+    "originalPrice": 460000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 12700,
+    "brand": "Chanel",
+    "name": "Le Lift La Crème Main",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": "France",
+    "imageName": "115966.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/115966.jpeg",
+    "ingredients": "Aqua (Water), Glycerin, Glycol Stearate Se, Isostearyl Isostearate, Butyrospermum Parkii (Shea) Butter, Dimethicone, Methylpropanediol, Jojoba Esters, Medicago Sativa (Alfalfa) Extract, Glycyrrhiza Glabra (Licorice) Root Extract, Ipomoea Batatas Root Extract, Panthenol",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin, Glycyrrhiza Glabra Root Extract. (không paraben)",
+    "description": "Chanel – Le Lift La Crème Main. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 581000,
+    "originalPrice": 668000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 13009,
+    "brand": "Dr. Foot",
+    "name": "Callus Exfoliating Cream",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "116015.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/116015.jpeg",
+    "ingredients": "Aloe Barbadensis Leaf Juice, Cetearyl Alcohol, Mineral Oil, Glyceryl Stearate SE, Urea, Ceteareth-20, Lactic Acid, Glycerin, Isopropyl Myristate, Caprylic/​Capric Triglyceride, Butylene Glycol, Squalene",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Lactic Acid, Glycerin. (không paraben)",
+    "description": "Dr. Foot – Callus Exfoliating Cream. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 435000,
+    "originalPrice": 500000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 15484,
+    "brand": "Cien",
+    "name": "Body Butter Cocoa",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": "Germany",
+    "imageName": "116161.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/116161.jpeg",
+    "ingredients": "Aqua, Glycine Soja Oil, Glycerin, Cetearyl Alcohol, Glyceryl Stearate SE, Caprylic/​Capric Triglyceride, Ethylhexyl Stearate, Butyrospermum Parkii Butter, Myristyl Myristate, Dicaprylyl Carbonate, Phenoxyethanol, Stearic Acid",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin.",
+    "description": "Cien – Body Butter Cocoa. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 211000,
+    "originalPrice": 243000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": false,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 17322,
+    "brand": "Each & Every",
+    "name": "Rose & Vanilla",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "116290.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/116290.jpeg",
+    "ingredients": "Caprylic/​Capric Triglyceride, Tapioca Starch, Ozokerite, Magnesium Hydroxide, Vanilla Planifolia Fruit Extract, Rosa Damascena Flower Extract, Pelargonium Graveolens Flower Extract, Elettaria Cardamomum Seed Oil, Piroctone Olamine, Cymbopogon Martini Oil, Myroxylon Pereirae (Balsam Peru) Oil, Citrus Aurantium Dulcis (Orange) Peel Oil",
+    "uses": "Chăm sóc da cơ thể. (không paraben)",
+    "description": "Each & Every – Rose & Vanilla. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 408000,
+    "originalPrice": 469000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 18845,
+    "brand": "Buddy scrub",
+    "name": "Bamboo And Lemon Body Scrub",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "116399.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/116399.jpeg",
+    "ingredients": "Sucrose (Sugar), Sodium Chloride (Sea Salt), Bambusa Arundinacea (Bamboo) Stem Powder, Vitis Vinifera (Grape) Seed Oil, Cocos Nucifera (Coconut) Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Citrus Limon (Lemon) Peel Oil, Tocopherol (Vitamin E), Glycine Soja (Soybean) Oil, Citral, Limonene",
+    "uses": "Chăm sóc da cơ thể. (không paraben)",
+    "description": "Buddy scrub – Bamboo And Lemon Body Scrub. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 200000,
+    "originalPrice": 230000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 23280,
+    "brand": "Life-flo",
+    "name": "Magnesium Body Wash, Magnesium Chloride Brine",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "116636.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/116636.jpeg",
+    "ingredients": "Purified Water, Sodium Lauroyl Methyl Isethionate, Cocamidopropyl Betaine, Sodium Bis-Hydroxyethylglycinate Lauryl-Glucosides Crosspolymer, Sodium Methyl Oleoyl Taurate, Glycerin, Gluconolactone, Magnesium Chloride, Mentha Piperita (Peppermint) Essential Oil, Polysorbate 20, Sodium Benzoate, Rosmarinus Officinalis (Rosemary) Essential Oil",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin, Gluconolactone. (không paraben)",
+    "description": "Life-flo – Magnesium Body Wash, Magnesium Chloride Brine. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 446000,
+    "originalPrice": 513000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 26459,
+    "brand": "Australian Tea Tree",
+    "name": "Cleansing Soap",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "116955.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/116955.jpeg",
+    "ingredients": "Sodium Palmate, Sodium Palm Kernelate, Aqua, Melaleuca Alternifolia (Tea Tree Oil), Glycerin, Ci 77891, Tetrasodium EDTA, Tetrasodium Etidronate",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Australian Tea Tree – Cleansing Soap. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 490000,
+    "originalPrice": 564000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 31122,
+    "brand": "JAÏLYS",
+    "name": "Soin Intime Nettoyant",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "117061.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/117061.jpeg",
+    "ingredients": "Aqua, Sodium Cocoyl Glutamate, Glycerin, Helianthus Annuus Hybrid Oil, Hydroxypropyl Starch Phosphate, Citric Acid, Chondrus Crispus (Carrageenan), Parfum, Cocamidopropyl Betaine, Coco-Caprylate, Adansonia Digitata Seed Oil, Lauryl Glucoside",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "JAÏLYS – Soin Intime Nettoyant. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 562000,
+    "originalPrice": 646000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 33393,
+    "brand": "Elancyl",
+    "name": "My Coach",
+    "hfCategory": "body/bath",
+    "categorySlug": "body-bath",
+    "origin": null,
+    "imageName": "117095.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/117095.jpeg",
+    "ingredients": "Water (Aqua), Alcohol (Alcohol Denat), Caprylic/​Capric Triglyceride, Glycerin, Caffeine, Carthamus Tinctorius (Safflower) Seed Oil (Carthamus Tinctorius Seed Oil), 1.2-Hexanediol, Dimethicone, Triethanolamine, Acrylates/​C10-30 Alkyl Acrylate Crosspolymer, Blue 1 (Ci 42090), Citral",
+    "uses": "Chăm sóc da cơ thể. Thành phần nổi bật: Glycerin, Salicylic Acid. (không paraben)",
+    "description": "Elancyl – My Coach. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 470000,
+    "originalPrice": 541000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 2094,
+    "brand": "Maybelline",
+    "name": "Dream Fresh Bb Cream",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": "USA",
+    "imageName": "117168.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/117168.jpeg",
+    "ingredients": "Titanium Dioxide, Water, Ethylhexyl Palmitate, Glycerin, Octyldodecanol, Silica, Pentylene Glycol, Octyldodecyl Xyloside, Phenoxyethanol, Sodium Acrylate/​Sodium Acryloyldimethyl Taurate Copolymer, Hydrogenated Lecithin, Isohexadecane",
+    "uses": "Trang điểm / hoàn thiện lớp nền. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Maybelline – Dream Fresh Bb Cream. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 288000,
+    "originalPrice": 331000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 3519,
+    "brand": "blinc",
+    "name": "Mascara",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": null,
+    "imageName": "117780.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/117780.jpeg",
+    "ingredients": "Dimethicone, Propanediol, Polysilicone-11, Cera Alba, Glyceryl Stearate, Silica, Phenoxyethanol, Copernicia Cerifera Wax, Nylon-66, Aminomethyl Propanol, Caprylyl Glycol, Sodium Polyacrylate",
+    "uses": "Trang điểm / hoàn thiện lớp nền. (không hương liệu, không paraben)",
+    "description": "blinc – Mascara. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 214000,
+    "originalPrice": 246000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 3643,
+    "brand": "Elate Cosmetics",
+    "name": "Universal Crème",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": null,
+    "imageName": "117915.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/117915.jpeg",
+    "ingredients": "Triglyceride, Cold Pressed Organic Jojoba Oil, Castor Oil, Olivem 1000, Emulsifying Wax, Mica, Titanium Dioxide, Zinc Oxide, Silica, Boron Nitride, Bambusa Arundinacea (Bamboo) Stem Extract, Iron Oxides",
+    "uses": "Trang điểm / hoàn thiện lớp nền. (không hương liệu, không paraben)",
+    "description": "Elate Cosmetics – Universal Crème. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 523000,
+    "originalPrice": 601000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 13568,
+    "brand": "NYX",
+    "name": "Can't Stop Won't Stop Contour Concealer",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": "USA",
+    "imageName": "117929.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/117929.jpeg",
+    "ingredients": "Water/​Aqua/​Eau, Cyclopentasiloxane, Methyl Methacrylate Crosspolymer, Cyclohexasiloxane, Butylene Glycol, PEG-10 Dimethicone, Trimethylsiloxysilicate, Polyglyceryl-3 Polydimethylsiloxyethyl Dimethicone, Silica Dimethyl Silylate [Nano], Sodium Chloride, Triethoxycaprylylsilane, Dimethicone",
+    "uses": "Trang điểm / hoàn thiện lớp nền. (không hương liệu, không paraben)",
+    "description": "NYX – Can't Stop Won't Stop Contour Concealer. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 499000,
+    "originalPrice": 574000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 15036,
+    "brand": "Burberry",
+    "name": "Fresh Glow Liquid Foundation",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": null,
+    "imageName": "117936.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/117936.jpeg",
+    "ingredients": "Aqua (Water), Dimethicone, Cyclopentasiloxane, Ethylhexyl Methoxycinnamate, PEG-10 Dimethicone, Propanediol, Aluminium Starch Octenylsuccinate, Mica, Phenoxyethanol, Sodium Chloride, Disteardimonium Hectorite, Disodium Stearoyl Glutamate",
+    "uses": "Trang điểm / hoàn thiện lớp nền. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "Burberry – Fresh Glow Liquid Foundation. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 256000,
+    "originalPrice": 294000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 36649,
+    "brand": "e.l.f.",
+    "name": "Flawless Finish Foundation",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": "USA",
+    "imageName": "11797.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/11797.jpeg",
+    "ingredients": "Water (Aqua), Glycerin, Isododecane, Dimethicone/​Vinyl Dimethicone Crosspolymer, Cyclomethicone, Tridecyl Trimellitate, Propylene Glycol, Cetyl PEG/​PPG-10/​1 Dimethicone, Cyclopentasiloxane, PEG/​PPG-15/​15 Dimethicone, Sorbitan Sesquioleate, Silica",
+    "uses": "Trang điểm / hoàn thiện lớp nền. Thành phần nổi bật: Glycerin. (không paraben)",
+    "description": "e.l.f. – Flawless Finish Foundation. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 478000,
+    "originalPrice": 550000,
+    "freeFrom": {
+      "fragrance": false,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 39439,
+    "brand": "Younique",
+    "name": "Bb Flawless Complexion Enhancer",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": "USA",
+    "imageName": "1180.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/1180.jpeg",
+    "ingredients": "Water/​Aqua/​Eau, Isononyl Isononanoate, Isohexadecane, Dimethicone, Cetyl PEG/​PPG-10/​1 Dimethicone, PEG-30 Dipolyhydroxystearate, Polyglyceryl-3 Diisostearate, Boron Nitride, Sodium Chloride, Butyrospermum Parkii (Shea) Butter Extract, Limnanthes Alba (Meadowfoam) Seed Oil, Betaine",
+    "uses": "Trang điểm / hoàn thiện lớp nền. (không hương liệu, không paraben)",
+    "description": "Younique – Bb Flawless Complexion Enhancer. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 209000,
+    "originalPrice": 240000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 43760,
+    "brand": "Gressa",
+    "name": "Minimalist Corrective Serum Foundation",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": null,
+    "imageName": "43760.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/43760.jpeg",
+    "ingredients": "Cold Pressed Brassica Oleracea (Broccoli) Seed Oil, Coconut Alkanes, Coco-Caprylate/​Caprate, L-Lysine On Sericite, Mica, Lauroyl Lysine, Silicon Dioxide (Silica), Silybum Marianum (Milk Thistle) Seed Extract, Azadirachta Indica (Neem) Extract, Equisetum Arvense (Horsetail) Extract, Melissa Officinalis (Lemon Balm) Extract, Berberis Vulgaris (Barberry) Extract",
+    "uses": "Trang điểm / hoàn thiện lớp nền. Thành phần nổi bật: Glycyrrhiza Glabra Root Extract. (không hương liệu, không paraben)",
+    "description": "Gressa – Minimalist Corrective Serum Foundation. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 317000,
+    "originalPrice": 365000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 44065,
+    "brand": "Everyday Minerals",
+    "name": "Foundation Semi-Matte Base",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": null,
+    "imageName": "11806.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/11806.jpeg",
+    "ingredients": "Mica, Ci 77891 (Titanium Dioxide), Iron Oxides (Ci 77491, 77492, 77499)",
+    "uses": "Trang điểm / hoàn thiện lớp nền. (không hương liệu, không paraben)",
+    "description": "Everyday Minerals – Foundation Semi-Matte Base. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 553000,
+    "originalPrice": 636000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  },
+  {
+    "sourceId": 53041,
+    "brand": "BaeBlu",
+    "name": "Photoshoot CC Cream",
+    "hfCategory": "makeup",
+    "categorySlug": "makeup",
+    "origin": null,
+    "imageName": "118486.jpeg",
+    "imageUrl": "https://huggingface.co/datasets/thebeautyapi/beautyproducts/resolve/main/images/118486.jpeg",
+    "ingredients": "Water, Chamomile Hydrosol (Matricaria Recutita), Glycerin, Simmondsia Chinensis (Jojoba) Seed Oil, Persea Gratissima (Avocado) Oil, Stearyl Alcohol, Cetyl Alcohol, Helianthus Annus (Sunflower) Seed Oil, Theobroma Cacao (Cocoa) Seed Butter, Butyrospermum Parkii (Shea Butter), Rosa Moschata Seed Oil, Cera Alba (Beeswax)",
+    "uses": "Trang điểm / hoàn thiện lớp nền. Thành phần nổi bật: Glycerin. (không hương liệu, không paraben)",
+    "description": "BaeBlu – Photoshoot CC Cream. Nguồn dữ liệu mẫu The Beauty API (CC BY-NC 4.0) trên Hugging Face.",
+    "price": 596000,
+    "originalPrice": 685000,
+    "freeFrom": {
+      "fragrance": true,
+      "parabens": true,
+      "sulfates": true
+    }
+  }
+]

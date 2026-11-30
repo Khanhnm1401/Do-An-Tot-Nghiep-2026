@@ -1,4 +1,4 @@
-/** GlowSkin storefront palette – be hồng / kem / nâu đất */
+/** GlowSkin storefront — Soft UI Evolution + palette be hồng / kem / nâu đất */
 export const colors = {
   blush: '#E8C7B8',
   blushDeep: '#D4A99A',
@@ -12,4 +12,24 @@ export const colors = {
   footer: '#5C4033',
   border: '#EDE4DC',
   star: '#E8A87C',
+  error: '#C45C4A',
+};
+
+export const shadows = {
+  soft: '0 2px 4px rgba(61, 44, 40, 0.04), 0 8px 24px rgba(61, 44, 40, 0.08)',
+  hover: '0 4px 8px rgba(61, 44, 40, 0.06), 0 16px 40px rgba(61, 44, 40, 0.12)',
+};
+
+export const radii = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  pill: 999,
+};
+
+export const motion = {
+  fast: '160ms',
+  base: '220ms',
+  slow: '320ms',
 };

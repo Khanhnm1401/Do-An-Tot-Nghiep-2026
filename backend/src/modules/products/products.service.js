@@ -92,16 +92,55 @@ export const listPublic = async (query) => {
 };
 
 export const suggest = async (q) => {
-  if (!q) return [];
+  const raw = String(q || '').trim();
+  const term = removeAccents(raw);
+  if (!term || term.length < 1) return [];
+
+  // Khớp danh mục (vd: "makeup", "chăm sóc da") → gợi ý SP thuộc danh mục đó
+  const matchedCats = await prisma.category.findMany({
+    where: {
+      OR: [
+        { name: { contains: raw, mode: 'insensitive' } },
+        { slug: { contains: term.replace(/\s+/g, '-'), mode: 'insensitive' } },
+      ],
+    },
+    select: { id: true, parentId: true },
+    take: 8,
+  });
+  const parentIds = matchedCats.map((c) => c.id);
+  const childCats =
+    parentIds.length > 0
+      ? await prisma.category.findMany({
+          where: { parentId: { in: parentIds } },
+          select: { id: true },
+        })
+      : [];
+  const categoryIds = [
+    ...new Set([
+      ...parentIds,
+      ...childCats.map((c) => c.id),
+      ...matchedCats.map((c) => c.parentId).filter(Boolean),
+    ]),
+  ];
+
   const items = await prisma.product.findMany({
     where: {
       isActive: true,
       isDeleted: false,
-      nameUnaccent: { contains: removeAccents(q) },
+      OR: [
+        { nameUnaccent: { contains: term } },
+        { brand: { name: { contains: raw, mode: 'insensitive' } } },
+        { sku: { contains: raw, mode: 'insensitive' } },
+        ...(categoryIds.length ? [{ categoryId: { in: categoryIds } }] : []),
+      ],
     },
-    include: { images: { where: { isMain: true }, take: 1 } },
-    take: 5,
-    orderBy: { soldCount: 'desc' },
+    include: {
+      images: { where: { isMain: true }, take: 1 },
+      brand: true,
+      category: true,
+    },
+    take: 10,
+    orderBy: [{ soldCount: 'desc' }, { name: 'asc' }],
   });
   return items.map(toPublic);
 };

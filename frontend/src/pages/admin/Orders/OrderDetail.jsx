@@ -1,4 +1,5 @@
 import {
+  Alert,
   Button,
   Card,
   Descriptions,
@@ -64,6 +65,10 @@ export default function AdminOrderDetail() {
   if (!order) return <div>Không tìm thấy đơn</div>;
 
   const nextStatuses = ALLOWED_TRANSITIONS[order.status] || [];
+  const needsBankConfirm =
+    order.paymentMethod === 'bank_transfer' &&
+    order.paymentStatus === 'awaiting_payment' &&
+    order.status === 'pending';
 
   return (
     <div>
@@ -75,8 +80,27 @@ export default function AdminOrderDetail() {
         <Tag color={ORDER_STATUS_COLOR[order.status]}>{ORDER_STATUS_LABEL[order.status]}</Tag>
       </Space>
 
-      <Card style={{ marginBottom: 16 }}>
-        <Descriptions bordered size="small" column={1}>
+      <Card style={{ marginBottom: 16 }} title="Cập nhật trạng thái">
+        {needsBankConfirm && (
+          <Alert
+            type="info"
+            showIcon
+            style={{ marginBottom: 16 }}
+            message="Đơn chuyển khoản — chưa nhận tiền"
+            description='Bấm «Xác nhận đã nhận tiền» khi khách đã CK đúng. Hệ thống sẽ đánh dấu đã thanh toán và chuyển đơn sang «Đã xác nhận».'
+          />
+        )}
+        {order.paymentMethod === 'cod' && order.status === 'pending' && (
+          <Alert
+            type="info"
+            showIcon
+            style={{ marginBottom: 16 }}
+            message="Đơn COD"
+            description='Bấm «→ Đã xác nhận» để xác nhận đơn và trừ kho, rồi tiếp tục «Đang giao».'
+          />
+        )}
+
+        <Descriptions bordered size="small" column={1} style={{ marginBottom: 16 }}>
           <Descriptions.Item label="Khách">
             {order.receiverName} · {order.phone}
           </Descriptions.Item>
@@ -89,36 +113,51 @@ export default function AdminOrderDetail() {
           {order.note && <Descriptions.Item label="Ghi chú">{order.note}</Descriptions.Item>}
         </Descriptions>
 
-        <Space style={{ marginTop: 16 }} wrap>
-          {order.paymentMethod === 'bank_transfer' &&
-            order.paymentStatus === 'awaiting_payment' && (
-              <Button
-                type="primary"
-                loading={confirmPayment.isPending}
-                onClick={() => confirmPayment.mutate()}
-              >
-                Xác nhận đã nhận tiền
-              </Button>
-            )}
+        <Space wrap>
+          {needsBankConfirm && (
+            <Button
+              type="primary"
+              size="large"
+              loading={confirmPayment.isPending}
+              onClick={() => confirmPayment.mutate()}
+            >
+              Xác nhận đã nhận tiền → Đã xác nhận
+            </Button>
+          )}
           {nextStatuses
             .filter((s) => s !== 'cancelled' && s !== 'returned')
-            .map((s) => (
-              <Button
-                key={s}
-                loading={updateStatus.isPending}
-                onClick={() => updateStatus.mutate({ status: s })}
-              >
-                → {ORDER_STATUS_LABEL[s]}
-              </Button>
-            ))}
+            .map((s) => {
+              const blockConfirm =
+                s === 'confirmed' &&
+                order.paymentMethod === 'bank_transfer' &&
+                order.paymentStatus !== 'paid';
+              return (
+                <Button
+                  key={s}
+                  type={s === 'confirmed' || s === 'shipping' ? 'primary' : 'default'}
+                  size="large"
+                  disabled={blockConfirm}
+                  loading={updateStatus.isPending}
+                  onClick={() => updateStatus.mutate({ status: s })}
+                  title={
+                    blockConfirm
+                      ? 'Phải xác nhận đã nhận tiền chuyển khoản trước'
+                      : undefined
+                  }
+                >
+                  → {ORDER_STATUS_LABEL[s]}
+                </Button>
+              );
+            })}
           {nextStatuses.includes('cancelled') && (
-            <Button danger onClick={() => setCancelOpen(true)}>
+            <Button danger size="large" onClick={() => setCancelOpen(true)}>
               Huỷ đơn
             </Button>
           )}
           {nextStatuses.includes('returned') && (
             <Button
               danger
+              size="large"
               loading={updateStatus.isPending}
               onClick={() => updateStatus.mutate({ status: 'returned', note: 'Khách không nhận' })}
             >

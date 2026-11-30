@@ -13,11 +13,18 @@ axiosClient.interceptors.request.use((config) => {
 
 axiosClient.interceptors.response.use(
   (res) => res.data,
-  (error) => {
+  async (error) => {
     const message = error.response?.data?.message || error.message || 'Có lỗi xảy ra';
     if (error.response?.status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
+      // Đồng bộ Zustand — tránh admin UI còn mở trong khi API đã 401 (bảng trống)
+      try {
+        const { useAuthStore } = await import('../stores/authStore');
+        useAuthStore.getState().logout();
+      } catch {
+        /* ignore */
+      }
     }
     return Promise.reject(new Error(message));
   },

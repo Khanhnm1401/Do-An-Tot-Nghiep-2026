@@ -55,6 +55,43 @@ export const getStats = async () => {
     `,
   ]);
 
+  // Doanh thu 14 ngày gần nhất (đơn completed theo completedAt) — key theo ngày local
+  const dateKey = (d) => {
+    const x = startOfDay(d);
+    const y = x.getFullYear();
+    const m = String(x.getMonth() + 1).padStart(2, '0');
+    const day = String(x.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
+  const seriesStart = startOfDay();
+  seriesStart.setDate(seriesStart.getDate() - 13);
+  const completedInRange = await prisma.order.findMany({
+    where: {
+      status: 'completed',
+      completedAt: { gte: seriesStart },
+    },
+    select: { completedAt: true, total: true },
+  });
+
+  const byDay = new Map();
+  for (let i = 0; i < 14; i += 1) {
+    const d = new Date(seriesStart);
+    d.setDate(seriesStart.getDate() + i);
+    byDay.set(dateKey(d), 0);
+  }
+  for (const o of completedInRange) {
+    if (!o.completedAt) continue;
+    const key = dateKey(o.completedAt);
+    if (byDay.has(key)) {
+      byDay.set(key, byDay.get(key) + Number(o.total || 0));
+    }
+  }
+  const revenueSeries = [...byDay.entries()].map(([date, revenue]) => ({
+    date,
+    revenue,
+  }));
+
   return {
     today: {
       orders: ordersToday,
@@ -66,6 +103,6 @@ export const getStats = async () => {
     totalProducts,
     totalCustomers,
     lowStock,
-    revenueSeries: [],
+    revenueSeries,
   };
 };

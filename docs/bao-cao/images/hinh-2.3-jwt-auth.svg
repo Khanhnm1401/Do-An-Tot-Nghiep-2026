@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#4A5568"/>
+    </marker>
+    <marker id="arrPink" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#C0567A"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2F855A"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="820" fill="#FFFFFF"/>
+  <text x="640" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#2D3748">H�nh 2.3  C� ch� x�c th�c JWT v� ph�n quy�n</text>
+  <text x="640" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#718096">GlowSkin: ng nh�p � c�p token � g�i Bearer � authenticate � requireRole</text>
+
+  <!-- Swimlane headers -->
+  <rect x="40" y="95" width="380" height="44" rx="8" fill="#FFF5F8" stroke="#E8A0BF" stroke-width="2"/>
+  <text x="230" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#9B4B6B">Client (React)</text>
+
+  <rect x="450" y="95" width="420" height="44" rx="8" fill="#F7FAFC" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="660" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#2D3748">Backend (Express)</text>
+
+  <rect x="900" y="95" width="340" height="44" rx="8" fill="#EDF2F7" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="1070" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#2D3748">Database (PostgreSQL)</text>
+
+  <!-- Lane backgrounds -->
+  <rect x="40" y="139" width="380" height="560" fill="#FFFCFD" stroke="#F0D6E2" stroke-width="1"/>
+  <rect x="450" y="139" width="420" height="560" fill="#FAFBFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="900" y="139" width="340" height="560" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- STEP 1 -->
+  <rect x="70" y="170" width="320" height="70" rx="10" fill="#FFFFFF" stroke="#E8A0BF" stroke-width="2"/>
+  <circle cx="95" cy="205" r="14" fill="#E8A0BF"/>
+  <text x="95" y="210" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="250" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">ng nh�p</text>
+  <text x="250" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">POST /api/auth/login</text>
+  <text x="250" y="236" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#718096">email + m�t kh�u</text>
+
+  <line x1="390" y1="205" x2="480" y2="205" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STEP 2 -->
+  <rect x="490" y="170" width="340" height="70" rx="10" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="2"/>
+  <circle cx="515" cy="205" r="14" fill="#4A5568"/>
+  <text x="515" y="210" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="680" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Ki�m tra bcrypt</text>
+  <text x="680" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">So kh�p m�t kh�u v�i hash</text>
+  <text x="680" y="236" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#718096">� l�u trong DB</text>
+
+  <line x1="830" y1="205" x2="940" y2="205" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STEP 3 DB -->
+  <rect x="940" y="170" width="260" height="70" rx="10" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="2"/>
+  <circle cx="965" cy="205" r="14" fill="#4A5568"/>
+  <text x="965" y="210" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="1090" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2D3748">Truy v�n User</text>
+  <text x="1090" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">email � passwordHash</text>
+  <text x="1090" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#718096">+ role (admin/customer)</text>
+
+  <!-- return from DB -->
+  <path d="M940,245 C880,270 860,270 830,245" fill="none" stroke="#718096" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="870" y="275" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#718096">tr� hash + role</text>
+
+  <!-- STEP 4 Issue JWT -->
+  <rect x="490" y="300" width="340" height="70" rx="10" fill="#FFFFFF" stroke="#E8A0BF" stroke-width="2"/>
+  <circle cx="515" cy="335" r="14" fill="#E8A0BF"/>
+  <text x="515" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="680" y="325" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">C�p JWT</text>
+  <text x="680" y="348" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">K� b�ng JWT_SECRET</text>
+  <text x="680" y="366" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#718096">payload: userId, role, exp</text>
+
+  <line x1="660" y1="240" x2="660" y2="295" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="490" y1="335" x2="400" y2="335" stroke="#2F855A" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="445" y="325" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2F855A">token</text>
+
+  <!-- Client stores token -->
+  <rect x="70" y="300" width="320" height="70" rx="10" fill="#F0FFF4" stroke="#68D391" stroke-width="2"/>
+  <text x="230" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#276749">Client l�u JWT</text>
+  <text x="230" y="352" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">(localStorage / memory)</text>
+
+  <!-- STEP 5 -->
+  <rect x="70" y="420" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#E8A0BF" stroke-width="2"/>
+  <circle cx="95" cy="460" r="14" fill="#E8A0BF"/>
+  <text x="95" y="465" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="250" y="445" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">G�i request c� token</text>
+  <text x="250" y="468" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Authorization:</text>
+  <text x="250" y="488" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9B4B6B">Bearer &lt;token&gt;</text>
+
+  <line x1="230" y1="370" x2="230" y2="415" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="390" y1="460" x2="490" y2="460" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STEP 6 authenticate -->
+  <rect x="490" y="420" width="340" height="70" rx="10" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="2"/>
+  <circle cx="515" cy="455" r="14" fill="#4A5568"/>
+  <text x="515" y="460" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="680" y="445" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">authenticate</text>
+  <text x="680" y="468" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">X�c minh JWT � g�n req.user</text>
+  <text x="680" y="486" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#718096">Sai/h�t h�n � 401 Unauthorized</text>
+
+  <line x1="660" y1="490" x2="660" y2="530" stroke="#4A5568" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STEP 7 requireRole -->
+  <rect x="490" y="535" width="340" height="70" rx="10" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="2"/>
+  <circle cx="515" cy="570" r="14" fill="#4A5568"/>
+  <text x="515" y="575" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">7</text>
+  <text x="680" y="560" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2D3748">requireRole</text>
+  <text x="680" y="583" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">Ki�m tra admin / customer</text>
+  <text x="680" y="601" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#718096">� quy�n � v�o Controller</text>
+
+  <!-- Success / Fail branches -->
+  <line x1="830" y1="570" x2="940" y2="540" stroke="#2F855A" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="940" y="510" width="260" height="55" rx="10" fill="#F0FFF4" stroke="#68D391" stroke-width="2"/>
+  <text x="1070" y="533" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#276749">Cho ph�p truy c�p</text>
+  <text x="1070" y="554" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5568">API nghi�p v� t��ng �ng</text>
+
+  <line x1="660" y1="605" x2="660" y2="640" stroke="#C0567A" stroke-width="2" marker-end="url(#arrPink)"/>
+  <rect x="520" y="645" width="280" height="40" rx="8" fill="#FFF5F5" stroke="#FC8181" stroke-width="2"/>
+  <text x="660" y="671" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#C53030">403 Forbidden  kh�ng � quy�n</text>
+
+  <!-- Footer -->
+  <rect x="40" y="720" width="1200" height="70" rx="10" fill="#FFF8FB" stroke="#F0D6E2" stroke-width="1"/>
+  <text x="640" y="748" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2D3748">
+    Lu�ng ch�nh: 1 � 2 � 3 � 4 � (l�u token) � 5 � 6 � 7 � Cho ph�p
+  </text>
+  <text x="640" y="772" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#718096">
+    Nh�nh l�i: token sai/h�t h�n � 401 � vai tr� kh�ng ph� h�p � 403 � M�t kh�u bm b�ng bcrypt, kh�ng l�u plaintext
+  </text>
+</svg>

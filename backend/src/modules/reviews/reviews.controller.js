@@ -6,6 +6,11 @@ export const create = asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, data });
 });
 
+export const eligibility = asyncHandler(async (req, res) => {
+  const data = await service.getEligibility(req.user.id, req.params.productId);
+  res.json({ success: true, data });
+});
+
 export const listByProduct = asyncHandler(async (req, res) => {
   const data = await service.listByProduct(req.params.productId, req.query);
   res.json({ success: true, data });

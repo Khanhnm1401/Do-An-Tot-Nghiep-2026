@@ -16,7 +16,9 @@ coverage/
 # Uploads & crawl data (heavy / generated)
 backend/uploads/*
 !backend/uploads/.gitkeep
-backend/data/*.json
+backend/data/beauty_data.jsonl
+backend/data/beauty_data.csv
+# giữ hf-beauty-100.json (mẫu seed CC BY-NC)
 
 # IDE / OS
 .DS_Store

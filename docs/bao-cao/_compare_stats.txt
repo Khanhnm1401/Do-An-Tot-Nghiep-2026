@@ -1,0 +1,5 @@
+glow chars: 24905
+glow words approx: 4776
+sample chars: 114435
+sample words approx: 20512
+sample pages: 74

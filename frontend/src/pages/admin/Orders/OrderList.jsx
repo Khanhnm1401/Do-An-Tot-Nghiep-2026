@@ -1,6 +1,7 @@
-import { Input, Select, Space, Table, Tag, Typography } from 'antd';
+import { Button, Input, Select, Space, Table, Tag, Typography } from 'antd';
+import { EyeOutlined } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { adminOrderApi } from '../../../api/order.api';
 import { formatCurrency } from '../../../utils/formatCurrency';
@@ -12,6 +13,7 @@ import {
 } from '../../../constants/orderStatus';
 
 export default function OrderList() {
+  const navigate = useNavigate();
   const [status, setStatus] = useState();
   const [q, setQ] = useState('');
 
@@ -23,7 +25,12 @@ export default function OrderList() {
 
   return (
     <div>
-      <Typography.Title level={3}>Đơn hàng</Typography.Title>
+      <Typography.Title level={3} style={{ marginBottom: 4 }}>
+        Đơn hàng
+      </Typography.Title>
+      <Typography.Paragraph type="secondary" style={{ marginBottom: 16 }}>
+        Bấm <strong>Chi tiết</strong> (hoặc mã đơn) để xác nhận / đổi trạng thái đơn.
+      </Typography.Paragraph>
       <Space style={{ marginBottom: 16 }} wrap>
         <Input.Search
           placeholder="Mã đơn / SĐT / tên"
@@ -47,11 +54,19 @@ export default function OrderList() {
         rowKey="id"
         loading={isLoading}
         dataSource={data?.items || []}
+        onRow={(row) => ({
+          onClick: () => navigate(`/admin/orders/${row.id}`),
+          style: { cursor: 'pointer' },
+        })}
         columns={[
           {
             title: 'Mã',
             dataIndex: 'code',
-            render: (code, row) => <Link to={`/admin/orders/${row.id}`}>{code}</Link>,
+            render: (code, row) => (
+              <Link to={`/admin/orders/${row.id}`} onClick={(e) => e.stopPropagation()}>
+                {code}
+              </Link>
+            ),
           },
           {
             title: 'Khách',
@@ -80,6 +95,24 @@ export default function OrderList() {
             title: 'Ngày',
             dataIndex: 'createdAt',
             render: (v) => new Date(v).toLocaleString('vi-VN'),
+          },
+          {
+            title: '',
+            width: 120,
+            fixed: 'right',
+            render: (_, row) => (
+              <Button
+                type="primary"
+                size="small"
+                icon={<EyeOutlined />}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/admin/orders/${row.id}`);
+                }}
+              >
+                Chi tiết
+              </Button>
+            ),
           },
         ]}
       />

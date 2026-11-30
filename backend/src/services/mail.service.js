@@ -3,7 +3,11 @@ import { env } from '../config/env.js';
 
 let transporterPromise = null;
 
-const hasSmtp = () => Boolean(env.smtp.host && env.smtp.user && env.smtp.pass);
+/** true khi đã cấu hình SMTP thật — false = Ethereal/dev, mail không tới Gmail thật */
+export const isSmtpConfigured = () =>
+  Boolean(env.smtp.host && env.smtp.user && env.smtp.pass);
+
+const hasSmtp = () => isSmtpConfigured();
 
 async function getTransporter() {
   if (transporterPromise) return transporterPromise;

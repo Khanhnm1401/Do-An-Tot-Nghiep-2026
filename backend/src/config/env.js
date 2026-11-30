@@ -53,7 +53,7 @@ export const env = {
     accountName: process.env.BANK_ACCOUNT_NAME || '',
   },
   geminiApiKey: process.env.GEMINI_API_KEY || '',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
   aiMock: process.env.AI_MOCK === 'true' || !process.env.GEMINI_API_KEY,
   webhookSecret: process.env.WEBHOOK_SECRET || '',
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',

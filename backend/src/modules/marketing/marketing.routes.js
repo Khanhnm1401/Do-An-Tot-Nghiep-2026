@@ -18,6 +18,7 @@ router.post('/compare-rag', controller.compareRag);
 router.post('/suggest-assets', controller.suggestAssets);
 router.post('/suggest-assets/apply-voucher', controller.applyVoucherSuggestion);
 router.post('/suggest-assets/apply-banner', controller.applyBannerSuggestion);
+router.get('/contents', controller.listContents);
 router.post('/contents', controller.saveContent);
 router.put('/contents', controller.saveContent);
 router.post('/reindex', controller.reindex);
