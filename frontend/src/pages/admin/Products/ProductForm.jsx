@@ -131,14 +131,28 @@ export default function ProductForm() {
             options={(brands || []).map((b) => ({ value: b.id, label: b.name }))}
           />
         </Form.Item>
-        <Form.Item name="price" label="Giá bán" rules={[{ required: true }]}>
-          <InputNumber style={{ width: '100%' }} min={0} />
+        <Form.Item
+          name="costPrice"
+          label="Giá nhập (giá vốn)"
+          extra="Chi phí nhập 1 SP — chỉ admin thấy, dùng tính lãi = giá bán − giá nhập"
+          rules={[{ required: true, message: 'Nhập giá nhập' }]}
+        >
+          <InputNumber style={{ width: '100%' }} min={0} addonAfter="đ" />
         </Form.Item>
-        <Form.Item name="originalPrice" label="Giá gốc">
-          <InputNumber style={{ width: '100%' }} min={0} />
+        <Form.Item
+          name="price"
+          label="Giá bán"
+          extra="Giá khách thanh toán trên website"
+          rules={[{ required: true }]}
+        >
+          <InputNumber style={{ width: '100%' }} min={0} addonAfter="đ" />
         </Form.Item>
-        <Form.Item name="costPrice" label="Giá vốn">
-          <InputNumber style={{ width: '100%' }} min={0} />
+        <Form.Item
+          name="originalPrice"
+          label="Giá niêm yết (gạch ngang)"
+          extra="Để trống hoặc = giá bán nếu không khuyến mãi. Hiển thị giá cũ bị gạch trên web."
+        >
+          <InputNumber style={{ width: '100%' }} min={0} addonAfter="đ" />
         </Form.Item>
         <Form.Item
           name="stockQuantity"

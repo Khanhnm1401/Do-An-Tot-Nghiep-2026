@@ -20,16 +20,24 @@ import {
   Divider,
   Alert,
   Switch,
+  Progress,
+  Collapse,
   Tooltip as AntTooltip,
 } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bar,
+  BarChart,
+  CartesianGrid,
   Cell,
+  Legend,
   Pie,
   PieChart,
   ResponsiveContainer,
   Tooltip,
+  XAxis,
+  YAxis,
 } from 'recharts';
 import dayjs from 'dayjs';
 import { useSearchParams } from 'react-router-dom';
@@ -38,6 +46,7 @@ import {
   DownloadOutlined,
   FileMarkdownOutlined,
   SearchOutlined,
+  TrophyOutlined,
 } from '@ant-design/icons';
 import { marketingApi } from '../../../api/admin/marketing.api';
 import { adminProductApi, productApi } from '../../../api/product.api';
@@ -60,6 +69,11 @@ export default function AiMarketingPage() {
   const [compare, setCompare] = useState(null);
   const [compareLimit, setCompareLimit] = useState(5);
   const [compareReindex, setCompareReindex] = useState(false);
+  /** 'auto' = top bán chạy theo số SP; 'manual' = chỉ định productIds */
+  const [compareMode, setCompareMode] = useState('auto');
+  const [compareProductIds, setCompareProductIds] = useState([]);
+  const [compareProductOptions, setCompareProductOptions] = useState([]);
+  const [compareSearchLoading, setCompareSearchLoading] = useState(false);
   const [assets, setAssets] = useState(null);
   const [lastCallMeta, setLastCallMeta] = useState(null);
   const [suggestItems, setSuggestItems] = useState([]);
@@ -316,16 +330,58 @@ export default function AiMarketingPage() {
     onError: (e) => message.error(e.message),
   });
 
+  const searchCompareProducts = async (raw) => {
+    const term = String(raw || '').trim();
+    if (!term) return;
+    setCompareSearchLoading(true);
+    try {
+      const res = await productApi.suggest(term);
+      let rows = [];
+      if (Array.isArray(res?.data)) rows = res.data;
+      else if (Array.isArray(res)) rows = res;
+      const opts = rows.map((p) => ({
+        value: p.id,
+        label: `#${p.id} · ${p.name}${p.brand?.name ? ` (${p.brand.name})` : ''}`,
+      }));
+      setCompareProductOptions((prev) => {
+        const map = new Map(prev.map((o) => [o.value, o]));
+        opts.forEach((o) => map.set(o.value, o));
+        return [...map.values()];
+      });
+    } catch {
+      /* ignore */
+    } finally {
+      setCompareSearchLoading(false);
+    }
+  };
+
   const runCompare = useMutation({
-    mutationFn: () =>
-      marketingApi.compareRag({
+    mutationFn: () => {
+      if (compareMode === 'manual') {
+        if (!compareProductIds.length) {
+          return Promise.reject(new Error('Chọn ít nhất 1 sản phẩm để so sánh'));
+        }
+        if (compareProductIds.length > 15) {
+          return Promise.reject(new Error('Tối đa 15 sản phẩm mỗi lần so sánh'));
+        }
+        return marketingApi.compareRag({
+          productIds: compareProductIds,
+          reindex: compareReindex,
+        });
+      }
+      return marketingApi.compareRag({
         limit: compareLimit,
         reindex: compareReindex,
-      }),
+      });
+    },
     onSuccess: (res) => {
       setCompare(res.data);
+      const mode =
+        res.data?.summary?.selectionMode === 'manual'
+          ? 'theo danh sách chỉ định'
+          : 'top bán chạy';
       message.success(
-        `Đã so sánh ${res.data?.summary?.productCount || 0} sản phẩm (RAG vs No-RAG)`,
+        `Đã so sánh ${res.data?.summary?.productCount || 0} SP (${mode}, RAG vs No-RAG)`,
       );
     },
     onError: (e) =>
@@ -396,6 +452,43 @@ export default function AiMarketingPage() {
   const canExport = Boolean(
     analysis?.result || plan?.result || contents?.result || compare?.rows?.length,
   );
+
+  const compareChartData = useMemo(() => {
+    if (!compare?.rows?.length) return [];
+    return compare.rows.map((r) => {
+      const full = r.productName || `SP #${r.productId}`;
+      return {
+        name: full.length > 18 ? `${full.slice(0, 16)}…` : full,
+        fullName: full,
+        'Có RAG': r.withRag?.groundedness || 0,
+        'Không RAG': r.withoutRag?.groundedness || 0,
+      };
+    });
+  }, [compare]);
+
+  const compareVerdict = useMemo(() => {
+    if (!compare?.summary) return null;
+    const s = compare.summary;
+    const delta =
+      (s.avgGroundednessWithRag || 0) - (s.avgGroundednessWithoutRag || 0);
+    const winRate = s.productCount
+      ? Math.round(((s.ragWins || 0) / s.productCount) * 100)
+      : 0;
+    let tone = 'info';
+    let headline = 'Hai cách chạy gần như ngang nhau';
+    let detail =
+      'Trên các sản phẩm vừa test, AI có RAG và không RAG bám dữ liệu cửa hàng ở mức tương đương.';
+    if (delta >= 8 || (s.ragWins || 0) > s.productCount / 2) {
+      tone = 'success';
+      headline = 'Có RAG giúp AI bám đúng thông tin sản phẩm hơn';
+      detail = `Trung bình AI đọc dữ liệu cửa hàng tốt hơn khoảng ${Math.abs(delta)} điểm % khi bật RAG. RAG thắng ${s.ragWins}/${s.productCount} sản phẩm (${winRate}%).`;
+    } else if (delta <= -8) {
+      tone = 'warning';
+      headline = 'Lần này không RAG không kém hơn rõ — nên kiểm tra dữ liệu / reindex';
+      detail = `Điểm trung bình không RAG cao hơn khoảng ${Math.abs(delta)} điểm %. Có thể chunk RAG thiếu hoặc chưa đồng bộ.`;
+    }
+    return { tone, headline, detail, delta, winRate };
+  }, [compare]);
 
   const onExportMd = () => {
     if (!canExport) return message.warning('Chưa có kết quả AI để xuất');
@@ -688,6 +781,169 @@ export default function AiMarketingPage() {
                         <strong>Persona:</strong> {plan.result.persona?.name} –{' '}
                         {plan.result.persona?.description}
                       </Typography.Paragraph>
+
+                      {(plan.result.breakEven || plan.result.successCriteria) && (
+                        <>
+                          <Divider />
+                          <Typography.Title level={5}>
+                            Hòa vốn ads &amp; tiêu chí thành công
+                          </Typography.Title>
+                          <Alert
+                            type="info"
+                            showIcon
+                            style={{ marginBottom: 12 }}
+                            message="Góc nhìn performance: tiền ads hòa vốn khi biên góp × số đơn ≥ ngân sách."
+                            description={
+                              plan.result.economicsMeta ? (
+                                <span>
+                                  Giá bán {formatCurrency(plan.result.economicsMeta.unitPrice)} −
+                                  giá nhập {formatCurrency(plan.result.economicsMeta.unitCost)} ={' '}
+                                  <strong>
+                                    biên góp {formatCurrency(plan.result.economicsMeta.unitMargin)}
+                                  </strong>
+                                  /SP · Ngân sách ads{' '}
+                                  {formatCurrency(plan.result.economicsMeta.adBudget)}
+                                </span>
+                              ) : null
+                            }
+                          />
+                          <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
+                            <Col xs={24} sm={12}>
+                              <Card size="small" title="Điểm hòa vốn">
+                                <Statistic
+                                  title="Cần bán tối thiểu"
+                                  value={
+                                    plan.result.breakEven?.unitsToBreakEven ?? '—'
+                                  }
+                                  suffix="SP"
+                                  valueStyle={{ color: '#8B5E3C' }}
+                                />
+                                <Typography.Paragraph
+                                  type="secondary"
+                                  style={{ marginTop: 8, marginBottom: 0 }}
+                                >
+                                  {plan.result.breakEven?.interpretation ||
+                                    plan.result.breakEven?.formula}
+                                </Typography.Paragraph>
+                                {plan.result.breakEven?.revenueAtBreakEven != null && (
+                                  <Typography.Text>
+                                    Doanh thu tại hòa vốn:{' '}
+                                    <strong>
+                                      {formatCurrency(
+                                        plan.result.breakEven.revenueAtBreakEven,
+                                      )}
+                                    </strong>
+                                  </Typography.Text>
+                                )}
+                                {plan.result.breakEven?.expertTip && (
+                                  <Typography.Paragraph
+                                    style={{ marginTop: 8, marginBottom: 0 }}
+                                  >
+                                    <em>{plan.result.breakEven.expertTip}</em>
+                                  </Typography.Paragraph>
+                                )}
+                              </Card>
+                            </Col>
+                            <Col xs={24} sm={12}>
+                              <Card size="small" title="Khi nào = thành công?">
+                                <Statistic
+                                  title="Đơn tối thiểu (thành công)"
+                                  value={
+                                    plan.result.successCriteria?.minUnitsSold ?? '—'
+                                  }
+                                  suffix="SP"
+                                  valueStyle={{ color: '#2F6B4F' }}
+                                />
+                                <Typography.Paragraph
+                                  style={{ marginTop: 8, marginBottom: 4 }}
+                                >
+                                  Reach ads tối thiểu:{' '}
+                                  <strong>
+                                    {plan.result.successCriteria?.minAdReach != null
+                                      ? `${Number(
+                                          plan.result.successCriteria.minAdReach,
+                                        ).toLocaleString('vi-VN')}+ người`
+                                      : '—'}
+                                  </strong>
+                                </Typography.Paragraph>
+                                <Typography.Paragraph style={{ marginBottom: 4 }}>
+                                  Impressions tối thiểu:{' '}
+                                  <strong>
+                                    {plan.result.successCriteria?.minAdImpressions !=
+                                    null
+                                      ? Number(
+                                          plan.result.successCriteria.minAdImpressions,
+                                        ).toLocaleString('vi-VN')
+                                      : '—'}
+                                  </strong>
+                                </Typography.Paragraph>
+                                <Typography.Paragraph style={{ marginBottom: 4 }}>
+                                  Reach / bài content tối thiểu:{' '}
+                                  <strong>
+                                    {plan.result.successCriteria
+                                      ?.minContentReachPerPost != null
+                                      ? `${Number(
+                                          plan.result.successCriteria
+                                            .minContentReachPerPost,
+                                        ).toLocaleString('vi-VN')}+`
+                                      : '—'}
+                                  </strong>
+                                </Typography.Paragraph>
+                                <Typography.Paragraph
+                                  type="secondary"
+                                  style={{ marginBottom: 0 }}
+                                >
+                                  {plan.result.successCriteria?.interpretation ||
+                                    plan.result.successCriteria?.successRule}
+                                </Typography.Paragraph>
+                                {plan.result.successCriteria?.expertTip && (
+                                  <Typography.Paragraph
+                                    style={{ marginTop: 8, marginBottom: 0 }}
+                                  >
+                                    <em>{plan.result.successCriteria.expertTip}</em>
+                                  </Typography.Paragraph>
+                                )}
+                              </Card>
+                            </Col>
+                          </Row>
+                          {plan.result.economicsMeta?.assumptions && (
+                            <Typography.Paragraph type="secondary" style={{ fontSize: 12 }}>
+                              Giả định funnel: CTR{' '}
+                              {plan.result.economicsMeta.assumptions.adCtrPercent}% ·
+                              CVR site{' '}
+                              {plan.result.economicsMeta.assumptions.siteCvrPercent}% ·
+                              CPM ~{' '}
+                              {formatCurrency(
+                                plan.result.economicsMeta.assumptions.avgCpmVnd,
+                              )}
+                              /1000 · thành công = ×
+                              {plan.result.economicsMeta.assumptions.successMultiplier} hòa
+                              vốn. {plan.result.economicsMeta.assumptions.note}
+                            </Typography.Paragraph>
+                          )}
+                          {plan.result.successCriteria?.budgetNote && (
+                            <Alert
+                              type={
+                                plan.result.successCriteria.budgetFeasible
+                                  ? 'success'
+                                  : 'warning'
+                              }
+                              showIcon
+                              style={{ marginBottom: 8 }}
+                              message={plan.result.successCriteria.budgetNote}
+                            />
+                          )}
+                          {(plan.result.riskNotes || []).length > 0 && (
+                            <List
+                              size="small"
+                              header={<Typography.Text strong>Lưu ý rủi ro</Typography.Text>}
+                              dataSource={plan.result.riskNotes}
+                              renderItem={(t) => <List.Item>• {t}</List.Item>}
+                            />
+                          )}
+                        </>
+                      )}
+
                       <Divider />
                       <Typography.Title level={5}>Phân bổ ngân sách</Typography.Title>
                       <div style={{ width: '100%', height: 220 }}>
@@ -1039,152 +1295,434 @@ export default function AiMarketingPage() {
             label: 'So sánh RAG',
             children: (
               <>
-                <Typography.Paragraph type="secondary">
-                  Phân tích lần lượt <strong>có RAG</strong> và{' '}
-                  <strong>không RAG</strong>, đo groundedness (% khớp tên/brand/thành
-                  phần) — bảng phụ lục đồ án. Nên để <strong>3–5 SP</strong> (mỗi SP =
-                  2 lần gọi Gemini). Bảng trống khi đang chạy là bình thường, đợi
-                  tới khi có số liệu tổng hợp phía trên.
-                </Typography.Paragraph>
                 <Alert
                   type="info"
                   showIcon
-                  style={{ marginBottom: 12 }}
-                  message="Không cần chọn sản phẩm ở ô trên — tab này tự lấy N SP bán chạy nhất."
+                  style={{ marginBottom: 16 }}
+                  message="Chức năng này trả lời 1 câu: «AI đọc dữ liệu cửa hàng có tốt hơn khi bật RAG không?»"
+                  description={
+                    <>
+                      Hệ thống phân tích cùng sản phẩm <strong>hai lần</strong>: một lần
+                      có tài liệu nội bộ (RAG), một lần không. Cột cao hơn = AI nhắc đúng
+                      tên / brand / thành phần của SP nhiều hơn. Không phải bước bán hàng
+                      hàng ngày — dùng khi demo đồ án hoặc kiểm tra chất lượng AI.
+                    </>
+                  }
                 />
-                <Space wrap style={{ marginBottom: 16 }} align="center">
-                  <InputNumber
-                    min={3}
-                    max={15}
-                    value={compareLimit}
-                    onChange={(v) => setCompareLimit(v || 5)}
-                    addonBefore="Số SP"
-                  />
-                  <Space>
-                    <Switch
-                      checked={compareReindex}
-                      onChange={setCompareReindex}
+
+                <Card size="small" style={{ marginBottom: 16 }}>
+                  <Space wrap style={{ marginBottom: 12 }} align="center">
+                    <Typography.Text strong>Chọn sản phẩm để test:</Typography.Text>
+                    <Select
+                      style={{ width: 260 }}
+                      value={compareMode}
                       disabled={runCompare.isPending}
+                      onChange={(v) => setCompareMode(v)}
+                      options={[
+                        { value: 'auto', label: 'Tự động — top bán chạy' },
+                        { value: 'manual', label: 'Tự chọn từng SP' },
+                      ]}
                     />
-                    <Typography.Text type="secondary">
-                      Reindex trước (chậm hơn)
-                    </Typography.Text>
+                    {compareMode === 'auto' ? (
+                      <InputNumber
+                        min={3}
+                        max={15}
+                        value={compareLimit}
+                        onChange={(v) => setCompareLimit(v || 5)}
+                        addonBefore="Số SP"
+                        disabled={runCompare.isPending}
+                      />
+                    ) : null}
                   </Space>
-                  <Button
-                    type="primary"
-                    loading={runCompare.isPending}
-                    onClick={() => runCompare.mutate()}
-                  >
-                    Chạy so sánh RAG vs No-RAG
-                  </Button>
-                </Space>
+                  {compareMode === 'manual' ? (
+                    <div style={{ marginBottom: 12, maxWidth: 720 }}>
+                      <Select
+                        mode="multiple"
+                        allowClear
+                        showSearch
+                        filterOption={false}
+                        placeholder="Gõ tên SP rồi chọn (tối đa 15)"
+                        style={{ width: '100%' }}
+                        value={compareProductIds}
+                        disabled={runCompare.isPending}
+                        loading={compareSearchLoading}
+                        options={compareProductOptions}
+                        onSearch={(v) => searchCompareProducts(v)}
+                        onChange={(ids) => setCompareProductIds(ids)}
+                        maxTagCount="responsive"
+                      />
+                      <Typography.Text
+                        type="secondary"
+                        style={{ display: 'block', marginTop: 8 }}
+                      >
+                        Đã chọn {compareProductIds.length}/15
+                        {productId && !compareProductIds.includes(productId) ? (
+                          <>
+                            {' · '}
+                            <Button
+                              type="link"
+                              size="small"
+                              style={{ padding: 0 }}
+                              disabled={runCompare.isPending}
+                              onClick={() => {
+                                const id = productId;
+                                setCompareProductIds((prev) =>
+                                  prev.includes(id) ? prev : [...prev, id],
+                                );
+                                if (
+                                  selectedProductLabel &&
+                                  !compareProductOptions.some((o) => o.value === id)
+                                ) {
+                                  setCompareProductOptions((prev) => [
+                                    ...prev,
+                                    {
+                                      value: id,
+                                      label: `#${id} · ${selectedProductLabel}`,
+                                    },
+                                  ]);
+                                }
+                              }}
+                            >
+                              Thêm SP đang chọn phía trên (#{productId})
+                            </Button>
+                          </>
+                        ) : null}
+                      </Typography.Text>
+                    </div>
+                  ) : null}
+                  <Space wrap align="center">
+                    <Space>
+                      <Switch
+                        checked={compareReindex}
+                        onChange={setCompareReindex}
+                        disabled={runCompare.isPending}
+                      />
+                      <Typography.Text type="secondary">
+                        Đồng bộ lại dữ liệu AI trước khi test (chậm hơn)
+                      </Typography.Text>
+                    </Space>
+                    <Button
+                      type="primary"
+                      loading={runCompare.isPending}
+                      onClick={() => runCompare.mutate()}
+                    >
+                      Chạy so sánh trực quan
+                    </Button>
+                  </Space>
+                </Card>
+
                 {runCompare.isPending && (
                   <Alert
                     type="warning"
                     showIcon
                     style={{ marginBottom: 16 }}
-                    message={`Đang so sánh ${compareLimit} sản phẩm…`}
-                    description="Mỗi SP gọi AI 2 lần. Bảng bên dưới sẽ còn trống đến khi xong toàn bộ — đừng F5. Thường 1–3 phút với 5 SP."
+                    message={`Đang test ${
+                      compareMode === 'manual'
+                        ? compareProductIds.length
+                        : compareLimit
+                    } sản phẩm…`}
+                    description="Mỗi SP gọi AI 2 lần. Đừng F5 — thường 1–3 phút với 5 SP. Biểu đồ sẽ hiện khi xong."
                   />
                 )}
-                {compare?.summary && (
-                  <Row gutter={16} style={{ marginBottom: 16 }}>
-                    <Col xs={12} md={6}>
-                      <Card>
-                        <Statistic
-                          title="Số SP"
-                          value={compare.summary.productCount}
-                        />
-                      </Card>
-                    </Col>
-                    <Col xs={12} md={6}>
-                      <Card>
-                        <Statistic
-                          title="TB groundedness +RAG"
-                          value={compare.summary.avgGroundednessWithRag}
-                          suffix="%"
-                        />
-                      </Card>
-                    </Col>
-                    <Col xs={12} md={6}>
-                      <Card>
-                        <Statistic
-                          title="TB groundedness no-RAG"
-                          value={compare.summary.avgGroundednessWithoutRag}
-                          suffix="%"
-                        />
-                      </Card>
-                    </Col>
-                    <Col xs={12} md={6}>
-                      <Card>
-                        <Statistic
-                          title="RAG thắng"
-                          value={compare.summary.ragWins}
-                          suffix={`/ ${compare.summary.productCount}`}
-                        />
-                      </Card>
-                    </Col>
-                  </Row>
+
+                {compareVerdict && compare?.summary && (
+                  <>
+                    <Alert
+                      type={compareVerdict.tone}
+                      showIcon
+                      icon={
+                        compareVerdict.tone === 'success' ? (
+                          <TrophyOutlined />
+                        ) : undefined
+                      }
+                      style={{ marginBottom: 16 }}
+                      message={compareVerdict.headline}
+                      description={compareVerdict.detail}
+                    />
+
+                    <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
+                      <Col xs={24} md={8}>
+                        <Card>
+                          <Statistic
+                            title="Độ bám data trung bình — CÓ RAG"
+                            value={compare.summary.avgGroundednessWithRag}
+                            suffix="%"
+                            valueStyle={{ color: '#2F6B4F' }}
+                          />
+                          <Typography.Text type="secondary">
+                            AI được đọc tài liệu sản phẩm trong cửa hàng
+                          </Typography.Text>
+                        </Card>
+                      </Col>
+                      <Col xs={24} md={8}>
+                        <Card>
+                          <Statistic
+                            title="Độ bám data trung bình — KHÔNG RAG"
+                            value={compare.summary.avgGroundednessWithoutRag}
+                            suffix="%"
+                            valueStyle={{ color: '#8B5E3C' }}
+                          />
+                          <Typography.Text type="secondary">
+                            AI chỉ dựa kiến thức chung, không đọc DB
+                          </Typography.Text>
+                        </Card>
+                      </Col>
+                      <Col xs={24} md={8}>
+                        <Card>
+                          <Statistic
+                            title="RAG thắng bao nhiêu SP?"
+                            value={compare.summary.ragWins}
+                            suffix={`/ ${compare.summary.productCount}`}
+                            valueStyle={{ color: '#2F6B4F' }}
+                          />
+                          <Typography.Text type="secondary">
+                            {compareVerdict.delta >= 0
+                              ? `Chênh lệch TB: +${compareVerdict.delta} điểm %`
+                              : `Chênh lệch TB: ${compareVerdict.delta} điểm %`}
+                          </Typography.Text>
+                        </Card>
+                      </Col>
+                    </Row>
+
+                    <Card
+                      title="Biểu đồ: cột nào cao hơn = AI nhắc đúng thông tin SP nhiều hơn"
+                      style={{ marginBottom: 16 }}
+                    >
+                      <div style={{ width: '100%', height: 320 }}>
+                        <ResponsiveContainer>
+                          <BarChart
+                            data={compareChartData}
+                            margin={{ top: 8, right: 8, left: 0, bottom: 48 }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis
+                              dataKey="name"
+                              interval={0}
+                              angle={-25}
+                              textAnchor="end"
+                              height={70}
+                              tick={{ fontSize: 11 }}
+                            />
+                            <YAxis
+                              domain={[0, 100]}
+                              tickFormatter={(v) => `${v}%`}
+                              width={42}
+                            />
+                            <Tooltip
+                              formatter={(value, key) => [`${value}%`, key]}
+                              labelFormatter={(_, payload) =>
+                                payload?.[0]?.payload?.fullName || ''
+                              }
+                            />
+                            <Legend />
+                            <Bar
+                              dataKey="Có RAG"
+                              fill="#2F6B4F"
+                              radius={[4, 4, 0, 0]}
+                              maxBarSize={48}
+                            />
+                            <Bar
+                              dataKey="Không RAG"
+                              fill="#C4A574"
+                              radius={[4, 4, 0, 0]}
+                              maxBarSize={48}
+                            />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
+                      <Typography.Paragraph
+                        type="secondary"
+                        style={{ marginBottom: 0, marginTop: 8 }}
+                      >
+                        Xanh đậm = có RAG · Be = không RAG. Nhìn nhanh: nếu xanh cao hơn
+                        be ở hầu hết cột → RAG đang giúp.
+                      </Typography.Paragraph>
+                    </Card>
+
+                    <Typography.Title level={5} style={{ marginTop: 8 }}>
+                      Từng sản phẩm (thanh tiến độ)
+                    </Typography.Title>
+                    <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
+                      {(compare.rows || []).map((r) => {
+                        const withG = r.withRag?.groundedness || 0;
+                        const withoutG = r.withoutRag?.groundedness || 0;
+                        const ragWins = r.winner === 'with_rag';
+                        return (
+                          <Col xs={24} md={12} key={r.productId}>
+                            <Card
+                              size="small"
+                              title={
+                                <Space wrap>
+                                  <Typography.Text strong>
+                                    {r.productName}
+                                  </Typography.Text>
+                                  {r.brand ? <Tag>{r.brand}</Tag> : null}
+                                  <Tag color={ragWins ? 'success' : 'default'}>
+                                    {ragWins ? 'RAG tốt hơn' : 'Không RAG tốt hơn'}
+                                  </Tag>
+                                </Space>
+                              }
+                            >
+                              <div style={{ marginBottom: 10 }}>
+                                <Space
+                                  style={{
+                                    width: '100%',
+                                    justifyContent: 'space-between',
+                                  }}
+                                >
+                                  <Typography.Text>Có RAG</Typography.Text>
+                                  <Typography.Text strong>{withG}%</Typography.Text>
+                                </Space>
+                                <Progress
+                                  percent={withG}
+                                  showInfo={false}
+                                  strokeColor="#2F6B4F"
+                                />
+                              </div>
+                              <div style={{ marginBottom: 8 }}>
+                                <Space
+                                  style={{
+                                    width: '100%',
+                                    justifyContent: 'space-between',
+                                  }}
+                                >
+                                  <Typography.Text>Không RAG</Typography.Text>
+                                  <Typography.Text strong>{withoutG}%</Typography.Text>
+                                </Space>
+                                <Progress
+                                  percent={withoutG}
+                                  showInfo={false}
+                                  strokeColor="#C4A574"
+                                />
+                              </div>
+                              <Typography.Text type="secondary">
+                                {ragWins
+                                  ? `RAG bám data hơn ${Math.abs(r.deltaGroundedness || 0)} điểm %`
+                                  : `Không RAG cao hơn ${Math.abs(r.deltaGroundedness || 0)} điểm %`}
+                                {r.withRag?.ragUsed != null
+                                  ? ` · lấy ${r.withRag.ragUsed} đoạn tài liệu`
+                                  : ''}
+                              </Typography.Text>
+                              {(r.withRag?.summary || r.withoutRag?.summary) && (
+                                <Collapse
+                                  ghost
+                                  size="small"
+                                  style={{ marginTop: 4 }}
+                                  items={[
+                                    {
+                                      key: 'sum',
+                                      label: 'Xem tóm tắt AI (tuỳ chọn)',
+                                      children: (
+                                        <Space
+                                          direction="vertical"
+                                          size={8}
+                                          style={{ width: '100%' }}
+                                        >
+                                          {r.withRag?.summary ? (
+                                            <Typography.Paragraph
+                                              style={{ marginBottom: 0 }}
+                                            >
+                                              <Tag color="green">Có RAG</Tag>{' '}
+                                              {r.withRag.summary}
+                                            </Typography.Paragraph>
+                                          ) : null}
+                                          {r.withoutRag?.summary ? (
+                                            <Typography.Paragraph
+                                              style={{ marginBottom: 0 }}
+                                            >
+                                              <Tag>Không RAG</Tag>{' '}
+                                              {r.withoutRag.summary}
+                                            </Typography.Paragraph>
+                                          ) : null}
+                                        </Space>
+                                      ),
+                                    },
+                                  ]}
+                                />
+                              )}
+                            </Card>
+                          </Col>
+                        );
+                      })}
+                    </Row>
+
+                    <Collapse
+                      items={[
+                        {
+                          key: 'tech',
+                          label: 'Bảng số liệu kỹ thuật (cho báo cáo / hội đồng)',
+                          children: (
+                            <Table
+                              rowKey="productId"
+                              size="small"
+                              pagination={false}
+                              dataSource={compare.rows || []}
+                              scroll={{ x: 900 }}
+                              columns={[
+                                {
+                                  title: 'Sản phẩm',
+                                  dataIndex: 'productName',
+                                  width: 200,
+                                },
+                                { title: 'Brand', dataIndex: 'brand', width: 110 },
+                                {
+                                  title: 'Số đoạn RAG',
+                                  dataIndex: ['withRag', 'ragUsed'],
+                                  width: 100,
+                                },
+                                {
+                                  title: 'Độ bám +RAG',
+                                  dataIndex: ['withRag', 'groundedness'],
+                                  width: 110,
+                                  render: (v) => `${v}%`,
+                                },
+                                {
+                                  title: 'Độ bám no-RAG',
+                                  dataIndex: ['withoutRag', 'groundedness'],
+                                  width: 120,
+                                  render: (v) => `${v}%`,
+                                },
+                                {
+                                  title: 'Chênh lệch',
+                                  dataIndex: 'deltaGroundedness',
+                                  width: 100,
+                                  render: (v) => (
+                                    <Tag color={v >= 0 ? 'green' : 'red'}>
+                                      {v >= 0 ? `+${v}` : v}
+                                    </Tag>
+                                  ),
+                                },
+                                {
+                                  title: 'Thắng',
+                                  dataIndex: 'winner',
+                                  width: 90,
+                                  render: (v) =>
+                                    v === 'with_rag' ? (
+                                      <Tag color="green">RAG</Tag>
+                                    ) : (
+                                      <Tag>No-RAG</Tag>
+                                    ),
+                                },
+                                {
+                                  title: 'Model',
+                                  dataIndex: ['withRag', 'model'],
+                                  width: 120,
+                                },
+                              ]}
+                            />
+                          ),
+                        },
+                      ]}
+                    />
+                  </>
                 )}
-                <Table
-                  rowKey="productId"
-                  size="small"
-                  loading={runCompare.isPending}
-                  dataSource={compare?.rows || []}
-                  scroll={{ x: 960 }}
-                  locale={{
-                    emptyText: runCompare.isPending
-                      ? 'Đang chạy… kết quả sẽ hiện khi hoàn tất'
-                      : 'Chưa có dữ liệu — bấm «Chạy so sánh RAG vs No-RAG»',
-                  }}
-                  columns={[
-                    { title: 'Sản phẩm', dataIndex: 'productName', width: 220 },
-                    { title: 'Brand', dataIndex: 'brand', width: 120 },
-                    {
-                      title: 'Chunks RAG',
-                      dataIndex: ['withRag', 'ragUsed'],
-                      width: 100,
-                    },
-                    {
-                      title: 'Grounded +RAG',
-                      dataIndex: ['withRag', 'groundedness'],
-                      width: 120,
-                      render: (v) => `${v}%`,
-                    },
-                    {
-                      title: 'Grounded no-RAG',
-                      dataIndex: ['withoutRag', 'groundedness'],
-                      width: 130,
-                      render: (v) => `${v}%`,
-                    },
-                    {
-                      title: 'Δ',
-                      dataIndex: 'deltaGroundedness',
-                      width: 80,
-                      render: (v) => (
-                        <Tag color={v >= 0 ? 'green' : 'red'}>
-                          {v >= 0 ? `+${v}` : v}
-                        </Tag>
-                      ),
-                    },
-                    {
-                      title: 'Thắng',
-                      dataIndex: 'winner',
-                      width: 100,
-                      render: (v) =>
-                        v === 'with_rag' ? (
-                          <Tag color="green">RAG</Tag>
-                        ) : (
-                          <Tag>No-RAG</Tag>
-                        ),
-                    },
-                    {
-                      title: 'Model',
-                      dataIndex: ['withRag', 'model'],
-                      width: 120,
-                    },
-                  ]}
-                />
+
+                {!compare?.summary && !runCompare.isPending ? (
+                  <Typography.Paragraph type="secondary">
+                    Chưa có kết quả. Chọn số SP (hoặc tự chọn SP) rồi bấm{' '}
+                    <strong>Chạy so sánh trực quan</strong>.
+                  </Typography.Paragraph>
+                ) : null}
               </>
             ),
           },

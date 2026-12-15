@@ -25,6 +25,10 @@ import {
   planSystem,
 } from '../../ai/prompts/marketingPlan.js';
 import {
+  computeCampaignEconomics,
+  mergePlanWithEconomics,
+} from '../../ai/campaignEconomics.js';
+import {
   buildSuggestAssetsUser,
   mockSuggestAssets,
   suggestAssetsSystem,
@@ -148,24 +152,50 @@ export const analyzeProduct = async (
 
 /**
  * So sánh phân tích CÓ RAG vs KHÔNG RAG trên N sản phẩm (phụ lục đồ án).
- * body: { limit?: 10-20, productIds?: number[], reindex?: boolean }
+ * body: { limit?: 3-15, productIds?: number[], reindex?: boolean }
+ * - Có productIds: dùng đúng danh sách chỉ định (giữ thứ tự, tối đa 15).
+ * - Không có: lấy top bán chạy / nhiều review theo limit (mặc định 5).
  */
 export const compareRag = async (userId, payload = {}) => {
-  // Mặc định 5 SP, không reindex hàng loạt (tránh quota/timeout). Max 15.
-  const limit = Math.min(15, Math.max(3, Number(payload.limit) || 5));
   const doReindex = payload.reindex === true;
   let products;
+  let selectionMode = 'top_sold';
 
   if (Array.isArray(payload.productIds) && payload.productIds.length) {
-    products = await prisma.product.findMany({
+    const ids = [
+      ...new Set(
+        payload.productIds
+          .map((id) => Number(id))
+          .filter((id) => Number.isInteger(id) && id > 0),
+      ),
+    ].slice(0, 15);
+
+    if (!ids.length) {
+      throw new ApiError(400, 'Danh sách productIds không hợp lệ');
+    }
+
+    const found = await prisma.product.findMany({
       where: {
-        id: { in: payload.productIds.map(Number) },
+        id: { in: ids },
         isDeleted: false,
       },
       include: { brand: true, category: true },
-      take: limit,
     });
+
+    const byId = new Map(found.map((p) => [p.id, p]));
+    products = ids.map((id) => byId.get(id)).filter(Boolean);
+
+    if (!products.length) {
+      throw new ApiError(404, 'Không tìm thấy sản phẩm trong danh sách chỉ định');
+    }
+    if (products.length < ids.length) {
+      const missing = ids.filter((id) => !byId.has(id));
+      console.warn('compareRag: bỏ qua SP không tồn tại', missing);
+    }
+    selectionMode = 'manual';
   } else {
+    // Mặc định 5 SP bán chạy nhất, không reindex hàng loạt (tránh quota/timeout). Max 15.
+    const limit = Math.min(15, Math.max(3, Number(payload.limit) || 5));
     products = await prisma.product.findMany({
       where: { isDeleted: false, isActive: true },
       include: { brand: true, category: true },
@@ -234,6 +264,8 @@ export const compareRag = async (userId, payload = {}) => {
 
   const summary = {
     productCount: rows.length,
+    selectionMode,
+    productIds: products.map((p) => p.id),
     avgGroundednessWithRag: avg('withRag'),
     avgGroundednessWithoutRag: avg('withoutRag'),
     ragWins: rows.filter((r) => r.winner === 'with_rag').length,
@@ -436,10 +468,17 @@ export const marketingPlan = async (userId, payload) => {
   });
   const context = formatContext(chunks);
 
+  const productNums = {
+    ...product,
+    price: Number(product.price),
+    costPrice: Number(product.costPrice || 0),
+  };
+  const economicsHint = computeCampaignEconomics(productNums, payload.budget);
+
   const { data, model, source, fallback, fallbackReason } = await generateJson({
     system: planSystem,
     user: buildPlanUser({
-      product,
+      product: productNums,
       goal: payload.goal,
       audience: payload.targetAudience,
       budget: payload.budget,
@@ -447,10 +486,22 @@ export const marketingPlan = async (userId, payload) => {
       endDate: payload.endDate,
       channels: payload.channels,
       context,
+      economicsHint: {
+        breakEven: economicsHint.breakEven,
+        successCriteria: {
+          minUnitsSold: economicsHint.successCriteria.minUnitsSold,
+          minAdReach: economicsHint.successCriteria.minAdReach,
+          minAdImpressions: economicsHint.successCriteria.minAdImpressions,
+          minContentReachPerPost:
+            economicsHint.successCriteria.minContentReachPerPost,
+          interpretation: economicsHint.successCriteria.interpretation,
+        },
+        assumptions: economicsHint.assumptions,
+      },
     }),
     mockFactory: () =>
       mockPlan({
-        product,
+        product: productNums,
         goal: payload.goal,
         audience: payload.targetAudience,
         budget: payload.budget,
@@ -459,6 +510,9 @@ export const marketingPlan = async (userId, payload) => {
         channels: payload.channels,
       }),
   });
+
+  // Luôn gắn số liệu hòa vốn / thành công từ máy tính (không phụ thuộc LLM tính toán)
+  const merged = mergePlanWithEconomics(data || {}, productNums, payload.budget);
 
   let campaign = null;
   if (payload.saveCampaign !== false) {
@@ -483,12 +537,12 @@ export const marketingPlan = async (userId, payload) => {
     productId: product.id,
     type: 'plan',
     input: payload,
-    output: data,
+    output: merged,
     modelName: model,
   });
 
   return {
-    result: data,
+    result: merged,
     model,
     source,
     fallback: Boolean(fallback),

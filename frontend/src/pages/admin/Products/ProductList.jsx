@@ -100,10 +100,34 @@ export default function ProductList() {
     { title: 'Tên', dataIndex: 'name' },
     { title: 'SKU', dataIndex: 'sku', width: 120 },
     {
-      title: 'Giá',
+      title: 'Giá nhập',
+      dataIndex: 'costPrice',
+      width: 110,
+      render: (v) => formatCurrency(v || 0),
+    },
+    {
+      title: 'Giá bán',
       dataIndex: 'price',
-      width: 120,
+      width: 110,
       render: (v) => formatCurrency(v),
+    },
+    {
+      title: 'Lãi / SP',
+      width: 120,
+      render: (_, row) => {
+        const cost = Number(row.costPrice || 0);
+        const price = Number(row.price || 0);
+        const profit = price - cost;
+        const pct = price > 0 ? Math.round((profit / price) * 100) : 0;
+        return (
+          <span>
+            {formatCurrency(profit)}
+            <Typography.Text type="secondary" style={{ display: 'block', fontSize: 12 }}>
+              ~{pct}%
+            </Typography.Text>
+          </span>
+        );
+      },
     },
     { title: 'Tồn', dataIndex: 'stockQuantity', width: 80 },
     {
@@ -177,9 +201,15 @@ export default function ProductList() {
     { title: 'Tên', dataIndex: 'name' },
     { title: 'SKU', dataIndex: 'sku', width: 120 },
     {
-      title: 'Giá',
+      title: 'Giá nhập',
+      dataIndex: 'costPrice',
+      width: 110,
+      render: (v) => formatCurrency(v || 0),
+    },
+    {
+      title: 'Giá bán',
       dataIndex: 'price',
-      width: 120,
+      width: 110,
       render: (v) => formatCurrency(v),
     },
     { title: 'Tồn', dataIndex: 'stockQuantity', width: 80 },

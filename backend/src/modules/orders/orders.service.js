@@ -9,8 +9,27 @@ import { applyVoucher } from '../vouchers/vouchers.service.js';
 import {
   orderCreatedEmailHtml,
   orderStatusEmailHtml,
+  orderPurchaseConfirmedEmailHtml,
   sendMail,
 } from '../../services/mail.service.js';
+
+const notifyCustomer = (email, subject, html, orderCode) => {
+  if (!email) {
+    console.warn(`[mail] Đơn ${orderCode || '?'} không có email khách — bỏ qua`);
+    return;
+  }
+  sendMail({ to: email, subject, html }).catch(() => {});
+};
+
+const statusLabelVi = (s) =>
+  ({
+    pending: 'Chờ xác nhận',
+    confirmed: 'Đã xác nhận',
+    shipping: 'Đang giao',
+    completed: 'Hoàn thành',
+    cancelled: 'Đã huỷ',
+    returned: 'Trả hàng',
+  })[s] || s;
 
 /** Khi huỷ đơn: paid → refunded; awaiting_payment/unpaid → unpaid (xoá “chờ CK”). */
 export const paymentStatusOnCancel = (current) =>
@@ -380,7 +399,15 @@ export const confirmPayment = async (adminId, id, note) => {
     return result;
   });
 
-  return mapMoney(updated, { includeCost: true });
+  const mapped = mapMoney(updated, { includeCost: true });
+  notifyCustomer(
+    mapped.user?.email,
+    `[GlowSkin] Xác nhận mua hàng thành công — ${mapped.code}`,
+    orderPurchaseConfirmedEmailHtml(mapped),
+    mapped.code,
+  );
+
+  return mapped;
 };
 
 /** Tìm mã DH...... trong nội dung chuyển khoản (SePay / Casso) */
@@ -519,12 +546,22 @@ export const updateStatus = async (adminId, id, { status, note, cancelReason }) 
 
   const mapped = mapMoney(updated, { includeCost: true });
   const customerEmail = mapped.user?.email;
-  if (customerEmail) {
-    sendMail({
-      to: customerEmail,
-      subject: `[GlowSkin] Đơn ${mapped.code} — ${mapped.status}`,
-      html: orderStatusEmailHtml(mapped, order.status),
-    }).catch(() => {});
+
+  // Admin xác nhận đơn (COD / sau khi đủ điều kiện) → email cảm ơn mua hàng
+  if (status === 'confirmed') {
+    notifyCustomer(
+      customerEmail,
+      `[GlowSkin] Xác nhận mua hàng thành công — ${mapped.code}`,
+      orderPurchaseConfirmedEmailHtml(mapped),
+      mapped.code,
+    );
+  } else {
+    notifyCustomer(
+      customerEmail,
+      `[GlowSkin] Cập nhật đơn ${mapped.code} — ${statusLabelVi(mapped.status)}`,
+      orderStatusEmailHtml(mapped, order.status),
+      mapped.code,
+    );
   }
 
   return mapped;

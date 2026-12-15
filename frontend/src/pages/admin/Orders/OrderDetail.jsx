@@ -87,7 +87,7 @@ export default function AdminOrderDetail() {
             showIcon
             style={{ marginBottom: 16 }}
             message="Đơn chuyển khoản — chưa nhận tiền"
-            description='Bấm «Xác nhận đã nhận tiền» khi khách đã CK đúng. Hệ thống sẽ đánh dấu đã thanh toán và chuyển đơn sang «Đã xác nhận».'
+            description='Bấm «Xác nhận đã nhận tiền» khi khách đã CK đúng. Hệ thống đánh dấu đã thanh toán, chuyển sang «Đã xác nhận» và gửi email thông báo tới Gmail khách đã đăng ký.'
           />
         )}
         {order.paymentMethod === 'cod' && order.status === 'pending' && (
