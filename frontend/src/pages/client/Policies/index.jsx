@@ -26,7 +26,7 @@ const POLICIES = {
       },
       {
         h: '5. Liên hệ',
-        p: 'Hotline 1900 1234 · Email hello@glowskin.vn · Giờ hỗ trợ 9:00–21:00 hàng ngày.',
+        p: 'Hotline 0979800733 · Email nguyenminhkhanh140104@gmail.com · Giờ hỗ trợ 9:00–21:00 hàng ngày.',
       },
     ],
   },
@@ -76,7 +76,7 @@ const POLICIES = {
       },
       {
         h: '5. Quyền của bạn',
-        p: 'Yêu cầu xem/sửa thông tin cá nhân trong mục Tài khoản, hoặc liên hệ hello@glowskin.vn để hỗ trợ xoá/khóa tài khoản theo quy định.',
+        p: 'Yêu cầu xem/sửa thông tin cá nhân trong mục Tài khoản, hoặc liên hệ nguyenminhkhanh140104@gmail.com để hỗ trợ xoá/khóa tài khoản theo quy định.',
       },
     ],
   },

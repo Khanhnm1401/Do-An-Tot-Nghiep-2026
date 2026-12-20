@@ -57,11 +57,9 @@ async function main() {
     free_shipping_threshold: 500000,
     store_info: {
       name: 'GlowSkin Beauty',
-      hotline: '1900 1234',
+      hotline: '0979800733',
       address: '123 Nguyễn Huệ, Quận 1, TP.HCM',
-      email: 'hello@glowskin.vn',
-      /** Đánh dấu contact demo — footer hiện nhãn (demo) */
-      demoContact: true,
+      email: 'nguyenminhkhanh140104@gmail.com',
     },
     bank_info: {
       bank_id: 'MB',

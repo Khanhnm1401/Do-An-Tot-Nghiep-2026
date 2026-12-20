@@ -32,6 +32,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { useCartStore } from '../../stores/cartStore';
 import { productApi } from '../../api/product.api';
 import { categoryApi } from '../../api/category.api';
+import axiosClient from '../../api/axiosClient';
 import { colors } from '../../theme/tokens';
 import { formatCurrency } from '../../utils/formatCurrency';
 import { mainProductImage, onMediaError } from '../../utils/mediaUrl';
@@ -76,6 +77,16 @@ export default function Header() {
   const [accountOpen, setAccountOpen] = useState(false);
   const accountRef = useRef(null);
   const suggestMapRef = useRef(new Map());
+
+  const { data: settings } = useQuery({
+    queryKey: ['settings-public'],
+    queryFn: async () => (await axiosClient.get('/settings/public')).data,
+    staleTime: 60_000,
+  });
+  const store = settings?.store_info || {};
+  const hotline = store.hotline || '0979800733';
+  const hotlineTel = String(hotline).replace(/\s/g, '');
+  const storeEmail = store.email || 'nguyenminhkhanh140104@gmail.com';
 
   const { data: categories } = useQuery({
     queryKey: ['categories'],
@@ -357,7 +368,7 @@ export default function Header() {
                   type="text"
                   icon={<CustomerServiceOutlined />}
                   style={{ color: colors.textMuted }}
-                  href="tel:19001234"
+                  href={`tel:${hotlineTel}`}
                 >
                   Hotline
                 </Button>
@@ -501,10 +512,10 @@ export default function Header() {
           <Button
             block
             icon={<PhoneOutlined />}
-            href="tel:19001234"
+            href={`tel:${hotlineTel}`}
             style={{ marginBottom: 8 }}
           >
-            Gọi hotline 1900 1234
+            Gọi hotline {hotline}
           </Button>
           <Button block icon={<EnvironmentOutlined />} onClick={() => setStoreOpen(true)}>
             Hệ thống cửa hàng
@@ -520,8 +531,8 @@ export default function Header() {
           <Button key="close" onClick={() => setStoreOpen(false)}>
             Đóng
           </Button>,
-          <Button key="call" type="primary" href="tel:19001234" icon={<PhoneOutlined />}>
-            Gọi 1900 1234
+          <Button key="call" type="primary" href={`tel:${hotlineTel}`} icon={<PhoneOutlined />}>
+            Gọi {hotline}
           </Button>,
         ]}
       >
@@ -532,7 +543,7 @@ export default function Header() {
           123 Nguyễn Huệ, Quận 1, TP.HCM
         </Typography.Paragraph>
         <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
-          Giờ mở cửa: 9:00 – 21:00 (T2–CN) · Hotline: 1900 1234 · Email: hello@glowskin.vn
+          Giờ mở cửa: 9:00 – 21:00 (T2–CN) · Hotline: {hotline} · Email: {storeEmail}
         </Typography.Paragraph>
       </Modal>
     </>

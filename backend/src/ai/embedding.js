@@ -97,7 +97,7 @@ export const embedText = async (text) => {
   console.warn('Gemini embedding lỗi, fallback local:', lastErr.slice(0, 300));
   return { vector: localEmbed(text), model: 'local-hash-v1-fallback', dim: DIM };
 };
-
+//độ tương đồng góc
 export const cosineSimilarity = (a = [], b = []) => {
   const n = Math.min(a.length, b.length);
   if (!n) return 0;

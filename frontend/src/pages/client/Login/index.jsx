@@ -236,13 +236,6 @@ function AuthForm() {
 
   const loginPane = (
     <>
-      <Alert
-        type="info"
-        showIcon
-        style={{ marginBottom: 16 }}
-        message="Demo: admin@shop.com / admin123 · customer@shop.com / 123456"
-        description="Tài khoản demo cũ vẫn đăng nhập được. Mật khẩu mới (đăng ký/đổi) tối thiểu 8 ký tự."
-      />
       <VerifyHint url={devVerifyUrl} onClear={() => setDevVerifyUrl(null)} />
       {needsVerify && !devVerifyUrl && (
         <Alert
