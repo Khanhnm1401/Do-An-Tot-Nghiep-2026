@@ -512,7 +512,7 @@ export default function AiMarketingPage() {
     <div>
       <Space
         align="center"
-        style={{ marginBottom: 8, width: '100%', justifyContent: 'space-between' }}
+        style={{ marginBottom: 16, width: '100%', justifyContent: 'space-between' }}
         wrap
       >
         <Space align="center" wrap>
@@ -555,11 +555,6 @@ export default function AiMarketingPage() {
           </AntTooltip>
         </Space>
       </Space>
-      {aiStatus?.hint && (
-        <Typography.Paragraph type="secondary" style={{ marginBottom: 8 }}>
-          {aiStatus.hint}
-        </Typography.Paragraph>
-      )}
       {lastWasFallback && !isMockMode && (
         <Alert
           type="warning"
@@ -598,7 +593,11 @@ export default function AiMarketingPage() {
       </Row>
 
       <Card style={{ marginBottom: 24 }}>
-        <Space wrap align="start" style={{ width: '100%', marginBottom: 12 }}>
+        <Space
+          wrap
+          align="start"
+          style={{ width: '100%', marginBottom: productId || suggestOpen ? 12 : 0 }}
+        >
           <div style={{ flex: '1 1 360px', minWidth: 280, maxWidth: 560 }}>
             <Input
               size="large"
@@ -638,7 +637,7 @@ export default function AiMarketingPage() {
             type="success"
             showIcon
             icon={<CheckCircleFilled />}
-            style={{ marginBottom: 12 }}
+            style={{ marginBottom: 0 }}
             message={`Đã chọn SP #${productId}: ${selectedProductLabel}`}
             action={
               <Button size="small" onClick={() => applyProductSelection(null)}>
@@ -646,14 +645,7 @@ export default function AiMarketingPage() {
               </Button>
             }
           />
-        ) : (
-          <Alert
-            type="info"
-            showIcon
-            style={{ marginBottom: 12 }}
-            message="Gõ từ khóa ở ô trên — danh sách gợi ý hiện ngay bên dưới. Bấm 1 dòng để chọn SP."
-          />
-        )}
+        ) : null}
 
         {suggestOpen && !productId && (
           <Card
@@ -1095,12 +1087,6 @@ export default function AiMarketingPage() {
                         fallback={contents.fallback}
                         fallbackReason={contents.fallbackReason}
                       />
-                      <Alert
-                        type="info"
-                        showIcon
-                        style={{ marginTop: 8 }}
-                        message="Bấm «Lưu» trên từng phiên bản để tăng «Nội dung đã lưu» và xem lại ở tab Lịch sử."
-                      />
                     </div>
                   )}
                   {!contents && (
@@ -1295,21 +1281,6 @@ export default function AiMarketingPage() {
             label: 'So sánh RAG',
             children: (
               <>
-                <Alert
-                  type="info"
-                  showIcon
-                  style={{ marginBottom: 16 }}
-                  message="Chức năng này trả lời 1 câu: «AI đọc dữ liệu cửa hàng có tốt hơn khi bật RAG không?»"
-                  description={
-                    <>
-                      Hệ thống phân tích cùng sản phẩm <strong>hai lần</strong>: một lần
-                      có tài liệu nội bộ (RAG), một lần không. Cột cao hơn = AI nhắc đúng
-                      tên / brand / thành phần của SP nhiều hơn. Không phải bước bán hàng
-                      hàng ngày — dùng khi demo đồ án hoặc kiểm tra chất lượng AI.
-                    </>
-                  }
-                />
-
                 <Card size="small" style={{ marginBottom: 16 }}>
                   <Space wrap style={{ marginBottom: 12 }} align="center">
                     <Typography.Text strong>Chọn sản phẩm để test:</Typography.Text>
