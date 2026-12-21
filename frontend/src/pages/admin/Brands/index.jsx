@@ -3,7 +3,6 @@ import {
   Form,
   Input,
   Modal,
-  Popconfirm,
   Space,
   Table,
   Typography,
@@ -17,6 +16,7 @@ export default function BrandsPage() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
   const [form] = Form.useForm();
 
   const { data, isLoading } = useQuery({
@@ -50,6 +50,7 @@ export default function BrandsPage() {
       qc.invalidateQueries({ queryKey: ['admin-brands'] });
       qc.invalidateQueries({ queryKey: ['brands'] });
       message.success('Đã xóa thương hiệu');
+      setDeleting(null);
     },
     onError: (e) => message.error(e.message),
   });
@@ -97,11 +98,9 @@ export default function BrandsPage() {
                 <Button type="link" onClick={() => openEdit(row)}>
                   Sửa
                 </Button>
-                <Popconfirm title="Xóa thương hiệu này?" onConfirm={() => remove.mutate(row.id)}>
-                  <Button danger type="link">
-                    Xóa
-                  </Button>
-                </Popconfirm>
+                <Button danger type="link" onClick={() => setDeleting(row)}>
+                  Xóa
+                </Button>
               </Space>
             ),
           },
@@ -124,6 +123,21 @@ export default function BrandsPage() {
             <Input placeholder="https://..." />
           </Form.Item>
         </Form>
+      </Modal>
+
+      <Modal
+        title="Xác nhận xóa thương hiệu"
+        open={Boolean(deleting)}
+        onCancel={() => setDeleting(null)}
+        onOk={() => deleting && remove.mutate(deleting.id)}
+        okText="Xóa thương hiệu"
+        cancelText="Hủy"
+        okButtonProps={{ danger: true }}
+        confirmLoading={remove.isPending}
+      >
+        <Typography.Paragraph style={{ marginBottom: 0 }}>
+          Bạn có chắc muốn xóa thương hiệu <strong>{deleting?.name}</strong>?
+        </Typography.Paragraph>
       </Modal>
     </div>
   );

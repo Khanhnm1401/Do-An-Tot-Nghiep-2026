@@ -4,7 +4,6 @@ import {
   Input,
   InputNumber,
   Modal,
-  Popconfirm,
   Space,
   Switch,
   Table,
@@ -22,6 +21,7 @@ import { onMediaError, resolveMediaUrl } from '../../../utils/mediaUrl';
 export default function BannersPage() {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
   const [form] = Form.useForm();
   const qc = useQueryClient();
 
@@ -47,11 +47,12 @@ export default function BannersPage() {
   const remove = useMutation({
     mutationFn: (id) => bannerApi.remove(id),
     onSuccess: () => {
-      message.success('Đã xóa');
+      message.success('Đã xóa banner');
+      setDeleting(null);
       qc.invalidateQueries({ queryKey: ['admin-banners'] });
       qc.invalidateQueries({ queryKey: ['home'] });
     },
-    onError: (e) => message.error(e.message),
+    onError: (e) => message.error(e.message || 'Không thể xóa banner'),
   });
 
   const openCreate = () => {
@@ -112,11 +113,9 @@ export default function BannersPage() {
                 <Button size="small" onClick={() => openEdit(row)}>
                   Sửa
                 </Button>
-                <Popconfirm title="Xóa banner?" onConfirm={() => remove.mutate(row.id)}>
-                  <Button size="small" danger>
-                    Xóa
-                  </Button>
-                </Popconfirm>
+                <Button size="small" danger onClick={() => setDeleting(row)}>
+                  Xóa
+                </Button>
               </Space>
             ),
           },
@@ -165,6 +164,34 @@ export default function BannersPage() {
             <Switch />
           </Form.Item>
         </Form>
+      </Modal>
+
+      <Modal
+        title="Xác nhận xóa banner"
+        open={Boolean(deleting)}
+        onCancel={() => setDeleting(null)}
+        onOk={() => deleting && remove.mutate(deleting.id)}
+        okText="Xóa banner"
+        cancelText="Huỷ"
+        okButtonProps={{ danger: true }}
+        confirmLoading={remove.isPending}
+      >
+        <Typography.Paragraph>
+          Bạn có chắc muốn xóa banner này khỏi trang chủ không?
+        </Typography.Paragraph>
+        {deleting && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <img
+              src={resolveMediaUrl(deleting.imageUrl)}
+              alt=""
+              onError={onMediaError}
+              style={{ width: 120, height: 48, objectFit: 'cover', borderRadius: 6 }}
+            />
+            <Typography.Text type="secondary" ellipsis>
+              {deleting.link || '(Không có link)'}
+            </Typography.Text>
+          </div>
+        )}
       </Modal>
     </div>
   );

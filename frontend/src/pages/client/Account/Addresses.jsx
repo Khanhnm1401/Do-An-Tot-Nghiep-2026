@@ -1,10 +1,8 @@
 import {
   Button,
-  Card,
   Form,
   Input,
   Modal,
-  Popconfirm,
   Space,
   Switch,
   Table,
@@ -21,6 +19,7 @@ export default function AddressesPage() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
   const [form] = Form.useForm();
 
   const { data = [], isLoading } = useQuery({
@@ -46,7 +45,8 @@ export default function AddressesPage() {
   const remove = useMutation({
     mutationFn: (id) => addressApi.remove(id),
     onSuccess: () => {
-      message.success('Đã xóa');
+      message.success('Đã xóa địa chỉ');
+      setDeleting(null);
       qc.invalidateQueries({ queryKey: ['addresses'] });
     },
     onError: (e) => message.error(e.message),
@@ -108,11 +108,9 @@ export default function AddressesPage() {
                 >
                   Sửa
                 </Button>
-                <Popconfirm title="Xóa địa chỉ?" onConfirm={() => remove.mutate(row.id)}>
-                  <Button type="link" danger>
-                    Xóa
-                  </Button>
-                </Popconfirm>
+                <Button type="link" danger onClick={() => setDeleting(row)}>
+                  Xóa
+                </Button>
               </Space>
             ),
           },
@@ -149,6 +147,21 @@ export default function AddressesPage() {
             <Switch />
           </Form.Item>
         </Form>
+      </Modal>
+
+      <Modal
+        title="Xác nhận xóa địa chỉ"
+        open={Boolean(deleting)}
+        onCancel={() => setDeleting(null)}
+        onOk={() => deleting && remove.mutate(deleting.id)}
+        okText="Xóa"
+        cancelText="Hủy"
+        okButtonProps={{ danger: true }}
+        confirmLoading={remove.isPending}
+      >
+        <Typography.Paragraph style={{ marginBottom: 0 }}>
+          Bạn có chắc muốn xóa địa chỉ của <strong>{deleting?.receiverName}</strong>?
+        </Typography.Paragraph>
       </Modal>
     </div>
   );

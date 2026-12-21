@@ -1,4 +1,4 @@
-import { Button, Empty, Space, Table, Tabs, Tag, Typography, message, Popconfirm } from 'antd';
+import { Button, Empty, Modal, Space, Table, Tabs, Tag, Typography, message } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
@@ -12,6 +12,7 @@ import {
 
 export default function OrdersPage() {
   const [status, setStatus] = useState('');
+  const [cancelling, setCancelling] = useState(null);
   const qc = useQueryClient();
 
   const { data, isLoading } = useQuery({
@@ -24,6 +25,7 @@ export default function OrdersPage() {
     mutationFn: (code) => orderApi.cancel(code, 'Khách huỷ đơn'),
     onSuccess: () => {
       message.success('Đã huỷ đơn');
+      setCancelling(null);
       qc.invalidateQueries({ queryKey: ['my-orders'] });
     },
     onError: (e) => message.error(e.message),
@@ -59,11 +61,9 @@ export default function OrdersPage() {
       title: '',
       render: (_, row) =>
         row.status === 'pending' ? (
-          <Popconfirm title="Huỷ đơn này?" onConfirm={() => cancel.mutate(row.code)}>
-            <Button danger size="small" loading={cancel.isPending}>
-              Huỷ
-            </Button>
-          </Popconfirm>
+          <Button danger size="small" onClick={() => setCancelling(row)}>
+            Huỷ
+          </Button>
         ) : null,
     },
   ];
@@ -94,6 +94,21 @@ export default function OrdersPage() {
       <Space style={{ marginTop: 8 }}>
         <Link to="/account/profile">Thông tin tài khoản</Link>
       </Space>
+
+      <Modal
+        title="Xác nhận huỷ đơn hàng"
+        open={Boolean(cancelling)}
+        onCancel={() => setCancelling(null)}
+        onOk={() => cancelling && cancel.mutate(cancelling.code)}
+        okText="Huỷ đơn"
+        cancelText="Đóng"
+        okButtonProps={{ danger: true }}
+        confirmLoading={cancel.isPending}
+      >
+        <Typography.Paragraph style={{ marginBottom: 0 }}>
+          Bạn có chắc muốn huỷ đơn hàng <strong>{cancelling?.code}</strong>?
+        </Typography.Paragraph>
+      </Modal>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Alert,
   Button,
+  Modal,
   Segmented,
   Space,
   Switch,
@@ -9,7 +10,6 @@ import {
   Tag,
   Typography,
   message,
-  Popconfirm,
 } from 'antd';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -22,6 +22,7 @@ export default function ProductList() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [view, setView] = useState('active'); // active | deleted
+  const [confirmAction, setConfirmAction] = useState(null); // { type: 'delete' | 'restore', row }
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
     queryKey: ['admin-products', page, pageSize, view],
@@ -69,6 +70,7 @@ export default function ProductList() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin-products'] });
       message.success('Đã chuyển vào mục đã xóa');
+      setConfirmAction(null);
     },
     onError: (e) => message.error(e.message),
   });
@@ -78,6 +80,7 @@ export default function ProductList() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin-products'] });
       message.success('Đã khôi phục sản phẩm');
+      setConfirmAction(null);
     },
     onError: (e) => message.error(e.message),
   });
@@ -169,15 +172,13 @@ export default function ProductList() {
         <Space>
           <Link to={`/admin/products/${row.id}`}>Sửa</Link>
           <Link to={`/admin/ai-marketing?productId=${row.id}`}>AI</Link>
-          <Popconfirm
-            title="Xóa sản phẩm?"
-            description="SP sẽ vào mục Đã xóa, có thể khôi phục sau."
-            onConfirm={() => remove.mutate(row.id)}
+          <Button
+            type="link"
+            danger
+            onClick={() => setConfirmAction({ type: 'delete', row })}
           >
-            <Button type="link" danger>
-              Xóa
-            </Button>
-          </Popconfirm>
+            Xóa
+          </Button>
         </Space>
       ),
     },
@@ -217,14 +218,13 @@ export default function ProductList() {
       title: '',
       width: 140,
       render: (_, row) => (
-        <Popconfirm
-          title="Khôi phục sản phẩm này?"
-          onConfirm={() => restore.mutate(row.id)}
+        <Button
+          type="primary"
+          size="small"
+          onClick={() => setConfirmAction({ type: 'restore', row })}
         >
-          <Button type="primary" size="small" loading={restore.isPending}>
-            Khôi phục
-          </Button>
-        </Popconfirm>
+          Khôi phục
+        </Button>
       ),
     },
   ];
@@ -312,6 +312,39 @@ export default function ProductList() {
                 : 'Chưa có sản phẩm',
         }}
       />
+      <Modal
+        title={
+          confirmAction?.type === 'restore'
+            ? 'Xác nhận khôi phục sản phẩm'
+            : 'Xác nhận xóa sản phẩm'
+        }
+        open={Boolean(confirmAction)}
+        onCancel={() => setConfirmAction(null)}
+        onOk={() => {
+          if (!confirmAction?.row) return;
+          if (confirmAction.type === 'restore') restore.mutate(confirmAction.row.id);
+          else remove.mutate(confirmAction.row.id);
+        }}
+        okText={confirmAction?.type === 'restore' ? 'Khôi phục' : 'Xóa sản phẩm'}
+        cancelText="Hủy"
+        okButtonProps={confirmAction?.type === 'delete' ? { danger: true } : undefined}
+        confirmLoading={remove.isPending || restore.isPending}
+      >
+        <Typography.Paragraph style={{ marginBottom: 0 }}>
+          {confirmAction?.type === 'restore' ? (
+            <>
+              Bạn có muốn khôi phục sản phẩm{' '}
+              <strong>{confirmAction?.row?.name}</strong> trở lại danh sách đang bán?
+            </>
+          ) : (
+            <>
+              Bạn có chắc muốn xóa sản phẩm{' '}
+              <strong>{confirmAction?.row?.name}</strong>? Sản phẩm sẽ được chuyển vào mục
+              Đã xóa và có thể khôi phục sau.
+            </>
+          )}
+        </Typography.Paragraph>
+      </Modal>
     </div>
   );
 }

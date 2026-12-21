@@ -5,7 +5,6 @@ import {
   Input,
   InputNumber,
   Modal,
-  Popconfirm,
   Radio,
   Space,
   Switch,
@@ -54,6 +53,7 @@ const formFromRow = (row) => ({
 export default function VouchersPage() {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
   const [form] = Form.useForm();
   const qc = useQueryClient();
 
@@ -104,6 +104,7 @@ export default function VouchersPage() {
     mutationFn: (id) => voucherApi.remove(id),
     onSuccess: () => {
       message.success('Đã xóa voucher');
+      setDeleting(null);
       qc.invalidateQueries({ queryKey: ['admin-vouchers'] });
     },
     onError: (e) => message.error(e.message || 'Xóa voucher thất bại'),
@@ -225,18 +226,9 @@ export default function VouchersPage() {
                 <Button size="small" onClick={() => openEdit(row)}>
                   Sửa
                 </Button>
-                <Popconfirm
-                  title="Xóa voucher này?"
-                  description="Mã sẽ bị gỡ. Đơn cũ vẫn giữ lịch sử giảm giá."
-                  okText="Xóa"
-                  cancelText="Hủy"
-                  okButtonProps={{ danger: true }}
-                  onConfirm={() => remove.mutateAsync(row.id)}
-                >
-                  <Button size="small" danger loading={remove.isPending}>
-                    Xóa
-                  </Button>
-                </Popconfirm>
+                <Button size="small" danger onClick={() => setDeleting(row)}>
+                  Xóa
+                </Button>
               </Space>
             ),
           },
@@ -279,7 +271,6 @@ export default function VouchersPage() {
           <Form.Item
             name="type"
             label="Loại giảm giá"
-            extra="Chọn 1 trong 2 — không cần mở dropdown"
             rules={[{ required: true, message: 'Chọn loại' }]}
           >
             <Radio.Group
@@ -304,11 +295,6 @@ export default function VouchersPage() {
                       isPercent
                         ? 'Phần trăm giảm (%)'
                         : 'Số tiền giảm (VND)'
-                    }
-                    extra={
-                      isPercent
-                        ? 'Nhập số từ 1–100. Ví dụ 20 = giảm 20% giá trị đơn.'
-                        : 'Nhập số tiền VND. Ví dụ 50000 = trừ thẳng 50.000đ.'
                     }
                     rules={[
                       { required: true, message: 'Nhập giá trị giảm' },
@@ -335,8 +321,7 @@ export default function VouchersPage() {
                   {isPercent ? (
                     <Form.Item
                       name="maxDiscount"
-                      label="Giảm tối đa (VND) — trần tiền"
-                      extra="Chỉ dùng với loại %. Ví dụ giảm 20% nhưng tối đa chỉ 50.000đ dù đơn lớn. Để trống = không trần."
+                      label="Giảm tối đa (VND)"
                     >
                       <InputNumber
                         min={0}
@@ -355,11 +340,7 @@ export default function VouchersPage() {
             }}
           </Form.Item>
 
-          <Form.Item
-            name="minOrder"
-            label="Đơn tối thiểu (VND)"
-            extra="Đơn hàng phải đạt mức này mới dùng được mã"
-          >
+          <Form.Item name="minOrder" label="Đơn tối thiểu (VND)">
             <InputNumber min={0} style={{ width: '100%' }} addonAfter="đ" />
           </Form.Item>
           <Form.Item name="usageLimit" label="Giới hạn lượt dùng">
@@ -369,11 +350,7 @@ export default function VouchersPage() {
               placeholder="Để trống = không giới hạn"
             />
           </Form.Item>
-          <Form.Item
-            name="range"
-            label="Thời gian hiệu lực (gia hạn = chọn lại ngày kết thúc)"
-            extra="Để trống cả hai = không giới hạn thời gian"
-          >
+          <Form.Item name="range" label="Thời gian hiệu lực">
             <DatePicker.RangePicker
               style={{ width: '100%' }}
               format="DD/MM/YYYY"
@@ -387,6 +364,25 @@ export default function VouchersPage() {
             <Switch checkedChildren="ON" unCheckedChildren="OFF" />
           </Form.Item>
         </Form>
+      </Modal>
+
+      <Modal
+        title="Xác nhận xóa voucher"
+        open={Boolean(deleting)}
+        onCancel={() => setDeleting(null)}
+        onOk={() => deleting && remove.mutate(deleting.id)}
+        okText="Xóa voucher"
+        cancelText="Hủy"
+        okButtonProps={{ danger: true }}
+        confirmLoading={remove.isPending}
+      >
+        <Typography.Paragraph style={{ marginBottom: 8 }}>
+          Bạn có chắc muốn xóa mã{' '}
+          {deleting ? <Tag color="green">{deleting.code}</Tag> : null}?
+        </Typography.Paragraph>
+        <Typography.Text type="secondary">
+          Mã sẽ bị gỡ khỏi hệ thống. Các đơn hàng cũ đã áp dụng mã này vẫn giữ nguyên lịch sử giảm giá.
+        </Typography.Text>
       </Modal>
     </div>
   );

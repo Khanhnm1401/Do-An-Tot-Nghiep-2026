@@ -22,6 +22,7 @@ import {
   Switch,
   Progress,
   Collapse,
+  Modal,
   Tooltip as AntTooltip,
 } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -43,7 +44,9 @@ import dayjs from 'dayjs';
 import { useSearchParams } from 'react-router-dom';
 import {
   CheckCircleFilled,
+  CopyOutlined,
   DownloadOutlined,
+  EyeOutlined,
   FileMarkdownOutlined,
   SearchOutlined,
   TrophyOutlined,
@@ -75,6 +78,7 @@ export default function AiMarketingPage() {
   const [compareProductOptions, setCompareProductOptions] = useState([]);
   const [compareSearchLoading, setCompareSearchLoading] = useState(false);
   const [assets, setAssets] = useState(null);
+  const [viewingContent, setViewingContent] = useState(null);
   const [lastCallMeta, setLastCallMeta] = useState(null);
   const [suggestItems, setSuggestItems] = useState([]);
   const [productSearchText, setProductSearchText] = useState('');
@@ -1575,7 +1579,7 @@ export default function AiMarketingPage() {
                       items={[
                         {
                           key: 'tech',
-                          label: 'Bảng số liệu kỹ thuật (cho báo cáo / hội đồng)',
+                          label: 'Bảng số liệu kỹ thuật',
                           children: (
                             <Table
                               rowKey="productId"
@@ -1661,6 +1665,10 @@ export default function AiMarketingPage() {
                   rowKey="id"
                   size="small"
                   dataSource={savedContents?.items || []}
+                  onRow={(record) => ({
+                    onClick: () => setViewingContent(record),
+                    style: { cursor: 'pointer' },
+                  })}
                   locale={{
                     emptyText:
                       'Chưa lưu nội dung nào — tab Sinh nội dung → bấm Lưu trên phiên bản',
@@ -1691,6 +1699,23 @@ export default function AiMarketingPage() {
                       dataIndex: 'updatedAt',
                       width: 160,
                       render: (v) => new Date(v).toLocaleString('vi-VN'),
+                    },
+                    {
+                      title: '',
+                      width: 80,
+                      render: (_, record) => (
+                        <Button
+                          type="link"
+                          size="small"
+                          icon={<EyeOutlined />}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setViewingContent(record);
+                          }}
+                        >
+                          Xem
+                        </Button>
+                      ),
                     },
                   ]}
                   style={{ marginBottom: 24 }}
@@ -1737,6 +1762,92 @@ export default function AiMarketingPage() {
           },
         ]}
       />
+
+      <Modal
+        open={Boolean(viewingContent)}
+        onCancel={() => setViewingContent(null)}
+        width={680}
+        title={viewingContent?.title || 'Chi tiết nội dung đã lưu'}
+        footer={[
+          <Button
+            key="copy"
+            icon={<CopyOutlined />}
+            onClick={async () => {
+              if (!viewingContent) return;
+              const text = [
+                viewingContent.title,
+                viewingContent.body,
+                viewingContent.hashtags,
+              ]
+                .filter(Boolean)
+                .join('\n\n');
+              try {
+                await navigator.clipboard.writeText(text);
+                message.success('Đã sao chép toàn bộ nội dung');
+              } catch {
+                message.error('Không sao chép được — bạn có thể bôi đen để copy');
+              }
+            }}
+          >
+            Sao chép
+          </Button>,
+          <Button key="close" type="primary" onClick={() => setViewingContent(null)}>
+            Đóng
+          </Button>,
+        ]}
+      >
+        {viewingContent && (
+          <div>
+            <Space wrap style={{ marginBottom: 12 }}>
+              <Tag color="blue">{viewingContent.channel}</Tag>
+              <Tag color={viewingContent.status === 'approved' ? 'green' : 'default'}>
+                {viewingContent.status}
+              </Tag>
+              {viewingContent.campaign?.name && (
+                <Tag color="gold">Chiến dịch: {viewingContent.campaign.name}</Tag>
+              )}
+              {viewingContent.updatedAt && (
+                <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                  Cập nhật: {new Date(viewingContent.updatedAt).toLocaleString('vi-VN')}
+                </Typography.Text>
+              )}
+            </Space>
+
+            {viewingContent.title && (
+              <Typography.Title level={5} style={{ marginTop: 4, marginBottom: 12 }}>
+                {viewingContent.title}
+              </Typography.Title>
+            )}
+
+            <div
+              style={{
+                whiteSpace: 'pre-wrap',
+                lineHeight: 1.7,
+                padding: 14,
+                borderRadius: 10,
+                background: '#FAF9F6',
+                border: '1px solid #EDE4DC',
+                maxHeight: '55vh',
+                overflowY: 'auto',
+              }}
+            >
+              {viewingContent.body || '—'}
+            </div>
+
+            {viewingContent.hashtags && (
+              <Space wrap style={{ marginTop: 12 }}>
+                {String(viewingContent.hashtags)
+                  .split(/[\s,]+/)
+                  .map((h) => h.trim())
+                  .filter(Boolean)
+                  .map((h, idx) => (
+                    <Tag key={`${h}-${idx}`}>{h.startsWith('#') ? h : `#${h}`}</Tag>
+                  ))}
+              </Space>
+            )}
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }

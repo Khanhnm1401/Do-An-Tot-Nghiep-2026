@@ -1,4 +1,4 @@
-import { Button, Form, Input, Modal, Space, Table, Typography, message, Popconfirm } from 'antd';
+import { Button, Form, Input, Modal, Space, Table, Typography, message } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { adminCategoryApi } from '../../../api/category.api';
@@ -6,6 +6,7 @@ import { adminCategoryApi } from '../../../api/category.api';
 export default function CategoriesPage() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
+  const [deleting, setDeleting] = useState(null);
   const [form] = Form.useForm();
 
   const { data, isLoading } = useQuery({
@@ -28,7 +29,8 @@ export default function CategoriesPage() {
     mutationFn: (id) => adminCategoryApi.remove(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin-categories'] });
-      message.success('Đã xóa');
+      message.success('Đã xóa danh mục');
+      setDeleting(null);
     },
     onError: (e) => message.error(e.message),
   });
@@ -58,11 +60,9 @@ export default function CategoriesPage() {
           {
             title: '',
             render: (_, row) => (
-              <Popconfirm title="Xóa?" onConfirm={() => remove.mutate(row.id)}>
-                <Button danger type="link">
-                  Xóa
-                </Button>
-              </Popconfirm>
+              <Button danger type="link" onClick={() => setDeleting(row)}>
+                Xóa
+              </Button>
             ),
           },
         ]}
@@ -83,6 +83,21 @@ export default function CategoriesPage() {
             <Input placeholder="Để trống nếu là danh mục gốc" />
           </Form.Item>
         </Form>
+      </Modal>
+
+      <Modal
+        title="Xác nhận xóa danh mục"
+        open={Boolean(deleting)}
+        onCancel={() => setDeleting(null)}
+        onOk={() => deleting && remove.mutate(deleting.id)}
+        okText="Xóa danh mục"
+        cancelText="Hủy"
+        okButtonProps={{ danger: true }}
+        confirmLoading={remove.isPending}
+      >
+        <Typography.Paragraph style={{ marginBottom: 0 }}>
+          Bạn có chắc muốn xóa danh mục <strong>{deleting?.name}</strong>?
+        </Typography.Paragraph>
       </Modal>
     </div>
   );

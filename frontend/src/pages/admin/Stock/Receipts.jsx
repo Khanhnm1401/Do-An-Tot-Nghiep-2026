@@ -4,7 +4,7 @@ import {
   Form,
   Input,
   InputNumber,
-  Popconfirm,
+  Modal,
   Select,
   Space,
   Table,
@@ -26,6 +26,8 @@ const STATUS_MAP = {
 
 export default function ReceiptsPage() {
   const [showForm, setShowForm] = useState(false);
+  const [rejecting, setRejecting] = useState(null);
+  const [rejectReason, setRejectReason] = useState('');
   const [form] = Form.useForm();
   const qc = useQueryClient();
 
@@ -71,12 +73,14 @@ export default function ReceiptsPage() {
   });
 
   const reject = useMutation({
-    mutationFn: (id) => stockApi.rejectReceipt(id),
+    mutationFn: ({ id, reason }) => stockApi.rejectReceipt(id, reason),
     onSuccess: () => {
       message.success('Đã từ chối phiếu');
+      setRejecting(null);
+      setRejectReason('');
       invalidate();
     },
-    onError: (e) => message.error(e.message),
+    onError: (e) => message.error(e.message || 'Không thể từ chối phiếu'),
   });
 
   const createSupplier = useMutation({
@@ -235,14 +239,16 @@ export default function ReceiptsPage() {
                   >
                     Duyệt nhập
                   </Button>
-                  <Popconfirm
-                    title="Từ chối phiếu AI này?"
-                    onConfirm={() => reject.mutate(row.id)}
+                  <Button
+                    size="small"
+                    danger
+                    onClick={() => {
+                      setRejectReason('');
+                      setRejecting(row);
+                    }}
                   >
-                    <Button size="small" danger loading={reject.isPending}>
-                      Từ chối
-                    </Button>
-                  </Popconfirm>
+                    Từ chối
+                  </Button>
                 </Space>
               ) : (
                 '—'
@@ -271,6 +277,33 @@ export default function ReceiptsPage() {
           ),
         }}
       />
+      <Modal
+        title="Xác nhận từ chối phiếu nhập"
+        open={Boolean(rejecting)}
+        onCancel={() => {
+          setRejecting(null);
+          setRejectReason('');
+        }}
+        onOk={() =>
+          rejecting &&
+          reject.mutate({ id: rejecting.id, reason: rejectReason.trim() || undefined })
+        }
+        okText="Từ chối phiếu"
+        cancelText="Hủy"
+        okButtonProps={{ danger: true }}
+        confirmLoading={reject.isPending}
+      >
+        <Typography.Paragraph style={{ marginBottom: 12 }}>
+          Bạn có chắc muốn từ chối phiếu nhập{' '}
+          <strong>{rejecting?.code}</strong>? Phiếu sẽ không cộng vào tồn kho.
+        </Typography.Paragraph>
+        <Input.TextArea
+          rows={2}
+          placeholder="Lý do từ chối (tuỳ chọn)..."
+          value={rejectReason}
+          onChange={(e) => setRejectReason(e.target.value)}
+        />
+      </Modal>
     </div>
   );
 }
