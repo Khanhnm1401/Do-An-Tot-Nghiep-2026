@@ -47,8 +47,8 @@ const modelCandidates = () => {
   const primary = env.geminiModel || 'gemini-2.5-flash';
   const extras = [
     'gemini-2.5-flash',
-    'gemini-3.5-flash',
-    'gemini-3.5-flash-lite',
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash',
     'gemini-flash-lite-latest',
   ];
   return [...new Set([primary, ...extras])];

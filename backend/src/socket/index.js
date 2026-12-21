@@ -4,6 +4,10 @@ import { env } from '../config/env.js';
 import { prisma } from '../config/prisma.js';
 import * as chatService from '../modules/chat/chat.service.js';
 
+let ioInstance = null;
+
+export const getIo = () => ioInstance;
+
 export const initSocket = (httpServer) => {
   const io = new Server(httpServer, {
     cors: {
@@ -11,6 +15,7 @@ export const initSocket = (httpServer) => {
       credentials: true,
     },
   });
+  ioInstance = io;
 
   io.use(async (socket, next) => {
     try {

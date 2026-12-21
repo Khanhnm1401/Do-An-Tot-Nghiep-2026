@@ -41,6 +41,10 @@ export default function AdminChatPage() {
     if (!s) return undefined;
 
     const bump = () => refreshSocketInfo();
+    const onConnect = () => {
+      refreshSocketInfo();
+      if (activeId) s.emit('chat:join', { conversationId: activeId });
+    };
     const onUpdated = () => {
       qc.invalidateQueries({ queryKey: ['admin-chat-conversations'] });
     };
@@ -54,13 +58,13 @@ export default function AdminChatPage() {
       onUpdated();
     };
 
-    s.on('connect', bump);
+    s.on('connect', onConnect);
     s.on('disconnect', bump);
     s.on('connect_error', bump);
     s.on('chat:conversation-updated', onUpdated);
     s.on('chat:message', onMessage);
     return () => {
-      s.off('connect', bump);
+      s.off('connect', onConnect);
       s.off('disconnect', bump);
       s.off('connect_error', bump);
       s.off('chat:conversation-updated', onUpdated);
@@ -137,7 +141,7 @@ export default function AdminChatPage() {
       });
     } catch (e) {
       try {
-        await sendViaRest(text.trim());
+        await sendViaRest(content);
       } catch (restErr) {
         message.error(
           `${e.message || 'Gửi thất bại'} · REST: ${restErr.message || 'lỗi'} · ${getSocketStatus().detail}`,

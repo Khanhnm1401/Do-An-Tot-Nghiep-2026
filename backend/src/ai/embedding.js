@@ -69,29 +69,39 @@ export const embedText = async (text) => {
 
   let lastErr = '';
   for (let attempt = 0; attempt < 4; attempt++) {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body,
-    });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15_000);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        signal: ctrl.signal,
+      });
 
-    if (res.ok) {
-      const data = await res.json();
-      const values = data.embedding?.values;
-      if (!values?.length) break;
-      return {
-        vector: normalizeEmbeddingDim(values),
-        model,
-        dim: DIM,
-      };
-    }
+      if (res.ok) {
+        const data = await res.json();
+        const values = data.embedding?.values;
+        if (!values?.length) break;
+        return {
+          vector: normalizeEmbeddingDim(values),
+          model,
+          dim: DIM,
+        };
+      }
 
-    lastErr = await res.text();
-    if (res.status === 429 || res.status >= 500) {
+      lastErr = await res.text();
+      if (res.status === 429 || res.status >= 500) {
+        await sleep(400 * 2 ** attempt);
+        continue;
+      }
+      break;
+    } catch (e) {
+      lastErr = e?.message || 'fetch error';
       await sleep(400 * 2 ** attempt);
-      continue;
+    } finally {
+      clearTimeout(timer);
     }
-    break;
   }
 
   console.warn('Gemini embedding lỗi, fallback local:', lastErr.slice(0, 300));

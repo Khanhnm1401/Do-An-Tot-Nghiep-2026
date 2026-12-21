@@ -535,16 +535,18 @@ export const ask = async ({ question, productId, session = null, filters = null 
   let llmFallback = Boolean(llm.fallback || String(llm.model || '').includes('mock'));
   let llmFallbackReason = llm.fallbackReason || null;
 
+  const allowedPrices = new Set(
+    publicProducts.flatMap((p) => [Number(p.price), Number(p.originalPrice)].filter(Boolean)),
+  );
   const overBudgetMentioned =
     intent.maxPrice != null &&
     publicProducts.length > 0 &&
-    /520\.?000|giá vốn/i.test(llm.text) === false &&
     (() => {
-      // Nếu câu trả lời không nhắc tên SP nào trong list nhưng có số giá > max → fallback
+      // Nếu câu trả lời nhắc mức giá > maxPrice mà không phải giá gốc hợp lệ của SP đang gợi ý → fallback an toàn
       const prices = [...String(llm.text).matchAll(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*đ/gi)].map(
         (m) => Number(String(m[1]).replace(/[.,]/g, '')),
       );
-      return prices.some((p) => p > intent.maxPrice);
+      return prices.some((p) => p > intent.maxPrice && !allowedPrices.has(p));
     })();
 
   const leaked =

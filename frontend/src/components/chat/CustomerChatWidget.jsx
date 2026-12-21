@@ -183,6 +183,10 @@ export default function CustomerChatWidget() {
     if (!s) return undefined;
 
     const bump = () => refreshSocketInfo();
+    const onConnect = () => {
+      refreshSocketInfo();
+      if (conversationId) s.emit('chat:join', { conversationId });
+    };
     const onMessage = (msg) => {
       if (conversationId && msg.conversationId !== conversationId) return;
       setMessages((prev) => {
@@ -191,12 +195,12 @@ export default function CustomerChatWidget() {
       });
       if (!open && msg.senderRole === 'admin') setUnread((n) => n + 1);
     };
-    s.on('connect', bump);
+    s.on('connect', onConnect);
     s.on('disconnect', bump);
     s.on('connect_error', bump);
     s.on('chat:message', onMessage);
     return () => {
-      s.off('connect', bump);
+      s.off('connect', onConnect);
       s.off('disconnect', bump);
       s.off('connect_error', bump);
       s.off('chat:message', onMessage);
@@ -299,7 +303,7 @@ export default function CustomerChatWidget() {
       });
     } catch (e) {
       try {
-        await sendViaRest(text.trim());
+        await sendViaRest(content);
       } catch (restErr) {
         message.error(
           `${e.message || 'Gửi thất bại'} · REST: ${restErr.message || 'lỗi'} · ${getSocketStatus().detail}`,
@@ -399,26 +403,31 @@ export default function CustomerChatWidget() {
 
   return (
     <>
-      <Badge count={unread} offset={[-4, 4]}>
-        <Button
-          type="primary"
-          shape="circle"
-          size="large"
-          icon={mode === 'bot' ? <RobotOutlined /> : <CommentOutlined />}
-          onClick={handleOpen}
-          style={{
-            position: 'fixed',
-            right: 24,
-            bottom: 24,
-            zIndex: 1000,
-            width: 56,
-            height: 56,
-            background: colors.dusty,
-            borderColor: colors.dusty,
-            boxShadow: '0 8px 24px rgba(92,64,51,0.25)',
-          }}
-        />
-      </Badge>
+      <div
+        style={{
+          position: 'fixed',
+          right: 24,
+          bottom: 24,
+          zIndex: 1000,
+        }}
+      >
+        <Badge count={unread} offset={[-4, 4]}>
+          <Button
+            type="primary"
+            shape="circle"
+            size="large"
+            icon={mode === 'bot' ? <RobotOutlined /> : <CommentOutlined />}
+            onClick={handleOpen}
+            style={{
+              width: 56,
+              height: 56,
+              background: colors.dusty,
+              borderColor: colors.dusty,
+              boxShadow: '0 8px 24px rgba(92,64,51,0.25)',
+            }}
+          />
+        </Badge>
+      </div>
 
       <Drawer
         title="Hỗ trợ GlowSkin"

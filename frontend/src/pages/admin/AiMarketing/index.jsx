@@ -780,25 +780,6 @@ export default function AiMarketingPage() {
                           <Typography.Title level={5}>
                             Hòa vốn ads &amp; tiêu chí thành công
                           </Typography.Title>
-                          <Alert
-                            type="info"
-                            showIcon
-                            style={{ marginBottom: 12 }}
-                            message="Góc nhìn performance: tiền ads hòa vốn khi biên góp × số đơn ≥ ngân sách."
-                            description={
-                              plan.result.economicsMeta ? (
-                                <span>
-                                  Giá bán {formatCurrency(plan.result.economicsMeta.unitPrice)} −
-                                  giá nhập {formatCurrency(plan.result.economicsMeta.unitCost)} ={' '}
-                                  <strong>
-                                    biên góp {formatCurrency(plan.result.economicsMeta.unitMargin)}
-                                  </strong>
-                                  /SP · Ngân sách ads{' '}
-                                  {formatCurrency(plan.result.economicsMeta.adBudget)}
-                                </span>
-                              ) : null
-                            }
-                          />
                           <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
                             <Col xs={24} sm={12}>
                               <Card size="small" title="Điểm hòa vốn">
@@ -898,33 +879,6 @@ export default function AiMarketingPage() {
                               </Card>
                             </Col>
                           </Row>
-                          {plan.result.economicsMeta?.assumptions && (
-                            <Typography.Paragraph type="secondary" style={{ fontSize: 12 }}>
-                              Giả định funnel: CTR{' '}
-                              {plan.result.economicsMeta.assumptions.adCtrPercent}% ·
-                              CVR site{' '}
-                              {plan.result.economicsMeta.assumptions.siteCvrPercent}% ·
-                              CPM ~{' '}
-                              {formatCurrency(
-                                plan.result.economicsMeta.assumptions.avgCpmVnd,
-                              )}
-                              /1000 · thành công = ×
-                              {plan.result.economicsMeta.assumptions.successMultiplier} hòa
-                              vốn. {plan.result.economicsMeta.assumptions.note}
-                            </Typography.Paragraph>
-                          )}
-                          {plan.result.successCriteria?.budgetNote && (
-                            <Alert
-                              type={
-                                plan.result.successCriteria.budgetFeasible
-                                  ? 'success'
-                                  : 'warning'
-                              }
-                              showIcon
-                              style={{ marginBottom: 8 }}
-                              message={plan.result.successCriteria.budgetNote}
-                            />
-                          )}
                           {(plan.result.riskNotes || []).length > 0 && (
                             <List
                               size="small"

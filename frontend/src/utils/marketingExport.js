@@ -161,12 +161,9 @@ export const printMarketingPdf = (payload) => {
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/^- (.*)$/gm, '<li>$1</li>')
     .replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`)
-    .replace(/\|(.+)\|/g, (row) => {
-      if (/^\s*\|?\s*---/.test(row)) return '';
-      const cells = row
-        .split('|')
-        .map((c) => c.trim())
-        .filter(Boolean);
+    .replace(/^\|(.+)\|$/gm, (row, inner) => {
+      if (/^\s*:?---/.test(inner)) return '';
+      const cells = inner.split('|').map((c) => c.trim());
       if (!cells.length) return '';
       return `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
     })
@@ -174,7 +171,8 @@ export const printMarketingPdf = (payload) => {
     .replace(/\n{2,}/g, '<br/><br/>')
     .replace(/\n/g, '<br/>');
 
-  const w = window.open('', '_blank', 'noopener,noreferrer,width=900,height=700');
+  // Không truyền noopener/noreferrer vì trình duyệt mới sẽ trả null khiến không ghi được nội dung in
+  const w = window.open('', '_blank', 'width=900,height=700');
   if (!w) throw new Error('Trình duyệt chặn popup — cho phép popup để xuất PDF');
   w.document.write(`<!DOCTYPE html><html><head><title>GlowSkin AI Marketing</title>
     <style>
@@ -187,4 +185,9 @@ export const printMarketingPdf = (payload) => {
     <script>window.onload=function(){window.print()}<\/script>
     </body></html>`);
   w.document.close();
+  try {
+    w.opener = null;
+  } catch {
+    /* ignore */
+  }
 };

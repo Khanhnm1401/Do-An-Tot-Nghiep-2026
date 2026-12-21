@@ -125,7 +125,7 @@ export default function AdminLayout() {
           items={items}
         />
       </Sider>
-      <Layout>
+      <Layout style={{ minWidth: 0 }}>
         <Header
           style={{
             background: '#fff',
@@ -152,7 +152,7 @@ export default function AdminLayout() {
             </Button>
           </div>
         </Header>
-        <Content style={{ padding: 24 }}>
+        <Content style={{ padding: 24, minWidth: 0 }}>
           <Outlet />
         </Content>
       </Layout>

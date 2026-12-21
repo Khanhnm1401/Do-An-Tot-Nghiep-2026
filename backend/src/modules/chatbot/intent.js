@@ -57,19 +57,27 @@ const CONCERN_HINTS = [
   { key: 'se khít lỗ chân lông', patterns: [/lỗ\s*chân\s*lông/, /lo\s*chan\s*long/, /pore/i] },
 ];
 
-/** Parse số tiền kiểu 400k, 1.2tr, 500.000, dưới 400 nghìn */
-export const parseMoneyAmount = (raw) => {
+/** Parse số tiền kiểu 400k, 1.2tr, 500.000, 1.500.000đ, dưới 400 nghìn */
+export const parseMoneyAmount = (raw, fallbackUnit = '') => {
   const s = String(raw || '')
     .toLowerCase()
-    .replace(/,/g, '.')
     .trim();
   const m = s.match(
-    /(\d+(?:\.\d+)?)\s*(k|nghìn|ngàn|ngan|đồng|dong|vnd|tr|triệu|trieu)?/i,
+    /(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(k|nghìn|ngàn|ngan|đồng|dong|vnd|đ|tr|triệu|trieu)?/i,
   );
   if (!m) return null;
-  let n = Number(m[1]);
+
+  let numStr = m[1];
+  // Chuẩn hóa phân tách hàng nghìn (500.000 / 1.500.000 / 500,000) vs thập phân (1.2tr / 1,5tr)
+  if (/^\d{1,3}(?:[.,]\d{3})+$/.test(numStr)) {
+    numStr = numStr.replace(/[.,]/g, '');
+  } else {
+    numStr = numStr.replace(/,/g, '.');
+  }
+
+  let n = Number(numStr);
   if (!Number.isFinite(n)) return null;
-  const unit = (m[2] || '').toLowerCase();
+  const unit = (m[2] || fallbackUnit || '').toLowerCase();
   if (unit === 'k' || unit === 'nghìn' || unit === 'ngàn' || unit === 'ngan') n *= 1000;
   else if (unit === 'tr' || unit === 'triệu' || unit === 'trieu') n *= 1_000_000;
   else if (!unit) {
@@ -77,6 +85,14 @@ export const parseMoneyAmount = (raw) => {
     if (n > 0 && n < 1000) n *= 1000;
   }
   return Math.round(n);
+};
+
+const MONEY_UNIT_PATTERN = '(?:k|nghìn|ngàn|ngan|tr|triệu|trieu|đồng|dong|vnd|đ)';
+const NON_MONEY_SUFFIX =
+  '(?:%|ml|g\\b|mg|tuổi|tuoi|ngày|ngay|tháng|thang|năm|nam|phút|phut|giờ|gio|days?|sp\\b|sản\\s*phẩm|san\\s*pham|bước|buoc)';
+const extractMoneyUnit = (str = '') => {
+  const m = String(str).toLowerCase().match(new RegExp(`${MONEY_UNIT_PATTERN}$`, 'i'));
+  return m ? m[0] : '';
 };
 
 export const parseIntent = (question = '') => {
@@ -97,31 +113,37 @@ export const parseIntent = (question = '') => {
     clearSession: false,
   };
 
-  // Khoảng giá: 200-300k / từ 200k đến 400k
-  const range =
-    q.match(
-      /(?:từ|tu)?\s*(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)\s*(?:-|–|đến|toi|tới|den)\s*(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)/i,
-    ) ||
-    q.match(
-      /(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)\s*(?:-|–)\s*(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)/i,
-    );
+  // Khoảng giá: 200-300k / 1-2tr / từ 200k đến 400k (bắt buộc có đơn vị tiền hoặc ngữ cảnh giá, loại trừ "18-35 tuổi")
+  const rangeWithUnit = new RegExp(
+    `(?:từ|tu|tầm|tam|khoảng|khoang|giá|gia)?\\s*(\\d+(?:[.,]\\d+)?\\s*${MONEY_UNIT_PATTERN}?)\\s*(?:-|–|đến|toi|tới|den)\\s*(\\d+(?:[.,]\\d+)?\\s*${MONEY_UNIT_PATTERN})(?!\\s*${NON_MONEY_SUFFIX})`,
+    'i',
+  ).exec(q);
+  const rangeWithPrefix = new RegExp(
+    `(?:giá|gia|ngân\\s*sách|ngan\\s*sach|tầm\\s*giá|tam\\s*gia|tầm|tam)\\s*(?:từ|tu)?\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:-|–|đến|toi|tới|den)\\s*(\\d+(?:[.,]\\d+)?)(?!\\s*${NON_MONEY_SUFFIX})`,
+    'i',
+  ).exec(q);
+  const range = rangeWithUnit || rangeWithPrefix;
   if (range) {
-    intent.minPrice = parseMoneyAmount(range[1]);
-    intent.maxPrice = parseMoneyAmount(range[2]);
+    const rightUnit = extractMoneyUnit(range[2]);
+    const leftUnit = extractMoneyUnit(range[1]) || rightUnit;
+    intent.minPrice = parseMoneyAmount(range[1], leftUnit);
+    intent.maxPrice = parseMoneyAmount(range[2], rightUnit);
   } else {
-    const under = q.match(
-      /(?:dưới|duoi|<=|≤|tối\s*đa|toi\s*da|max|ngân\s*sách|ngan\s*sach|trong\s*khoảng|khoảng|khoang|tầm|tam|khoảng\s*dưới)?\s*(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu|đồng|vnd)?)/i,
-    );
-    const budgetAsk = /(?:mua|gợi\s*ý|goi\s*y|tư\s*vấn|tu\s*van|nên|nen|được\s*gì|duoc\s*gi|món\s*gì|mon\s*gi|sp\s*gì|sản\s*phẩm).{0,20}(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)/i.exec(
-      q,
-    );
-    const moneyFirst = /^(\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngàn|tr|triệu)?)\b/.exec(q);
-    const picked = under || budgetAsk || moneyFirst;
+    // Bắt buộc có từ khóa ngân sách/giá HOẶC có đơn vị tiền tệ rõ ràng (tránh bắt nhầm SPF 50, Niacinamide 10%, top 3, 236ml)
+    const withPrefix = new RegExp(
+      `(?:dưới|duoi|<=|≤|tối\\s*đa|toi\\s*da|max|ngân\\s*sách|ngan\\s*sach|tầm\\s*giá|tam\\s*gia|giá\\s*khoảng|gia\\s*khoang|giá|gia|tầm|tam|khoảng|khoang|trên|tren|>=|≥|tối\\s*thiểu|toi\\s*thieu)\\s*(\\d{1,3}(?:[.,]\\d{3})+\\s*${MONEY_UNIT_PATTERN}?|\\d+(?:[.,]\\d+)?\\s*${MONEY_UNIT_PATTERN}?)(?!\\s*${NON_MONEY_SUFFIX})`,
+      'i',
+    ).exec(q);
+    const withMoneyUnit = new RegExp(
+      `(\\d{1,3}(?:[.,]\\d{3})+\\s*${MONEY_UNIT_PATTERN}|\\d+(?:[.,]\\d+)?\\s*${MONEY_UNIT_PATTERN})(?!\\s*${NON_MONEY_SUFFIX})`,
+      'i',
+    ).exec(q);
+    const picked = withPrefix || withMoneyUnit;
     if (picked) {
       const amount = parseMoneyAmount(picked[1] || picked[0]);
       if (amount) {
         const isMin =
-          /(?:trên|tren|từ|tu|>=|≥|tối\s*thiểu|toi\s*thieu)/i.test(q) &&
+          /(?:trên|tren|>=|≥|tối\s*thiểu|toi\s*thieu)/i.test(picked[0]) &&
           !/(?:dưới|duoi|tối\s*đa|ngân\s*sách)/i.test(q);
         if (isMin) intent.minPrice = amount;
         else intent.maxPrice = amount;
@@ -229,12 +251,18 @@ export const mergeSessionIntent = (current, session = null) => {
   const merged = { ...current, fromSession: false, sessionApplied: applied };
 
   if (merged.maxPrice == null && prev.maxPrice != null) {
-    merged.maxPrice = Number(prev.maxPrice);
-    applied.push('maxPrice');
+    // Chỉ kế thừa maxPrice cũ nếu không mâu thuẫn với minPrice mới
+    if (merged.minPrice == null || Number(prev.maxPrice) >= merged.minPrice) {
+      merged.maxPrice = Number(prev.maxPrice);
+      applied.push('maxPrice');
+    }
   }
   if (merged.minPrice == null && prev.minPrice != null) {
-    merged.minPrice = Number(prev.minPrice);
-    applied.push('minPrice');
+    // Chỉ kế thừa minPrice cũ nếu không mâu thuẫn với maxPrice mới
+    if (merged.maxPrice == null || Number(prev.minPrice) <= merged.maxPrice) {
+      merged.minPrice = Number(prev.minPrice);
+      applied.push('minPrice');
+    }
   }
   if (!merged.skinTypes.length && prev.skinTypes.length) {
     merged.skinTypes = [...prev.skinTypes];
