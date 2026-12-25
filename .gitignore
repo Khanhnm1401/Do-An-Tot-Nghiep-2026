@@ -14,8 +14,9 @@ coverage/
 *.log
 
 # Uploads & crawl data (heavy / generated)
-backend/uploads/*
-!backend/uploads/.gitkeep
+# Giữ backend/uploads để đồng bộ ảnh sản phẩm/banner demo qua GitHub
+# backend/uploads/*
+# !backend/uploads/.gitkeep
 backend/data/beauty_data.jsonl
 backend/data/beauty_data.csv
 # giữ hf-beauty-100.json (mẫu seed CC BY-NC)
